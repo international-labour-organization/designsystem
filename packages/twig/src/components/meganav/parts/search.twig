@@ -1,0 +1,14 @@
+{% set prefix = prefix|default("ilo") %}
+{% set base_class = prefix ~ "--mega-nav" %}
+{% set labels = { search: "Search" }|merge(labels|default({})) %}
+
+{% set search_id = meganav_id|default("meganav") ~ "-search" %}
+
+{% if widgets.search %}
+  <button type="button" id="{{ search_id }}-toggle" class="{{ base_class }}__search {{ className|default('') }}" aria-label="{{ labels.search }}" aria-expanded="false" aria-controls="{{ search_id }}-panel" data-meganav-search>
+    <span class="{{ base_class }}__search-icon"></span>
+  </button>
+  <div id="{{ search_id }}-panel" class="{{ base_class }}__search-panel" hidden data-meganav-search-panel>
+    {% include "@components/meganav/parts/searchfield.twig" with { search: widgets.search, fieldId: meganav_id|default("meganav") ~ "-search-input" } %}
+  </div>
+{% endif %}

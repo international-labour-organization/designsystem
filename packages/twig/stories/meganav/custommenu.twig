@@ -1,0 +1,108 @@
+{# A menu with markup of its own, the parts bring the behaviour #}
+
+<style>
+.app-header { background-color: var(--ilo-color-light-action-selected); }
+.app-header__inner { display: flex; align-items: stretch; gap: 24px; height: 64px; font-family: var(--ilo-fonts-display); }
+.app-header__brand { display: flex; flex: none; align-items: center; }
+.app-header__brand img { display: block; height: 38px; }
+.app-header__tools { display: flex; align-items: center; margin-inline-start: auto; }
+.app-menu { --ilo-mega-nav-menu-gap: 24px; }
+.app-menu__item { position: relative; align-items: stretch; }
+.app-menu__trigger {
+  display: flex; align-items: center; gap: 8px; padding: 0 12px; border: none; background: none;
+  color: var(--ilo-color-light-text-inverse); font-family: inherit; font-size: 16px; font-weight: 500;
+  line-height: 1.35; text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 -4px 0 transparent; transition: box-shadow 120ms, background-color 120ms;
+}
+.app-menu__trigger:hover { box-shadow: inset 0 -4px 0 rgb(255 255 255 / 0.5); }
+.app-menu__trigger[aria-expanded="true"] {
+  background-color: rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 -4px 0 var(--ilo-color-light-feedback-warning-default);
+}
+.app-menu__trigger:focus-visible,
+.app-menu__links .ilo--mega-nav-links__link:focus-visible,
+.app-header__brand:focus-visible { outline: 2px solid var(--ilo-color-light-feedback-warning-default); outline-offset: -2px; }
+.app-menu__trigger svg { flex: none; fill: currentColor; }
+.app-menu__label { position: relative; top: 0.125em; }
+.app-menu__chevron { opacity: 0.8; transition: transform 120ms; }
+[aria-expanded="true"] > .app-menu__chevron { transform: rotate(180deg); }
+.app-header .app-menu__panel {
+  display: block; inset-inline-start: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 12px 24px rgb(30 45 190 / 0.18));
+}
+.app-header .app-menu__panel[hidden] { display: none; }
+.app-header .app-menu__sheet {
+  min-width: 288px; padding: 20px 20px 32px; background: var(--ilo-color-light-container-bg-default);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%);
+}
+.app-menu__panel ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.app-menu__overview {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 8px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--ilo-color-light-border-subtle);
+  color: var(--ilo-color-light-text-brand); font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none;
+}
+.app-menu__overview svg { fill: currentColor; }
+.app-menu__overview:hover { color: var(--ilo-color-light-action-hover); }
+.app-menu__links .ilo--mega-nav-links__link {
+  display: block; padding: 8px 12px; border-inline-start: 3px solid transparent;
+  color: var(--ilo-color-light-text-brand); font-size: 16px; font-weight: 500; line-height: 1.35;
+  text-decoration: none; white-space: nowrap;
+}
+.app-menu__links .ilo--mega-nav-links__link:hover {
+  border-inline-start-color: var(--ilo-color-light-feedback-warning-default);
+  background-color: var(--ilo-color-light-container-bg-subtle);
+  color: var(--ilo-color-light-action-hover);
+}
+</style>
+
+{% embed "@components/meganav/parts/root.twig" with { className: "app-header" } %}
+  {% block content %}
+    {% embed "@components/meganav/parts/container.twig" with { className: "app-header__inner" } %}
+      {% block content %}
+        <a href="/" class="app-header__brand" aria-label="{{ branding.label }}">
+          <img src="/images/logo_en_horizontal_white.svg" alt=""/>
+        </a>
+        {% embed "@components/meganav/parts/menu.twig" with { className: "app-menu" } %}
+          {% block content %}
+            {% for item in appItems %}
+              {% embed "@components/meganav/parts/item.twig" with { label: item.label, href: item.href, className: "app-menu__item" } %}
+                {% block content %}
+                  {% if item.links %}
+                    {% embed "@components/meganav/parts/trigger.twig" with { custom: true, className: "app-menu__trigger" } %}
+                      {% block content %}
+                        {% include "@components/icon/icon.twig" with { prefix: "ilo", name: item.icon, size: 20, color: "currentColor" } only %}
+                        <span class="app-menu__label">{{ item.label }}</span>
+                        {% include "@components/icon/icon.twig" with { prefix: "ilo", name: "chevron_down", size: 16, color: "currentColor", class: "app-menu__chevron" } only %}
+                      {% endblock %}
+                    {% endembed %}
+                    {% embed "@components/meganav/parts/panel.twig" with { className: "app-menu__panel" } %}
+                      {% block content %}
+                        <div class="app-menu__sheet">
+                          <a href="{{ item.href }}" class="app-menu__overview">
+                            <span class="app-menu__label">{{ item.label }}</span>
+                            {% include "@components/icon/icon.twig" with { prefix: "ilo", name: "arrow_right", size: 20, color: "currentColor" } only %}
+                          </a>
+                          {% include "@components/meganav/parts/links.twig" with { links: item.links, className: "app-menu__links" } %}
+                        </div>
+                      {% endblock %}
+                    {% endembed %}
+                  {% else %}
+                    <a href="{{ item.href }}" class="app-menu__trigger">
+                      {% include "@components/icon/icon.twig" with { prefix: "ilo", name: item.icon, size: 20, color: "currentColor" } only %}
+                      <span class="app-menu__label">{{ item.label }}</span>
+                    </a>
+                  {% endif %}
+                {% endblock %}
+              {% endembed %}
+            {% endfor %}
+          {% endblock %}
+        {% endembed %}
+        <div class="app-header__tools">
+          {% include "@components/meganav/parts/search.twig" %}
+          {% include "@components/meganav/parts/burger.twig" %}
+        </div>
+      {% endblock %}
+    {% endembed %}
+    {% include "@components/meganav/parts/drawer.twig" %}
+  {% endblock %}
+{% endembed %}

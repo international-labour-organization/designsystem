@@ -1,0 +1,16 @@
+{% set prefix = prefix|default("ilo") %}
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set base_class = prefix ~ "--mega-nav" %}
+{% set logo = logo|default("mobile") %}
+
+<div class="{{ base_class }}__bar {{ own_class }}">
+  <div class="{{ base_class }}__nav {{ base_class }}__container">
+    {% if branding and logo != "none" %}
+      <div class="{{ base_class }}__mobile-logo {% if logo == 'always' %}{{ base_class }}__mobile-logo--always{% endif %}">
+        {% include "@components/meganav/parts/logo.twig" with { image: branding.logo.mobile|default(branding.logo.main) } %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</div>

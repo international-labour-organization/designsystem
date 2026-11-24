@@ -1,0 +1,57 @@
+{# A light top area of the site's own over the standard dark bar #}
+
+<style>
+  .alt-top {
+    background-color: var(--ilo-color-light-container-bg-default);
+    border-block-end: 1px solid var(--ilo-color-light-border-subtle);
+  }
+  .alt-top__widgets { display: flex; justify-content: flex-end; padding-block: 8px; }
+  .alt-top__branding { display: flex; justify-content: space-between; align-items: center; padding-block-end: 24px; }
+  .alt-top__branding img { display: block; height: 72px; }
+  .alt-top__tag { display: grid; gap: 4px; text-align: end; }
+  .alt-top__tag strong { font-size: 1.125rem; color: var(--ilo-color-light-text-brand); }
+  .alt-top__tag span { font-size: 0.75rem; color: var(--ilo-color-light-text-subtle); }
+  @media (max-width: 1023px) { .alt-top { display: none; } }
+</style>
+
+{% embed "@components/meganav/parts/root.twig" %}
+  {% block content %}
+    <div class="alt-top">
+      {% embed "@components/meganav/parts/container.twig" %}
+        {% block content %}
+          <div class="alt-top__widgets">
+            {% include "@components/languagetoggle/languagetoggle.twig" with {
+              prefix: "ilo",
+              theme: "dark",
+              language: widgets.language.language,
+              links: widgets.language.links,
+            } only %}
+          </div>
+        {% endblock %}
+      {% endembed %}
+      {% embed "@components/meganav/parts/container.twig" %}
+        {% block content %}
+          <div class="alt-top__branding">
+            <a href="{{ branding.href }}" aria-label="{{ branding.label }}"><img src="/images/logo_en_horizontal_blue.svg" alt=""/></a>
+            <div class="alt-top__tag">
+              <strong>{{ branding.tag.main }}</strong>
+              <span>{{ branding.tag.sub }}</span>
+            </div>
+          </div>
+        {% endblock %}
+      {% endembed %}
+    </div>
+    {% embed "@components/meganav/parts/bar.twig" %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "@components/meganav/parts/items.twig" %}
+          {% endblock %}
+        {% endembed %}
+        {% include "@components/meganav/parts/search.twig" %}
+        {% include "@components/meganav/parts/burger.twig" %}
+      {% endblock %}
+    {% endembed %}
+    {% include "@components/meganav/parts/drawer.twig" %}
+  {% endblock %}
+{% endembed %}

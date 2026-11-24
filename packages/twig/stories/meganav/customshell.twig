@@ -1,0 +1,34 @@
+{# Everything in a single bar: logo, menu, a link back to ilo.org, language and search #}
+
+<style>
+  .shell-nav { --ilo-mega-nav-menu-gap: 32px; }
+  .shell-nav__widgets { display: flex; align-items: center; gap: 24px; margin-inline-start: 24px; white-space: nowrap; }
+  .shell-nav__widgets > a { color: var(--ilo-color-light-text-inverse); font-size: 0.875rem; }
+  @media (max-width: 1023px) { .shell-nav__widgets { display: none; } }
+</style>
+
+{% embed "@components/meganav/parts/root.twig" with { className: "shell-nav" } %}
+  {% block content %}
+    {% embed "@components/meganav/parts/bar.twig" with { logo: "always" } %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "@components/meganav/parts/items.twig" %}
+          {% endblock %}
+        {% endembed %}
+        <div class="shell-nav__widgets">
+          <a href="https://www.ilo.org">Go to main ILO website</a>
+          {% include "@components/languagetoggle/languagetoggle.twig" with {
+            prefix: "ilo",
+            theme: "dark-blue",
+            language: widgets.language.language,
+            links: widgets.language.links,
+          } only %}
+        </div>
+        {% include "@components/meganav/parts/search.twig" %}
+        {% include "@components/meganav/parts/burger.twig" %}
+      {% endblock %}
+    {% endembed %}
+    {% include "@components/meganav/parts/drawer.twig" %}
+  {% endblock %}
+{% endembed %}

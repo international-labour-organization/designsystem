@@ -1,0 +1,33 @@
+{% set prefix = prefix|default("ilo") %}
+{% set base_class = prefix ~ "--mega-nav" %}
+
+<div class="{{ base_class }}__top {{ className|default('') }}">
+  <div class="{{ base_class }}__widgets {{ base_class }}__container">
+    <span class="{{ base_class }}__widgets-corner"></span>
+    <span class="{{ base_class }}__widgets-bar">
+      {% if widgets.language %}
+        {% include "@components/languagetoggle/languagetoggle.twig" with {
+          prefix: prefix,
+          theme: "dark-blue",
+          language: widgets.language.language,
+          links: widgets.language.links,
+        } only %}
+      {% endif %}
+    </span>
+  </div>
+  {% if branding %}
+    <div class="{{ base_class }}__branding {{ base_class }}__container">
+      <div class="{{ base_class }}__branding-logo">
+        {% include "@components/meganav/parts/logo.twig" with { image: branding.logo.main } %}
+      </div>
+      {% if branding.tag %}
+        <div class="{{ base_class }}__branding-tag">
+          <p class="{{ base_class }}__branding-tag__main">{{ branding.tag.main }}</p>
+          {% if branding.tag.sub %}
+            <span class="{{ base_class }}__branding-tag__sub">{{ branding.tag.sub }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>

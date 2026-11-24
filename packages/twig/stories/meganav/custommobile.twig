@@ -1,0 +1,30 @@
+{# The default parts with a mobile menu of the site's own instead of parts/drawer.twig #}
+
+{% embed "@components/meganav/parts/root.twig" %}
+  {% block content %}
+    {% include "@components/meganav/parts/top.twig" %}
+    {% embed "@components/meganav/parts/bar.twig" %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "@components/meganav/parts/items.twig" %}
+          {% endblock %}
+        {% endembed %}
+        {% include "@components/meganav/parts/search.twig" %}
+        {% include "@components/meganav/parts/burger.twig" %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{# Filled from the meganav:drawer event, see the story #}
+<div class="app-mobile-menu" role="dialog" aria-label="Menu" hidden
+  style="position: fixed; inset: 0; z-index: 10; padding: 24px; overflow: auto; background: var(--ilo-color-light-container-bg-default)">
+  {% include "@components/button/button.twig" with { prefix: "ilo", label: "Close", type: "secondary", size: "small", className: "app-mobile-menu__close" } only %}
+  <ul class="app-mobile-menu__items" style="margin-top: 24px; display: grid; gap: 16px"></ul>
+  <ul style="margin-top: 24px; padding-top: 24px; display: grid; gap: 16px; border-top: 1px solid var(--ilo-color-light-border-subtle)">
+    <li><a href="#account">My account</a></li>
+    <li><a href="#saved">Saved publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>

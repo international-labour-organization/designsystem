@@ -1,0 +1,7 @@
+{% set prefix = prefix|default("ilo") %}
+{% set own_class = className|default('') %}
+{% set className = null %}
+
+<div class="{{ prefix }}--mega-nav__container {{ own_class }}">
+  {% block content %}{% endblock %}
+</div>
