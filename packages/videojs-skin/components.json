@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "packages/videojs-skin/components",
+    "utils": "packages/videojs-skin/utils",
+    "ui": "packages/videojs-skin/components/ui",
+    "lib": "packages/videojs-skin/lib",
+    "hooks": "packages/videojs-skin/hooks"
+  },
+  "registries": {
+    "@videojs": "https://shadcn.videojs.org/r/html/scaffold/{name}.json"
+  }
+}
