@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import classNames from "classnames";
 import "@videojs/html/video/player";
@@ -8,7 +8,8 @@ import skinMarkup from "@ilo-org/videojs-skin/skin.html?raw";
 import { VideoNewProps } from "./VideoNew.props";
 
 const MEDIA_SLOT_SELECTOR = "[data-media-slot]";
-const playerHtml = { __html: skinMarkup };
+// Popups are linked to their trigger buttons by id, so each player needs its own.
+const POPUP_ID_PREFIX = /ilo-video-popup-/g;
 
 const VideoNew = ({
   src,
@@ -21,6 +22,16 @@ const VideoNew = ({
 }: VideoNewProps) => {
   const baseClass = "ilo--video";
   const [player, setPlayer] = useState<HTMLElement | null>(null);
+  const playerId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const playerHtml = useMemo(
+    () => ({
+      __html: skinMarkup.replace(
+        POPUP_ID_PREFIX,
+        `ilo-video-popup-${playerId}-`
+      ),
+    }),
+    [playerId]
+  );
 
   const mediaSlot = useMemo(
     () => player?.querySelector<HTMLElement>(MEDIA_SLOT_SELECTOR) ?? null,

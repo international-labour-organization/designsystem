@@ -48,16 +48,39 @@
 </media-slider-preview>
 </media-time-slider>
 </div>
-<media-captions-button class="media-button media-captions-button">
+<media-captions-button menu-for="ilo-video-popup-captions" class="media-button media-captions-button">
 <media-icon family="ilo" name="captions" class="media-button-icon">
 </media-icon>
 </media-captions-button>
-<media-mute-button class="media-button media-mute-button">
+<media-menu side="top" align="center" class="media-popup media-captions-menu" id="ilo-video-popup-captions">
+<media-menu-content class="media-captions-menu-content">
+<div class="media-captions-menu-title" aria-hidden="true">Choose subtitles</div>
+<media-captions-radio-group class="media-captions-menu-group">
+<template>
+<media-menu-radio-item class="media-captions-menu-item">
+<span class="media-captions-menu-radio" aria-hidden="true"></span>
+<span data-part="label" class="media-captions-menu-label"></span>
+</media-menu-radio-item>
+</template>
+</media-captions-radio-group>
+</media-menu-content>
+</media-menu>
+<media-mute-button commandfor="ilo-video-popup-volume" class="media-button media-mute-button">
 <media-icon family="ilo" name="volume-off" class="media-button-icon media-mute-button-off-icon">
 </media-icon>
 <media-icon family="ilo" name="volume-on" class="media-button-icon media-mute-button-on-icon">
 </media-icon>
 </media-mute-button>
+<media-volume-popover open-on-hover delay="0" close-delay="150" side="top" class="media-popup media-volume-popover" id="ilo-video-popup-volume">
+<media-volume-slider class="media-volume-slider" orientation="vertical" thumb-alignment="edge">
+<media-slider-track class="media-volume-slider-track">
+<media-slider-fill class="media-volume-slider-fill">
+</media-slider-fill>
+</media-slider-track>
+<media-slider-thumb class="media-volume-slider-thumb">
+</media-slider-thumb>
+</media-volume-slider>
+</media-volume-popover>
 <media-fullscreen-button class="media-button media-fullscreen-button">
 <media-icon family="ilo" name="fullscreen-enter" class="media-button-icon media-fullscreen-button-enter-icon">
 </media-icon>

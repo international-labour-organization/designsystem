@@ -46,6 +46,23 @@
         --ilo-color-light-container-bg-inactive,
         rgb(184 196 204)
       );
+      --ilo-video-menu-bg: var(
+        --ilo-color-light-container-bg-subtle,
+        rgb(235 245 253)
+      );
+      --ilo-video-menu-text: var(--ilo-color-light-text-default, rgb(45 45 45));
+      --ilo-video-menu-radio: var(
+        --ilo-color-light-border-default,
+        rgb(184 196 204)
+      );
+      --ilo-video-menu-radio-checked: var(
+        --ilo-color-light-border-brand-3,
+        rgb(35 0 80)
+      );
+      --ilo-video-focus: var(
+        --ilo-color-light-feedback-warning-default,
+        rgb(255 202 40)
+      );
       --ilo-video-progress-fill: var(
         --ilo-color-light-feedback-info-light,
         rgb(190 220 250)
@@ -123,7 +140,8 @@
     }
 
     .media-button:hover,
-    .media-button:focus-visible {
+    .media-button:focus-visible,
+    .media-button[aria-expanded="true"] {
       background-color: var(--ilo-video-control-hover-bg);
       color: var(--ilo-video-control-hover-fg);
     }
@@ -435,6 +453,191 @@
 
       &[data-disabled] .media-time-slider-preview {
         display: none;
+      }
+    }
+    /* ======================================
+     * Popups (captions menu, volume)
+     * ====================================== */
+
+    /* Popups render in the top layer, so reset the UA [popover] styles. */
+    .media-popup {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      color: var(--ilo-video-menu-text);
+      z-index: 40;
+    }
+
+    .media-popup:not([data-open]) {
+      display: none;
+    }
+
+    /* Captions menu */
+    .media-captions-menu {
+      --media-popover-side-offset: calc(8 * var(--ilo-video-px));
+      min-width: calc(190 * var(--ilo-video-px));
+      max-width: var(--media-popover-available-width, none);
+      background-color: var(--ilo-video-menu-bg);
+      padding-block: calc(8 * var(--ilo-video-px)) calc(4 * var(--ilo-video-px));
+      line-height: calc(20 * var(--ilo-video-px));
+    }
+
+    .media-captions-menu-content {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: start;
+      gap: calc(8 * var(--ilo-video-px));
+      outline-style: none;
+    }
+
+    .media-captions-menu-title {
+      padding-inline: calc(12 * var(--ilo-video-px));
+      font-size: calc(16 * var(--ilo-video-px));
+      font-weight: 700;
+    }
+
+    .media-captions-menu-group {
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--ilo-video-px));
+      max-height: calc(200 * var(--ilo-video-px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--ilo-video-menu-radio) transparent;
+    }
+
+    .media-captions-menu-item {
+      display: flex;
+      align-items: center;
+      gap: calc(8 * var(--ilo-video-px));
+      padding: calc(2 * var(--ilo-video-px)) calc(12 * var(--ilo-video-px));
+      font-size: calc(16 * var(--ilo-video-px));
+      white-space: nowrap;
+      cursor: pointer;
+      outline-style: none;
+      flex-shrink: 0;
+    }
+
+    /* Radio control, mirrors .ilo--radio in @ilo-org/styles. */
+    .media-captions-menu-radio {
+      width: calc(20 * var(--ilo-video-px));
+      height: calc(20 * var(--ilo-video-px));
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--ilo-video-menu-radio);
+    }
+
+    @scope (.media-captions-menu-item[aria-checked="true"]) {
+      .media-captions-menu-radio {
+        background-color: var(--ilo-video-menu-bg);
+        border: calc(4 * var(--ilo-video-px)) solid
+          var(--ilo-video-menu-radio-checked);
+      }
+    }
+
+    @scope (.media-captions-menu-item[data-highlighted]:focus-visible) {
+      .media-captions-menu-radio {
+        outline: calc(2 * var(--ilo-video-px)) solid var(--ilo-video-focus);
+        outline-offset: calc(1 * var(--ilo-video-px));
+      }
+    }
+
+    @media (forced-colors: active) {
+      .media-captions-menu {
+        outline: 1px solid canvastext;
+      }
+
+      .media-captions-menu-radio {
+        forced-color-adjust: none;
+        border: 1px solid canvastext;
+        background-color: canvas;
+      }
+
+      @scope (.media-captions-menu-item[aria-checked="true"]) {
+        .media-captions-menu-radio {
+          background-color: highlight;
+        }
+      }
+    }
+
+    /* Volume */
+    .media-volume-popover {
+      --media-popover-side-offset: calc(6 * var(--ilo-video-px));
+      width: var(--ilo-video-control-size);
+      height: calc(138 * var(--ilo-video-px));
+      padding-block: calc(12 * var(--ilo-video-px));
+      background-color: var(--ilo-video-control-hover-bg);
+    }
+
+    .media-volume-slider {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: pointer;
+      outline-style: none;
+    }
+
+    .media-volume-slider[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    .media-volume-slider-track {
+      width: calc(4 * var(--ilo-video-px));
+      height: 100%;
+      background-color: var(--ilo-video-progress-buffer);
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .media-volume-slider-fill {
+      height: var(--media-slider-fill, 0%);
+      width: 100%;
+      background-color: var(--ilo-video-control-hover-fg);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    .media-volume-slider-thumb {
+      width: calc(16 * var(--ilo-video-px));
+      height: calc(16 * var(--ilo-video-px));
+      border-radius: 50%;
+      background-color: var(--ilo-video-control-hover-fg);
+      position: absolute;
+      bottom: var(--media-slider-fill, 0%);
+      left: 50%;
+      transform: translate(-50%, 50%);
+      outline-style: none;
+    }
+
+    .media-volume-slider-thumb:focus-visible {
+      outline: calc(2 * var(--ilo-video-px)) solid var(--ilo-video-focus);
+      outline-offset: calc(1 * var(--ilo-video-px));
+    }
+
+    @media (forced-colors: active) {
+      .media-volume-popover {
+        outline: 1px solid canvastext;
+      }
+
+      .media-volume-slider-track {
+        forced-color-adjust: none;
+        background-color: canvas;
+        border: 1px solid canvastext;
+      }
+
+      .media-volume-slider-fill,
+      .media-volume-slider-thumb {
+        forced-color-adjust: none;
+        background-color: highlight;
       }
     }
 

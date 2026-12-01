@@ -22,12 +22,22 @@ import "@videojs/html/ui/slider-thumb";
 import "@videojs/html/ui/slider-preview";
 import "@videojs/html/ui/slider-value";
 import "@videojs/html/ui/captions-button";
+import "@videojs/html/ui/menu";
+import "@videojs/html/ui/menu-content";
+import "@videojs/html/ui/menu-radio-item";
+import "@videojs/html/ui/captions-radio-group";
 import "@videojs/html/ui/mute-button";
+import "@videojs/html/ui/volume-popover";
+import "@videojs/html/ui/volume-slider";
 import "@videojs/html/ui/fullscreen-button";
 import "@videojs/html/ui/hotkey";
 import "@videojs/html/ui/gesture";
 import "@videojs/html/ui/status-announcer";
+import { registerI18n } from "@videojs/html/i18n";
 import { registerIcons } from "@videojs/html/icons";
 import { iloIcons } from "./icons";
 
 registerIcons("ilo", iloIcons);
+
+// The design labels the "captions off" option in the subtitles menu "None".
+registerI18n("en", { menu: { off: "None" } });
