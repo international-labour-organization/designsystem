@@ -17,7 +17,7 @@
 
 <div class="app-mobile-menu" role="dialog" aria-label="Menu" hidden
   style="position: fixed; inset: 0; z-index: 10; padding: 24px; overflow: auto; background: var(--ilo-color-light-container-bg-default)">
-  {% include "@components/button/button.twig" with { prefix: "ilo", label: "Close", type: "secondary", size: "small", className: "app-mobile-menu__close" } only %}
+  {% include "@components/button/button.twig" with { label: "Close", type: "secondary", size: "small", className: "app-mobile-menu__close" } %}
   <ul class="app-mobile-menu__items" style="margin-top: 24px; display: grid; gap: 16px"></ul>
   <ul style="margin-top: 24px; padding-top: 24px; display: grid; gap: 16px; border-top: 1px solid var(--ilo-color-light-border-subtle)">
     <li><a href="#account">My account</a></li>

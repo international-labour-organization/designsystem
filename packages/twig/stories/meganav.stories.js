@@ -67,13 +67,12 @@ A header with the top area, the bar and the drawer. The first item has three col
                 {% embed "@components/meganav/parts/column.twig" %}
                   {% block content %}
                     {% include "@components/card_promo/card_promo.twig" with {
-                      prefix: prefix,
                       image: { alt: "", url: [{ breakpoint: "(min-width: 0px)", src: "/images/ilo-headquarters.jpg" }] },
                       title: "About the ILO",
                       intro: "The ILO brings together governments, employers and workers of 187 Member States.",
                       link: "/about",
                       cta: { label: "Learn more about the ILO", url: "/about" },
-                    } only %}
+                    } %}
                   {% endblock %}
                 {% endembed %}
                 {% embed "@components/meganav/parts/column.twig" %}
@@ -91,12 +90,11 @@ A header with the top area, the bar and the drawer. The first item has three col
                 {% embed "@components/meganav/parts/column.twig" %}
                   {% block content %}
                     {% include "@components/card_promo/card_promo.twig" with {
-                      prefix: prefix,
                       eyebrow: "Featured",
                       title: "Centenary Declaration for the Future of Work",
                       intro: "The roadmap for a human-centred future of work.",
                       link: "/centenary",
-                    } only %}
+                    } %}
                   {% endblock %}
                 {% endembed %}
               {% endblock %}
@@ -172,8 +170,7 @@ The root element has the instance as \`element.megaNav\`: \`megaNav.items\` are 
 
 - Pass \`branding\`, \`widgets\` and \`labels\` once, to the root, the parts read them from the Twig context. \`labels.toggle\` takes the item label as \`@label\`, so \`'@label submenu'|t\` works with Drupal's translations.
 - Give each MegaNav on a page its own \`nav_id\`, it prefixes the ids of the toggles and panels. \`id\` is reserved by UI Patterns.
-- Don't use \`only\` on an \`embed\` whose blocks read outer variables, like \`link\` in a loop: the blocks run in the embedded template and won't see them. \`only\` is fine on \`include\`.
-- Components included with \`only\` need \`prefix\` passed explicitly.
+- Don't use \`only\`: the parts and the components inside them read \`prefix\` and the shared props from the Twig context, and the blocks of an \`embed\` wouldn't see outer variables like \`link\` in a loop.
 - Drupal menu links are \`Url\` objects, pass \`link.url.toString()\` as \`href\`.
 - Links are data, for richer content (an icon, a description) use markup of your own in a column. Only the \`links.twig\` groups are collected for **More** and the drawer.
 - \`className\` applies to the part it's passed to only, not to the parts inside it.

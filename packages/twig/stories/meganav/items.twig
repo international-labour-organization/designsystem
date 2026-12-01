@@ -24,13 +24,12 @@
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {% include "@components/card_promo/card_promo.twig" with {
-          prefix: prefix,
           image: { alt: "", url: [{ breakpoint: "(min-width: 0px)", src: "/images/ilo-headquarters.jpg" }] },
           title: "About the ILO",
           intro: "The ILO brings together governments, employers and workers of 187 Member States.",
           link: "#about",
           cta: { label: "Learn more about the ILO", url: "#about" },
-        } only %}
+        } %}
       {% endblock %}
     {% endembed %}
     {% embed "@components/meganav/parts/column.twig" %}
@@ -44,7 +43,7 @@
     {% endembed %}
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
-        {% include "@components/card_promo/card_promo.twig" with promo|merge({ prefix: prefix }) only %}
+        {% include "@components/card_promo/card_promo.twig" with promo %}
       {% endblock %}
     {% endembed %}
   {% endblock %}
@@ -55,23 +54,21 @@
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {% include "@components/card_promo/card_promo.twig" with {
-          prefix: prefix,
           title: "Topics and sectors",
           intro: "The ILO brings together governments, employers and workers of 187 Member States.",
           link: "#topics",
           cta: { label: "View all topics and sectors", url: "#topics" },
-        } only %}
+        } %}
       {% endblock %}
     {% endembed %}
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {# Any markup can go in a column, only the links groups are collected #}
         {% include "@components/dropdown/dropdown.twig" with {
-          prefix: prefix,
           label: "Search topic or sector",
           name: "topic",
           options: topics,
-        } only %}
+        } %}
         {% include "@components/meganav/parts/links.twig" with {
           title: "Browse by key topics",
           links: topics,
@@ -80,7 +77,7 @@
     {% endembed %}
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
-        {% include "@components/card_promo/card_promo.twig" with promo|merge({ prefix: prefix }) only %}
+        {% include "@components/card_promo/card_promo.twig" with promo %}
       {% endblock %}
     {% endembed %}
   {% endblock %}
@@ -91,22 +88,20 @@
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {% include "@components/card_promo/card_promo.twig" with {
-          prefix: prefix,
           title: "Countries and regions",
           intro: "The ILO works in more than 100 countries.",
           link: "#countries",
           cta: { label: "View all countries and regions", url: "#countries" },
-        } only %}
+        } %}
       {% endblock %}
     {% endembed %}
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {% include "@components/dropdown/dropdown.twig" with {
-          prefix: prefix,
           label: "Search country",
           name: "country",
           options: regions,
-        } only %}
+        } %}
         {% include "@components/meganav/parts/links.twig" with {
           title: "Browse by region",
           links: regions,
@@ -146,12 +141,11 @@
     {% embed "@components/meganav/parts/column.twig" %}
       {% block content %}
         {% include "@components/card_promo/card_promo.twig" with {
-          prefix: prefix,
           title: "Labour standards",
           intro: "International labour standards are legal instruments drawn up by the ILO's constituents.",
           link: "#standards",
           cta: { label: "Browse labour standards", url: "#standards" },
-        } only %}
+        } %}
       {% endblock %}
     {% endembed %}
   {% endblock %}

@@ -86,10 +86,10 @@
             {% for item in app_items %}
               {% embed "@components/meganav/parts/item.twig" with { label: item.label, href: item.href, className: "app-menu__item", trigger_class: "app-menu__trigger", panel_class: "app-menu__panel" } %}
                 {% block trigger %}
-                  {% include "@components/icon/icon.twig" with { prefix: "ilo", name: item.icon, size: 20, color: "currentColor" } only %}
+                  {% include "@components/icon/icon.twig" with { name: item.icon, size: 20, color: "currentColor" } %}
                   <span class="app-menu__label">{{ item.label }}</span>
                   {% if item.links %}
-                    {% include "@components/icon/icon.twig" with { prefix: "ilo", name: "chevron_down", size: 16, color: "currentColor", class: "app-menu__chevron" } only %}
+                    {% include "@components/icon/icon.twig" with { name: "chevron_down", size: 16, color: "currentColor", class: "app-menu__chevron" } %}
                   {% endif %}
                 {% endblock %}
                 {% block panel %}
@@ -97,7 +97,7 @@
                     <div class="app-menu__sheet">
                       <a href="{{ item.href }}" class="app-menu__overview">
                         <span class="app-menu__label">{{ item.label }}</span>
-                        {% include "@components/icon/icon.twig" with { prefix: "ilo", name: "arrow_right", size: 20, color: "currentColor" } only %}
+                        {% include "@components/icon/icon.twig" with { name: "arrow_right", size: 20, color: "currentColor" } %}
                       </a>
                       {% include "@components/meganav/parts/links.twig" with { links: item.links, className: "app-menu__links" } %}
                     </div>

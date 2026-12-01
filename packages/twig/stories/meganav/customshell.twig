@@ -27,7 +27,6 @@
                 {% embed "@components/meganav/parts/column.twig" %}
                   {% block content %}
                     {% include "@components/card_detail/card_detail.twig" with {
-                      prefix: prefix,
                       eyebrow: "Next livestream",
                       title: "World Employment and Social Outlook: Trends",
                       dateExtra: "Geneva | 10:00 CET",
@@ -35,7 +34,7 @@
                       link: "#weso",
                       size: "narrow",
                       isvideo: true,
-                    } only %}
+                    } %}
                   {% endblock %}
                 {% endembed %}
               {% endblock %}
@@ -73,11 +72,10 @@
         <div class="shell-nav__widgets">
           <a href="https://www.ilo.org">Go to main ILO website</a>
           {% include "@components/languagetoggle/languagetoggle.twig" with {
-            prefix: "ilo",
             theme: "dark-blue",
             language: widgets.language.language,
             links: widgets.language.links,
-          } only %}
+          } %}
         </div>
         {% include "@components/meganav/parts/search.twig" %}
         {% include "@components/meganav/parts/burger.twig" %}

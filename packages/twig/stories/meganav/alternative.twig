@@ -19,11 +19,10 @@
         {% block content %}
           <div class="alt-top__widgets">
             {% include "@components/languagetoggle/languagetoggle.twig" with {
-              prefix: "ilo",
               theme: "dark",
               language: widgets.language.language,
               links: widgets.language.links,
-            } only %}
+            } %}
           </div>
         {% endblock %}
       {% endembed %}
