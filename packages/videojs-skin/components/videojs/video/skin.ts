@@ -1,4 +1,3 @@
-import "../styles/video/scaffold.css";
 import "./skin.css";
 import "@videojs/html/i18n";
 import "@videojs/html/ui/container";

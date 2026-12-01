@@ -1,14 +1,15 @@
-/*
- * ILO video skin.
- *
- * Mirrors the design of the legacy Video.js player in
- * packages/styles/scss/components/_video.scss:
- *
- * - Before playback starts (and once it ends) a play button and the duration
- *   sit in the top-left corner of the player.
- * - Once playback starts, a 40px control bar sits along the bottom of the
- *   player and is shown while the user is active.
- */
+@property --media-slider-fill {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@property --media-slider-buffer {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
 @layer components {
   @scope (.media-skin[data-theme="scaffold"][data-preset="video"]) {
     :scope {
@@ -83,7 +84,6 @@
       height: 100%;
       min-width: 0;
       min-height: 0;
-      font-family: var(--media-font-family, inherit);
       font-size: calc(14 * var(--ilo-video-px));
       line-height: 1.25;
       color: var(--ilo-video-control-fg);
@@ -96,6 +96,10 @@
 
     :scope.media-video {
       background-color: #000;
+    }
+
+    :scope:fullscreen {
+      --media-object-fit: contain;
     }
 
     /* ======================================
@@ -385,6 +389,7 @@
 
     @scope (.media-time-slider[data-dragging]) {
       .media-time-slider-fill {
+        /* --media-slider-pointer is provided by video.js (https://videojs.org/docs/framework/html/reference/components/slider#root-css-custom-properties) */
         width: var(--media-slider-pointer, 0%);
       }
     }
@@ -477,6 +482,7 @@
     .media-captions-menu {
       --media-popover-side-offset: calc(8 * var(--ilo-video-px));
       min-width: calc(190 * var(--ilo-video-px));
+      /* --media-popover-available-width is provided by video.js (https://videojs.org/docs/framework/html/reference/components/popover#root-css-custom-properties) */
       max-width: var(--media-popover-available-width, none);
       background-color: var(--ilo-video-menu-bg);
       padding-block: calc(8 * var(--ilo-video-px)) calc(4 * var(--ilo-video-px));
@@ -701,15 +707,5 @@
       position: absolute;
       overflow: hidden;
     }
-  }
-
-  .media-container > slot::slotted(video) {
-    object-fit: var(--media-object-fit, contain);
-    object-position: var(--media-object-position, center);
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    display: block;
-    height: 100% !important;
   }
 }
