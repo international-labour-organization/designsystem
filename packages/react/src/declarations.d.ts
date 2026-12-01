@@ -46,6 +46,14 @@ declare global {
       "video-player": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement>,
         HTMLElement
+      > & { poster?: string };
+      "media-poster": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      > & { class?: string };
+      "media-i18n": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
       >;
     }
   }

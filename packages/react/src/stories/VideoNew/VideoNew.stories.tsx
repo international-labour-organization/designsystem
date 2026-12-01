@@ -1,12 +1,32 @@
 import { Meta, StoryObj } from "@storybook/react-vite";
 import VideoNew from "../../components/VideoNew/VideoNew";
+import * as videoNewArgs from "../../components/VideoNew/VideoNew.args";
 
 const meta: Meta<typeof VideoNew> = {
   title: "Components/Media/VideoNew",
   component: VideoNew,
   tags: ["autodocs"],
+  argTypes: {
+    theme: {
+      control: "select",
+      options: ["light", "dark"],
+    },
+    lang: {
+      control: "text",
+    },
+  },
 };
 
 export default meta;
 
-export const Default: StoryObj<typeof VideoNew> = {};
+type Story = StoryObj<typeof VideoNew>;
+
+export const VideoFileMedia: Story = {
+  name: "Media file",
+  args: videoNewArgs.videofile,
+};
+
+export const VideoFileWithCaptions: Story = {
+  name: "Media with captions",
+  args: videoNewArgs.videofileWithCaptions,
+};

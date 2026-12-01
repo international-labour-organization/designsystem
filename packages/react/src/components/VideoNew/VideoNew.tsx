@@ -1,26 +1,73 @@
+import { useCallback, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import classNames from "classnames";
 import "@videojs/html/video/player";
 import "@ilo-org/videojs-skin";
 import "@ilo-org/videojs-skin/skin.css";
 import skinMarkup from "@ilo-org/videojs-skin/skin.html?raw";
+import { VideoNewProps } from "./VideoNew.props";
 
-const VIDEO_SRC =
-  "https://stream.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/highest.mp4";
+const MEDIA_SLOT_SELECTOR = "[data-media-slot]";
+const playerHtml = { __html: skinMarkup };
 
-const MEDIA_PLACEHOLDER = "<!-- Add a compatible media component here. -->";
+const VideoNew = ({
+  src,
+  className,
+  caption,
+  theme,
+  poster,
+  tracks,
+  lang,
+}: VideoNewProps) => {
+  const baseClass = "ilo--video";
+  const [player, setPlayer] = useState<HTMLElement | null>(null);
 
-const media = `
-<video src="${VIDEO_SRC}" playsinline>
-  <a href="https://videojs.org/help">Video player not working?</a>
-</video>`;
+  const mediaSlot = useMemo(
+    () => player?.querySelector<HTMLElement>(MEDIA_SLOT_SELECTOR) ?? null,
+    [player]
+  );
 
-const playerMarkup = skinMarkup.replace(MEDIA_PLACEHOLDER, media);
+  const playerRef = useCallback((el: HTMLElement | null) => setPlayer(el), []);
 
-const VideoNew = () => {
+  const videoClasses = classNames(className, {
+    [baseClass]: true,
+    [`${baseClass}__theme__${theme}`]: theme,
+  });
+
   return (
-    <video-player
-      style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
-      dangerouslySetInnerHTML={{ __html: playerMarkup }}
-    />
+    <figure className={videoClasses}>
+      <div className={`${baseClass}--wrapper`}>
+        <media-i18n lang={lang}>
+          <video-player
+            ref={playerRef}
+            poster={poster?.src}
+            style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
+            dangerouslySetInnerHTML={playerHtml}
+          />
+        </media-i18n>
+        {mediaSlot &&
+          createPortal(
+            <>
+              <video src={src} playsInline preload="auto">
+                {tracks?.map((track) => (
+                  <track
+                    key={`${track.srclang}-${track.src}`}
+                    kind={track.kind ?? "captions"}
+                    src={track.src}
+                    srcLang={track.srclang}
+                    label={track.label}
+                    default={track.default}
+                  />
+                ))}
+              </video>
+            </>,
+            mediaSlot
+          )}
+      </div>
+      {caption && (
+        <figcaption className={`${baseClass}--caption`}>{caption}</figcaption>
+      )}
+    </figure>
   );
 };
 
