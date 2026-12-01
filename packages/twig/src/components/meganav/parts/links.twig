@@ -1,0 +1,23 @@
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set links_class = prefix ~ "--mega-nav-links" %}
+
+<div class="{{ links_class }} {{ own_class }}" data-meganav-links>
+  {% if title %}
+    <p class="{{ links_class }}__title">{{ title }}</p>
+  {% endif %}
+  <ul class="{{ links_class }}__list">
+    {% for link in links|default([]) %}
+      {% set link_current = link.current|default(false) is same as(true) ? "true" : link.current|default(false) %}
+      <li class="{{ links_class }}__item">
+        <a
+          class="{{ links_class }}__link"
+          href="{{ link.href }}"
+          data-label="{{ link.label }}"
+          {% if link.target|default(false) %}target="{{ link.target }}"{% endif %}
+          {% if link_current %}aria-current="{{ link_current }}"{% endif %}
+        >{{ link.label }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

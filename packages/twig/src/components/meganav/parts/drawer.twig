@@ -1,0 +1,76 @@
+{% set mobile_class = prefix ~ "--nav-mobile" %}
+{% set drawer_class = prefix ~ "--nav-mobile-drawer" %}
+{% set labels = { drawer: "Navigation", back: "Menu home", close: "Close navigation", overview: "Overview" }|merge(labels|default({})) %}
+{% set title_id = meganav_id|default("meganav") ~ "-drawer-title" %}
+
+<template data-meganav-drawer data-overview="{{ labels.overview }}">
+  <div class="{{ drawer_class }} {{ className|default('') }}" role="dialog" aria-modal="true" aria-label="{{ labels.drawer }}" aria-hidden="true" data-meganav-drawer-main>
+    <div class="{{ drawer_class }}__header">
+      <div class="{{ drawer_class }}__header-main">
+        {% if branding %}
+          <div class="{{ mobile_class }}__branding">
+            <div class="{{ mobile_class }}__logo">
+              <img src="{{ branding.logo.drawer|default(branding.logo.main) }}" alt=""/>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      <button class="{{ drawer_class }}__header-close" aria-label="{{ labels.close }}" data-meganav-close>
+        <span class="{{ drawer_class }}__header-close__icon"></span>
+      </button>
+    </div>
+    <div class="{{ drawer_class }}__container">
+      <div class="{{ drawer_class }}__widgets">
+        <div class="{{ mobile_class }}__widgets">
+          {% if widgets.search %}
+            <div class="{{ mobile_class }}__widgets-search-input">
+              {% include "@components/meganav/parts/searchfield.twig" with { search: widgets.search, fieldId: meganav_id|default("meganav") ~ "-search-input-mobile" } %}
+            </div>
+          {% endif %}
+          {% if widgets.language %}
+            <button type="button" class="{{ mobile_class }}__widgets-language" aria-expanded="false" data-meganav-language>
+              <span class="{{ mobile_class }}__widgets-language__label">{{ widgets.language.label }}: {{ widgets.language.language }}</span>
+              <span class="{{ mobile_class }}__widgets-language__icon"></span>
+            </button>
+          {% endif %}
+        </div>
+      </div>
+      <ul class="{{ prefix }}--nav-mobile-menu" data-meganav-drawer-menu></ul>
+    </div>
+  </div>
+
+  <div class="{{ drawer_class }} {{ mobile_class }}__nested" role="dialog" aria-modal="true" aria-labelledby="{{ title_id }}" aria-hidden="true" data-meganav-drawer-nested>
+    <div class="{{ drawer_class }}__header">
+      <div class="{{ drawer_class }}__header-main">
+        <button type="button" class="{{ mobile_class }}__nested__header" data-meganav-back>
+          <span class="{{ mobile_class }}__nested__header__icon"></span>{{ labels.back }}
+        </button>
+      </div>
+      <button class="{{ drawer_class }}__header-close" aria-label="{{ labels.close }}" data-meganav-close>
+        <span class="{{ drawer_class }}__header-close__icon"></span>
+      </button>
+    </div>
+    <div class="{{ drawer_class }}__container">
+      <div class="{{ drawer_class }}__widgets">
+        <span id="{{ title_id }}" class="{{ mobile_class }}__nested__title" data-meganav-nested-title></span>
+      </div>
+      <div data-meganav-nested-content></div>
+    </div>
+  </div>
+
+  <template data-meganav-drawer-entry>
+    <li><button type="button" class="{{ mobile_class }}__more" aria-expanded="false"><span class="{{ mobile_class }}__more__icon"></span></button></li>
+  </template>
+  <template data-meganav-drawer-link>
+    <li class="{{ prefix }}--nav-mobile-menu__item"><a class="{{ prefix }}--nav-mobile-menu__link"></a></li>
+  </template>
+
+  {% if widgets.language %}
+    <template data-meganav-languages data-title="{{ widgets.language.label }}">
+      {% include "@components/nav/mobile/mobilemenulist.twig" with {
+        prefix: prefix,
+        menu: [{ label: widgets.language.language, href: "#", isActive: true }]|merge(widgets.language.links),
+      } only %}
+    </template>
+  {% endif %}
+</template>
