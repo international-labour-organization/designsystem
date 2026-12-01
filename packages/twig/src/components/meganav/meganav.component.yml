@@ -2,9 +2,9 @@ meganav:
   namespace: Components/Navigation
   use: "@components/meganav/meganav.twig"
   label: MegaNav
-  description: The main navigation with mega menu panels. The items and their panels are rendered on the server, the items that don't fit the bar move under "More" and the mobile drawer is built from the same items on the client.
+  description: The root of the main navigation with mega menu panels. Embed it and compose the parts from ./parts inside its content block. The items and their panels are rendered on the server, the items that don't fit the bar move under "More" and the mobile drawer lists the same items on the client.
   fields:
-    id:
+    nav_id:
       type: string
       label: Id
       description: Prefix of the ids of the toggles and panels, unique on the page
@@ -12,7 +12,7 @@ meganav:
     branding:
       type: object
       label: Branding
-      description: The logo, its link and the tagline
+      description: The logo, its link and the tagline, read by the top, bar and drawer parts
       required: true
       preview:
         href: "#"
@@ -27,7 +27,7 @@ meganav:
     widgets:
       type: object
       label: Widgets
-      description: The language toggle and the search field
+      description: The language toggle and the search field, read by the top, search and drawer parts
       preview:
         language:
           label: "Language"
@@ -43,165 +43,45 @@ meganav:
     labels:
       type: object
       label: Labels
-      description: The strings of the navigation, the toggle label takes the item label as %s
+      description: The strings of the navigation, the toggle label takes the item label as @label
       preview:
         nav: "Main"
         more: "More"
         menu: "Open navigation"
         back: "Menu home"
         close: "Close navigation"
+        drawer: "Navigation"
         overview: "Overview"
         search: "Search"
-        toggle: "%s submenu"
-    items:
-      type: object
-      label: Items
-      description: The items of the bar. Without columns an item is a plain link. Each column can hold a promo card, a dropdown and a group of links, the links are collected for "More" and the mobile drawer
-      preview:
-        - label: "About the ILO"
-          href: "#about"
-          columns:
-            - promo:
-                title: "About the ILO"
-                intro: "The ILO brings together governments, employers and workers of 187 Member States."
-                link: "#about"
-                image:
-                  alt: ""
-                  url:
-                    - breakpoint: "(min-width: 0px)"
-                      src: "/images/ilo-headquarters.jpg"
-                cta:
-                  label: "Learn more about the ILO"
-                  url: "#about"
-            - links:
-                items:
-                  - label: "Mission and impact"
-                    href: "#mission"
-                  - label: "How the ILO works"
-                    href: "#structure"
-                  - label: "Director-General"
-                    href: "#dg"
-            - promo:
-                eyebrow: "Eyebrow"
-                title: "This is a title promoting a key page of this menu item"
-                intro: "We advance social justice and promote decent work by setting labour standards, developing policies and devising programmes."
-                link: "#promo"
-        - label: "Topics and sectors"
-          href: "#topics"
-          columns:
-            - promo:
-                title: "Topics and sectors"
-                intro: "The ILO brings together governments, employers and workers of 187 Member States."
-                link: "#topics"
-                cta:
-                  label: "View all topics and sectors"
-                  url: "#topics"
-            - links:
-                title: "Browse by key topics"
-                items:
-                  - label: "Child Labour"
-                    href: "#child-labour"
-                  - label: "Collective Bargaining and Labour Relations"
-                    href: "#collective-bargaining-and-labour-relations"
-                  - label: "Forced labour"
-                    href: "#forced-labour"
-                  - label: "Freedom of Association"
-                    href: "#freedom-of-association"
-                  - label: "Safety and Health at Work"
-                    href: "#safety-and-health-at-work"
-            - promo:
-                eyebrow: "Eyebrow"
-                title: "This is a title promoting a key page of this menu item"
-                intro: "We advance social justice and promote decent work by setting labour standards, developing policies and devising programmes."
-                link: "#promo"
-        - label: "Countries and regions"
-          href: "#countries"
-          columns:
-            - promo:
-                title: "Countries and regions"
-                intro: "The ILO works in more than 100 countries."
-                link: "#countries"
-                cta:
-                  label: "View all countries and regions"
-                  url: "#countries"
-            - links:
-                title: "Browse by region"
-                items:
-                  - label: "Africa"
-                    href: "#africa"
-                  - label: "Latin America and the Caribbean"
-                    href: "#latin-america-and-the-caribbean"
-                  - label: "Arab States"
-                    href: "#arab-states"
-                  - label: "Asia and the Pacific"
-                    href: "#asia-and-the-pacific"
-                  - label: "Europe and Central Asia"
-                    href: "#europe-and-central-asia"
-        - label: "Research and publications"
-          href: "#research"
-          columns:
-            - links:
-                items:
-                  - label: "Flagship reports"
-                    href: "#flagship"
-                  - label: "All publications"
-                    href: "#publications"
-                  - label: "International Labour Review"
-                    href: "#journal"
-        - label: "Data and statistics"
-          href: "#data"
-        - label: "Labour standards"
-          href: "#standards"
-          columns:
-            - links:
-                items:
-                  - label: "NORMLEX - Information System on International Labour Standards"
-                    href: "#normlex"
-                  - label: "Committee on Freedom of Association"
-                    href: "#cfa"
-                  - label: "Maritime Labour Conference"
-                    href: "#mlc"
-            - promo:
-                title: "Labour standards"
-                intro: "International labour standards are legal instruments drawn up by the ILO's constituents."
-                link: "#standards"
-                cta:
-                  label: "Browse labour standards"
-                  url: "#standards"
-        - label: "Partnerships"
-          href: "#partnerships"
-          columns:
-            - links:
-                items:
-                  - label: "Development cooperation dashboard"
-                    href: "#dashboard"
-                  - label: "ILO and the multilateral system"
-                    href: "#multilateral"
-                  - label: "Funding partners"
-                    href: "#funding"
-                  - label: "South-South partnership"
-                    href: "#south-south"
-        - label: "News and events"
-          href: "#news"
-          columns:
-            - links:
-                items:
-                  - label: "Newsroom"
-                    href: "#newsroom"
-                  - label: "Governing Body"
-                    href: "#gb"
-                  - label: "International Labour Conference"
-                    href: "#ilc"
-                  - label: "Events"
-                    href: "#events"
+        toggle: "@label submenu"
   settings:
-    hoverDelay:
-      type: object
-      label: Hover delay
-      description: The delay in ms before a panel opens or closes on hover
-      preview:
-        open: 100
-        close: 300
+    as:
+      type: select
+      label: Element
+      description: The element of the root
+      default: header
+      options:
+        header: header
+        div: div
+      preview: "header"
+    transparent:
+      type: boolean
+      label: Transparent
+      description: Without the backgrounds of the top area and the bar, for a header over an image. The text stays white, so what is behind it needs enough contrast
+      default: false
+      preview: false
+    hover_open:
+      type: number
+      label: Hover open delay
+      description: The delay in ms before a panel opens on hover
+      default: 100
+      preview: 100
+    hover_close:
+      type: number
+      label: Hover close delay
+      description: The delay in ms before a panel closes on hover
+      default: 300
+      preview: 300
   variants:
     default:
       label: Default

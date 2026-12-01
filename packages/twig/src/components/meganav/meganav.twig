@@ -1,20 +1,18 @@
-{# meganav.twig, the default layout composed from the parts in ./parts.
-   For another layout, compose the parts yourself inside parts/root.twig #}
+{% set prefix = prefix|default("ilo") %}
+{# Cleared so the parts inside don't inherit it #}
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set element = as|default("header") %}
+{# UI Patterns reserves id #}
+{% set meganav_id = nav_id|default(id|default("meganav")) %}
+{% set id = null %}
 
-{% embed "@components/meganav/parts/root.twig" %}
-  {% block content %}
-    {% include "@components/meganav/parts/top.twig" %}
-    {% embed "@components/meganav/parts/bar.twig" %}
-      {% block content %}
-        {% embed "@components/meganav/parts/menu.twig" %}
-          {% block content %}
-            {% include "@components/meganav/parts/items.twig" %}
-          {% endblock %}
-        {% endembed %}
-        {% include "@components/meganav/parts/search.twig" %}
-        {% include "@components/meganav/parts/burger.twig" %}
-      {% endblock %}
-    {% endembed %}
-    {% include "@components/meganav/parts/drawer.twig" %}
-  {% endblock %}
-{% endembed %}
+<{{ element }}
+  class="{{ prefix }}--mega-nav{{ transparent|boolval ? " " ~ prefix ~ "--mega-nav--transparent" }} {{ own_class }}"
+  data-loadcomponent="MegaNav"
+  data-prefix="{{ prefix }}"
+  data-hover-open="{{ hover_open|default(100) }}"
+  data-hover-close="{{ hover_close|default(300) }}"
+>
+  {% block content %}{% endblock %}
+</{{ element }}>
