@@ -377,6 +377,9 @@ importers:
       '@ilo-org/typescript-config':
         specifier: workspace:*
         version: link:../../config/typescript-config
+      '@ilo-org/videojs-skin':
+        specifier: workspace:*
+        version: link:../videojs-skin
       '@storybook/addon-docs':
         specifier: 10.6.5
         version: 10.6.5(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(storybook@10.6.5(@types/react@18.3.31)(prettier@3.9.9)(react@18.3.1))
@@ -419,6 +422,9 @@ importers:
       '@types/video.js':
         specifier: 7.3.57
         version: 7.3.57
+      '@videojs/html':
+        specifier: 10.7.0
+        version: 10.7.0(react@18.3.1)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.1))
@@ -10528,7 +10534,11 @@ snapshots:
       jest-runner: 26.6.3
       jest-runtime: 26.6.3
     transitivePeerDependencies:
+      - bufferutil
+      - canvas
       - supports-color
+      - ts-node
+      - utf-8-validate
 
   '@jest/test-sequencer@27.5.1':
     dependencies:

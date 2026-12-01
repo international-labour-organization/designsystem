@@ -6,6 +6,11 @@
     "url": "https://github.com/international-labour-organization/designsystem.git",
     "directory": "packages/videojs-skin"
   },
+  "exports": {
+    ".": "./components/videojs/video/skin.ts",
+    "./skin.css": "./components/videojs/video/skin.css",
+    "./skin.html": "./components/videojs/video/skin.html"
+  },
   "dependencies": {
     "@videojs/html": "10.7.0"
   }

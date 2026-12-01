@@ -15,6 +15,11 @@ declare module "*.jpg" {
   export default content;
 }
 
+declare module "*?raw" {
+  const content: string;
+  export default content;
+}
+
 declare module "video.js" {
   interface VideoJsPlayerOptionsAugmentation extends videojs.PlayerOptions {
     liveTracker: boolean;
@@ -34,3 +39,14 @@ declare module "video.js" {
 }
 
 declare module "videojs-youtube" {}
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      "video-player": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      >;
+    }
+  }
+}
