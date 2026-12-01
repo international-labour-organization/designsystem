@@ -1,13 +1,11 @@
-{# The default parts with a mobile menu of the site's own instead of parts/drawer.twig #}
-
-{% embed "@components/meganav/parts/root.twig" %}
+{% embed "@components/meganav/meganav.twig" %}
   {% block content %}
     {% include "@components/meganav/parts/top.twig" %}
     {% embed "@components/meganav/parts/bar.twig" %}
       {% block content %}
         {% embed "@components/meganav/parts/menu.twig" %}
           {% block content %}
-            {% include "@components/meganav/parts/items.twig" %}
+            {% include "./items.twig" %}
           {% endblock %}
         {% endembed %}
         {% include "@components/meganav/parts/search.twig" %}
@@ -17,7 +15,6 @@
   {% endblock %}
 {% endembed %}
 
-{# Filled from the meganav:drawer event, see the story #}
 <div class="app-mobile-menu" role="dialog" aria-label="Menu" hidden
   style="position: fixed; inset: 0; z-index: 10; padding: 24px; overflow: auto; background: var(--ilo-color-light-container-bg-default)">
   {% include "@components/button/button.twig" with { prefix: "ilo", label: "Close", type: "secondary", size: "small", className: "app-mobile-menu__close" } only %}

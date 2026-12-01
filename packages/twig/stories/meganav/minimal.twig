@@ -1,12 +1,10 @@
-{# The leanest shell: the bar and the menu only #}
-
-{% embed "@components/meganav/parts/root.twig" %}
+{% embed "@components/meganav/meganav.twig" %}
   {% block content %}
     {% embed "@components/meganav/parts/bar.twig" with { logo: "none" } %}
       {% block content %}
         {% embed "@components/meganav/parts/menu.twig" %}
           {% block content %}
-            {% include "@components/meganav/parts/items.twig" %}
+            {% include "./items.twig" %}
           {% endblock %}
         {% endembed %}
       {% endblock %}

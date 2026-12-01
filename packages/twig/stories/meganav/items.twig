@@ -1,0 +1,188 @@
+{% set promo = {
+  eyebrow: "Eyebrow",
+  title: "This is a title promoting a key page of this menu item",
+  intro: "We advance social justice and promote decent work by setting labour standards, developing policies and devising programmes.",
+  link: "#promo",
+} %}
+{% set topics = [
+  { label: "Child Labour", value: "Child Labour", href: "#child-labour" },
+  { label: "Collective Bargaining and Labour Relations", value: "Collective Bargaining and Labour Relations", href: "#collective-bargaining-and-labour-relations" },
+  { label: "Forced labour", value: "Forced labour", href: "#forced-labour" },
+  { label: "Freedom of Association", value: "Freedom of Association", href: "#freedom-of-association" },
+  { label: "Safety and Health at Work", value: "Safety and Health at Work", href: "#safety-and-health-at-work" },
+] %}
+{% set regions = [
+  { label: "Africa", value: "Africa", href: "#africa" },
+  { label: "Latin America and the Caribbean", value: "Latin America and the Caribbean", href: "#latin-america-and-the-caribbean" },
+  { label: "Arab States", value: "Arab States", href: "#arab-states" },
+  { label: "Asia and the Pacific", value: "Asia and the Pacific", href: "#asia-and-the-pacific" },
+  { label: "Europe and Central Asia", value: "Europe and Central Asia", href: "#europe-and-central-asia" },
+] %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "About the ILO", href: "#about" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with {
+          prefix: prefix,
+          image: { alt: "", url: [{ breakpoint: "(min-width: 0px)", src: "/images/ilo-headquarters.jpg" }] },
+          title: "About the ILO",
+          intro: "The ILO brings together governments, employers and workers of 187 Member States.",
+          link: "#about",
+          cta: { label: "Learn more about the ILO", url: "#about" },
+        } only %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/meganav/parts/links.twig" with { links: [
+          { label: "Mission and impact", href: "#mission" },
+          { label: "How the ILO works", href: "#structure" },
+          { label: "Director-General", href: "#dg" },
+        ] } %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with promo|merge({ prefix: prefix }) only %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "Topics and sectors", href: "#topics" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with {
+          prefix: prefix,
+          title: "Topics and sectors",
+          intro: "The ILO brings together governments, employers and workers of 187 Member States.",
+          link: "#topics",
+          cta: { label: "View all topics and sectors", url: "#topics" },
+        } only %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {# Any markup can go in a column, only the links groups are collected #}
+        {% include "@components/dropdown/dropdown.twig" with {
+          prefix: prefix,
+          label: "Search topic or sector",
+          name: "topic",
+          options: topics,
+        } only %}
+        {% include "@components/meganav/parts/links.twig" with {
+          title: "Browse by key topics",
+          links: topics,
+        } %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with promo|merge({ prefix: prefix }) only %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "Countries and regions", href: "#countries" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with {
+          prefix: prefix,
+          title: "Countries and regions",
+          intro: "The ILO works in more than 100 countries.",
+          link: "#countries",
+          cta: { label: "View all countries and regions", url: "#countries" },
+        } only %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/dropdown/dropdown.twig" with {
+          prefix: prefix,
+          label: "Search country",
+          name: "country",
+          options: regions,
+        } only %}
+        {% include "@components/meganav/parts/links.twig" with {
+          title: "Browse by region",
+          links: regions,
+        } %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "Research and publications", href: "#research" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/meganav/parts/links.twig" with { links: [
+          { label: "Flagship reports", href: "#flagship" },
+          { label: "All publications", href: "#publications" },
+          { label: "International Labour Review", href: "#journal" },
+        ] } %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% include "@components/meganav/parts/item.twig" with { label: "Data and statistics", href: "#data" } %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "Labour standards", href: "#standards" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/meganav/parts/links.twig" with { links: [
+          { label: "NORMLEX - Information System on International Labour Standards", href: "#normlex" },
+          { label: "Committee on Freedom of Association", href: "#cfa" },
+          { label: "Maritime Labour Conference", href: "#mlc" },
+        ] } %}
+      {% endblock %}
+    {% endembed %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/card_promo/card_promo.twig" with {
+          prefix: prefix,
+          title: "Labour standards",
+          intro: "International labour standards are legal instruments drawn up by the ILO's constituents.",
+          link: "#standards",
+          cta: { label: "Browse labour standards", url: "#standards" },
+        } only %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "Partnerships", href: "#partnerships" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/meganav/parts/links.twig" with { links: [
+          { label: "Development cooperation dashboard", href: "#dashboard" },
+          { label: "ILO and the multilateral system", href: "#multilateral" },
+          { label: "Funding partners", href: "#funding" },
+          { label: "South-South partnership", href: "#south-south" },
+        ] } %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
+
+{% embed "@components/meganav/parts/item.twig" with { label: "News and events", href: "#news" } %}
+  {% block panel %}
+    {% embed "@components/meganav/parts/column.twig" %}
+      {% block content %}
+        {% include "@components/meganav/parts/links.twig" with { links: [
+          { label: "Newsroom", href: "#newsroom" },
+          { label: "Governing Body", href: "#gb" },
+          { label: "International Labour Conference", href: "#ilc" },
+          { label: "Events", href: "#events" },
+        ] } %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}
