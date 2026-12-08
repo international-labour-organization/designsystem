@@ -39,29 +39,45 @@ If you need to import the fonts for Google for some reason, you can also do this
 
 This package includes a subset of [Overpass](https://fonts.google.com/specimen/Overpass), [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), and [Vazirmatn](https://fonts.google.com/specimen/Vazirmatn) fonts used in ILO projects.
 
-| font-family | font-weight | font-style | file                    |
-| ----------- | ----------- | ---------- | ----------------------- |
-| "Overpass"  | normal      | normal     | Overpass-Regular        |
-| "Overpass"  | normal      | italic     | Overpass-Italic         |
-| "Overpass"  | 300         | normal     | Overpass-Light          |
-| "Overpass"  | 700         | normal     | Overpass-SemiBold       |
-| "Overpass"  | 700         | italic     | Overpass-SemiBoldItalic |
-| "Noto Sans" | normal      | normal     | NotoSans                |
-| "Noto Sans" | normal      | italic     | NotoSans-Italic         |
-| "Noto Sans" | 700         | normal     | NotoSans-Bold           |
-| "Noto Sans" | 700         | italic     | NotoSans-BoldItalic     |
-| "Vazirmatn" | normal      | normal     | Vazirmatn-Regular       |
-| "Vazirmatn" | normal      | italic     | Vazirmatn-Regular       |
-| "Vazirmatn" | 700         | normal     | Vazirmatn-Bold          |
+| font-family | font-weight | font-style | file                       |
+| ----------- | ----------- | ---------- | -------------------------- |
+| "Overpass"  | 300 500 700 | normal     | subsets/overpass-normal-*  |
+| "Overpass"  | 500 700     | italic     | subsets/overpass-italic-*  |
+| "Noto Sans" | 400 700     | normal     | subsets/noto-sans-normal-* |
+| "Noto Sans" | 400 700     | italic     | subsets/noto-sans-italic-* |
+| "Vazirmatn" | normal      | normal     | Vazirmatn-Regular          |
+| "Vazirmatn" | normal      | italic     | Vazirmatn-Regular          |
+| "Vazirmatn" | 700         | normal     | Vazirmatn-Bold             |
 
-### Formats
+### Subsets
 
-All fonts-face declarations include files in the following formats:
+`fonts.css` and `index.scss` load Overpass and Noto Sans split by script, as `.woff2` files in `assets/subsets`. Every file is declared with a `unicode-range`, so the browser only downloads the scripts a page uses: an English page loads the `latin` files only, a Russian page adds `cyrillic`.
 
-- `.eot`
-- `.woff`
-- `.woff2`
-- `.ttf`
+| subset         | covers                                                                |
+| -------------- | --------------------------------------------------------------------- |
+| `latin`        | English, French, Spanish, German and other Western European languages |
+| `latin-ext`    | Polish, Czech, Hungarian, Romanian, Turkish, Baltic languages         |
+| `vietnamese`   | Vietnamese                                                            |
+| `cyrillic`     | Russian, Ukrainian, Bulgarian, Serbian                                |
+| `cyrillic-ext` | Kazakh, Tatar and other extended Cyrillic                             |
+| `greek`        | Modern Greek, Noto Sans only                                          |
+| `greek-ext`    | Polytonic Greek, Noto Sans only                                       |
+| `devanagari`   | Hindi, Marathi, Nepali, Noto Sans only                                |
+| `symbols`      | Arrows, maths, fractions, superscripts and shapes                     |
+
+The script files are variable fonts: one file per family, style and subset covers every weight, named `<family>-<style>-<subset>.woff2`. Symbols are available separately, one file per weight, named `<family>-<style>-symbols-<weight>.woff2`. Like the others, a symbols file only downloads on a page that uses one of its characters.
+
+To start the download with the HTML rather than after the CSS, preload the `latin` files of the fonts above the fold:
+
+```html
+<link
+  rel="preload"
+  href="/path/to/@ilo-org/fonts/assets/subsets/noto-sans-normal-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+```
 
 ## Raw CSS Import files
 
