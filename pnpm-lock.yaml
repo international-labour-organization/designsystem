@@ -424,7 +424,10 @@ importers:
         version: 7.3.57
       '@videojs/html':
         specifier: 10.7.0
-        version: 10.7.0(react@18.3.1)
+        version: 10.7.0(@videojs/youtube-video@10.7.0)(react@18.3.1)
+      '@videojs/youtube-video':
+        specifier: 10.7.0
+        version: 10.7.0
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.1))
@@ -684,7 +687,7 @@ importers:
         version: link:../icons
       '@videojs/html':
         specifier: 10.7.0
-        version: 10.7.0(react@18.3.1)
+        version: 10.7.0(@videojs/youtube-video@10.7.0)(react@18.3.1)
 
 packages:
 
@@ -3202,6 +3205,9 @@ packages:
 
   '@videojs/xhr@2.6.0':
     resolution: {integrity: sha512-7J361GiN1tXpm+gd0xz2QWr3xNWBE+rytvo8J3KuggFaLg+U37gZQ2BuPLcnkfGffy2e+ozY70RHC8jt7zjA6Q==}
+
+  '@videojs/youtube-video@10.7.0':
+    resolution: {integrity: sha512-Tv/FIYbEFgphy74Cxl8pEUoWHGxVa+crw9iDIbagDH+RSsKMrQoduOHtJ8S3Pl11/MR0cCAaI5/yqkTH/IfahA==}
 
   '@vitejs/plugin-react@6.1.2':
     resolution: {integrity: sha512-fhJNGUdscQa4HkI0xFxwonWyhnVReCPDbXI7FH7jmzpnVCrFQI7PRrhWecO263610vOrs9tr2Y4xcf8uAdFxbw==}
@@ -10537,11 +10543,7 @@ snapshots:
       jest-runner: 26.6.3
       jest-runtime: 26.6.3
     transitivePeerDependencies:
-      - bufferutil
-      - canvas
       - supports-color
-      - ts-node
-      - utf-8-validate
 
   '@jest/test-sequencer@27.5.1':
     dependencies:
@@ -11810,7 +11812,7 @@ snapshots:
       '@lit/context': 1.1.6
       '@videojs/utils': 10.7.0
 
-  '@videojs/html@10.7.0(react@18.3.1)':
+  '@videojs/html@10.7.0(@videojs/youtube-video@10.7.0)(react@18.3.1)':
     dependencies:
       '@videojs/core': 10.7.0(@videojs/element@10.7.0)(react@18.3.1)
       '@videojs/element': 10.7.0
@@ -11819,6 +11821,8 @@ snapshots:
       '@videojs/spf': 10.7.0
       '@videojs/store': 10.7.0(@videojs/element@10.7.0)(react@18.3.1)
       '@videojs/utils': 10.7.0
+    optionalDependencies:
+      '@videojs/youtube-video': 10.7.0
     transitivePeerDependencies:
       - react
 
@@ -11871,6 +11875,11 @@ snapshots:
       '@babel/runtime': 7.29.7
       global: 4.4.0
       is-function: 1.0.2
+
+  '@videojs/youtube-video@10.7.0':
+    dependencies:
+      '@videojs/media': 10.7.0
+      '@videojs/utils': 10.7.0
 
   '@vitejs/plugin-react@6.1.2(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:

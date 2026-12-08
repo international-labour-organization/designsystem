@@ -30,3 +30,8 @@ export const VideoFileWithCaptions: Story = {
   name: "Media with captions",
   args: videoNewArgs.videofileWithCaptions,
 };
+
+export const YouTube: Story = {
+  name: "YouTube",
+  args: videoNewArgs.youtube,
+};

@@ -39,12 +39,26 @@ export const videofileWithCaptions: VideoNewProps = {
   theme: "light",
 };
 
+export const youtube: VideoNewProps = {
+  caption:
+    "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez",
+  className: "image",
+  poster: {
+    src: "/youtube-video-poster.avif",
+    alt: "An smiling woman with gray hair holds a bowl full of corn in front of her home.",
+  },
+  src: "https://youtu.be/X72_A4_6zjU",
+  youtube: true,
+  theme: "light",
+};
+
 /**
  * Sample prop definitions for VideoNew's enumerable properties (imported in stories and tests).
  */
 const videoNewArgs = {
   videofile,
   videofileWithCaptions,
+  youtube,
 };
 
 export default videoNewArgs;

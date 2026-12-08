@@ -2,6 +2,7 @@ import { useCallback, useId, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import classNames from "classnames";
 import "@videojs/html/video/player";
+import "@videojs/html/media/youtube-video";
 import "@ilo-org/videojs-skin";
 import "@ilo-org/videojs-skin/skin.css";
 import skinMarkup from "@ilo-org/videojs-skin/skin.html?raw";
@@ -13,6 +14,7 @@ const POPUP_ID_PREFIX = /ilo-video-popup-/g;
 
 const VideoNew = ({
   src,
+  youtube,
   className,
   caption,
   theme,
@@ -59,18 +61,26 @@ const VideoNew = ({
         {mediaSlot &&
           createPortal(
             <>
-              <video src={src} playsInline preload="auto">
-                {tracks?.map((track) => (
-                  <track
-                    key={`${track.srclang}-${track.src}`}
-                    kind={track.kind ?? "captions"}
-                    src={track.src}
-                    srcLang={track.srclang}
-                    label={track.label}
-                    default={track.default}
-                  />
-                ))}
-              </video>
+              {youtube ? (
+                <youtube-video
+                  src={src}
+                  playsinline="true"
+                  preload="metadata"
+                />
+              ) : (
+                <video src={src} playsInline preload="auto">
+                  {tracks?.map((track) => (
+                    <track
+                      key={`${track.srclang}-${track.src}`}
+                      kind={track.kind ?? "captions"}
+                      src={track.src}
+                      srcLang={track.srclang}
+                      label={track.label}
+                      default={track.default}
+                    />
+                  ))}
+                </video>
+              )}
             </>,
             mediaSlot
           )}

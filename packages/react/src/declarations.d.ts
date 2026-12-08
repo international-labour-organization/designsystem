@@ -51,6 +51,15 @@ declare global {
         React.HTMLAttributes<HTMLElement>,
         HTMLElement
       > & { class?: string };
+      "youtube-video": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      > & {
+        src?: string;
+        poster?: string;
+        preload?: "none" | "metadata" | "auto";
+        playsinline?: string;
+      };
       "media-i18n": React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement>,
         HTMLElement
