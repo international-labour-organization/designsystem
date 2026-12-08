@@ -17,9 +17,9 @@
       --ilo-video-rem-per-px: calc(1rem / var(--ilo-font-size-base-no-px));
       --ilo-video-control-size: calc(40 * var(--ilo-video-rem-per-px));
       --ilo-video-control-big-size: calc(80 * var(--ilo-video-rem-per-px));
-      --ilo-video-control-gap: calc(2 * var(--ilo-video-rem-per-px));
       --ilo-video-icon-size: calc(24 * var(--ilo-video-rem-per-px));
       --ilo-video-icon-big-size: calc(40 * var(--ilo-video-rem-per-px));
+      --ilo-video-caption-margin: calc(16 * var(--ilo-video-rem-per-px));
       --ilo-video-transition: 150ms ease-out;
     }
 
@@ -277,6 +277,32 @@
       }
 
       .video-controls-bar {
+        display: none;
+      }
+    }
+
+    /* ======================================
+     * Captions
+     * ====================================== */
+    /* Default bottom margin */
+    video::-webkit-media-text-track-container {
+      translate: 0 calc(-1 * var(--ilo-video-caption-margin));
+    }
+
+    /* Raise above control bar when its visible */
+    :scope[data-controls-visible] {
+      video::-webkit-media-text-track-container {
+        translate: 0
+          calc(
+            -1 *
+              (var(--ilo-video-caption-margin) + var(--ilo-video-control-size))
+          );
+      }
+    }
+
+    /* Hide when ended */
+    :scope:has(.video-controls-bar .media-play-button[data-ended]) {
+      video::-webkit-media-text-track-container {
         display: none;
       }
     }
