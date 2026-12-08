@@ -11,7 +11,7 @@
 }
 
 @layer components {
-  @scope (.media-skin[data-theme="scaffold"][data-preset="video"]) {
+  @scope (.media-skin[data-theme="ilo"][data-preset="video"]) {
     :scope {
       --ilo-font-size-base-no-px: 18.66;
       --ilo-video-rem-per-px: calc(1rem / var(--ilo-font-size-base-no-px));
