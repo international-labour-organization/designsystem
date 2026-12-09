@@ -1,8 +1,6 @@
 import classNames from "classnames";
 import { useRef } from "react";
 
-import { prefix } from "../../utils";
-
 import { usePanelOffset } from "./internals/hooks/usePanelOffset";
 import {
   useMegaNavConfig,
@@ -22,7 +20,7 @@ const MegaNavPanel = ({ className, children }: MegaNavPanelProps) => {
     <div
       ref={ref}
       id={ids.panel(id)}
-      className={classNames(`${prefix}--mega-nav-panel`, className)}
+      className={classNames("ilo--mega-nav-panel", className)}
       style={style}
       hidden={!isOpen}
       {...hoverHandlers(id)}

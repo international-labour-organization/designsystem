@@ -1,6 +1,5 @@
 import { ReactNode, useState } from "react";
 
-import { prefix } from "../../../../utils";
 import { MobileDrawer } from "../../../Nav/internals/mobile/MobileDrawer";
 import { MobileLanguageList } from "../../../Nav/internals/mobile/MobileLanguageList";
 
@@ -8,7 +7,7 @@ import { useMegaNavConfig } from "../utils/context";
 import { MegaNavCollectedItem } from "../utils/collection";
 import { MegaNavSearchWidget } from "./MegaNavSearch";
 
-const menuClass = `${prefix}--nav-mobile-menu`;
+const menuClass = "ilo--nav-mobile-menu";
 
 type MobileLinkProps = {
   href: string;
@@ -44,7 +43,7 @@ const MegaNavMobile = ({
   const { branding, widgets, labels } = useMegaNavConfig();
   const [nested, setNested] = useState<string | null>(null);
 
-  const baseClass = `${prefix}--nav-mobile`;
+  const baseClass = "ilo--nav-mobile";
   const nestedItem = items.find((item) => item.id === nested);
   const closeNested = () => setNested(null);
   const close = () => {

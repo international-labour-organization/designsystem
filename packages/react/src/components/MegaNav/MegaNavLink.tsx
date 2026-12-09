@@ -1,7 +1,6 @@
 import { useContext, useId, useRef } from "react";
 
 import useIsomorphicLayoutEffect from "../../hooks/useIsomorphicLayoutEffect";
-import { prefix } from "../../utils";
 
 import {
   MegaNavItemContext,
@@ -10,7 +9,7 @@ import {
 } from "./internals/utils/context";
 import { MegaNavLinkProps } from "./MegaNav.props";
 
-const baseClass = `${prefix}--mega-nav-links`;
+const baseClass = "ilo--mega-nav-links";
 
 const MegaNavLink = ({ href, label, target, children }: MegaNavLinkProps) => {
   const { linkComponent: Link } = useMegaNavConfig();

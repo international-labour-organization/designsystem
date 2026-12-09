@@ -1,8 +1,6 @@
 import classNames from "classnames";
 import { Ref, useRef, useState } from "react";
 
-import { prefix } from "../../../../utils";
-
 import { usePanelOffset } from "../hooks/usePanelOffset";
 import { MegaNavCollectedItem } from "../utils/collection";
 import { useMegaNavConfig, useMegaNavStatus } from "../utils/context";
@@ -21,9 +19,9 @@ const MegaNavMore = ({ items, itemRef }: MegaNavMoreProps) => {
   const label = labels.more;
   const [selected, setSelected] = useState<string | null>(null);
 
-  const baseClass = `${prefix}--mega-nav`;
-  const moreClass = `${prefix}--mega-nav-more`;
-  const linksClass = `${prefix}--mega-nav-links`;
+  const baseClass = "ilo--mega-nav";
+  const moreClass = "ilo--mega-nav-more";
+  const linksClass = "ilo--mega-nav-links";
   const hasItems = items.length > 0;
   const withLinks = items.filter((item) => item.groups.length > 0);
   const selectedItem =
@@ -53,7 +51,7 @@ const MegaNavMore = ({ items, itemRef }: MegaNavMoreProps) => {
         <div
           ref={panelRef}
           id={ids.panel("more")}
-          className={classNames(`${prefix}--mega-nav-panel`, moreClass)}
+          className={classNames("ilo--mega-nav-panel", moreClass)}
           style={style}
           hidden={!isOpen}
         >
@@ -90,7 +88,7 @@ const MegaNavMore = ({ items, itemRef }: MegaNavMoreProps) => {
               id={ids.panel("more-main")}
               className={classNames(
                 `${moreClass}__main`,
-                `${prefix}--mega-nav-column`
+                "ilo--mega-nav-column"
               )}
             >
               {selectedItem.groups.map((group, index) => (

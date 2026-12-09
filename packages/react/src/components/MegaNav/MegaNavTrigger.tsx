@@ -1,8 +1,6 @@
 import classNames from "classnames";
 import { MouseEvent, PointerEvent, useRef } from "react";
 
-import { prefix } from "../../utils";
-
 import {
   useMegaNavConfig,
   useMegaNavItem,
@@ -10,7 +8,7 @@ import {
 } from "./internals/utils/context";
 import { MegaNavTriggerProps } from "./MegaNav.props";
 
-const baseClass = `${prefix}--mega-nav`;
+const baseClass = "ilo--mega-nav";
 
 const MegaNavTrigger = ({ className, children }: MegaNavTriggerProps) => {
   const {

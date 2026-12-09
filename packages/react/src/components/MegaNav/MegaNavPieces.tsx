@@ -1,8 +1,6 @@
 import classNames from "classnames";
 import { useMemo } from "react";
 
-import { prefix } from "../../utils";
-
 import { MegaNavMobile } from "./internals/components/MegaNavMobile";
 import { MegaNavMore } from "./internals/components/MegaNavMore";
 import { MegaNavSearch } from "./internals/components/MegaNavSearch";
@@ -23,7 +21,7 @@ import {
   MegaNavPieceProps,
 } from "./MegaNav.props";
 
-const baseClass = `${prefix}--mega-nav`;
+const baseClass = "ilo--mega-nav";
 
 const MegaNavContainer = ({ className, children }: MegaNavContainerProps) => (
   <div className={classNames(`${baseClass}__container`, className)}>

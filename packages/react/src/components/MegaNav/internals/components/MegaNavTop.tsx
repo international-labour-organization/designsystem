@@ -1,7 +1,6 @@
 import classNames from "classnames";
 import { ReactNode } from "react";
 
-import { prefix } from "../../../../utils";
 import { LanguageToggle } from "../../../LanguageToggle";
 
 import { MegaNavPieceProps, MegaNavProps } from "../../MegaNav.props";
@@ -30,7 +29,7 @@ const MegaNavBrandingLink = ({
 const MegaNavTop = ({ className }: MegaNavPieceProps) => {
   const { branding, widgets } = useMegaNavConfig();
   const { isClient } = useMegaNavStatus();
-  const baseClass = `${prefix}--mega-nav`;
+  const baseClass = "ilo--mega-nav";
   const containerClass = `${baseClass}__container`;
 
   return (

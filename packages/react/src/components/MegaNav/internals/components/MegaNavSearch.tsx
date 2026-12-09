@@ -1,7 +1,6 @@
 import classNames from "classnames";
 import { useEffect, useRef } from "react";
 
-import { prefix } from "../../../../utils";
 import { SearchField } from "../../../SearchField";
 
 import { MegaNavPieceProps, MegaNavSearchConfig } from "../../MegaNav.props";
@@ -14,7 +13,7 @@ const MegaNavSearch = ({ className }: MegaNavPieceProps) => {
   const { widgets, toggle, ids, labels } = useMegaNavConfig();
   const { open } = useMegaNavStatus();
   const panelRef = useRef<HTMLDivElement>(null);
-  const baseClass = `${prefix}--mega-nav`;
+  const baseClass = "ilo--mega-nav";
   const isOpen = open === "search";
 
   useEffect(() => {
