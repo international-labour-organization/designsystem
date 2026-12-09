@@ -1,5 +1,14 @@
 # @ilo-org/twig
 
+## 1.19.1
+
+### Patch Changes
+
+- Updated dependencies [f524a5a]
+- Updated dependencies [16b1762]
+  - @ilo-org/fonts@3.0.0
+  - @ilo-org/styles@1.21.0
+
 ## 1.19.0
 
 ### Minor Changes
