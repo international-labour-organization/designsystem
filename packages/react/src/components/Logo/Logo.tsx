@@ -17,9 +17,10 @@ const getFullFontSize = (
   let i = startingHeight;
   let overflow = false;
 
+  // The line height follows the font size, the stylesheet sets it as a
+  // multiple of the font size that depends on the font
   while (!overflow && i < maxSize) {
     container.style.fontSize = `${i}px`;
-    container.style.lineHeight = `${i}px`;
 
     overflow = isOverflown(container);
     if (!overflow) {
@@ -29,7 +30,6 @@ const getFullFontSize = (
 
   // Reset styles to the way they were
   container.style.fontSize = "";
-  container.style.lineHeight = "";
 
   // Return the ideal font size
   return i - step;

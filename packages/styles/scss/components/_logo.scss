@@ -34,14 +34,23 @@
     --lockup-height: calc(var(--logo-image-height) * 0.703);
     --lockup-bottom-offset: calc(var(--lockup-height) * 0.05);
 
+    // Line height of the lockup text, as a multiple of its font size
+    --logo-line-height: 1;
+
     color: var(--logo-theme-color);
     font-size: var(--logo-font-size);
-    line-height: var(--logo-font-size);
+    line-height: var(--logo-line-height);
     font-family: var(--ilo-fonts-display);
     font-weight: 700;
     display: inline-flex;
     justify-content: flex-start;
     align-items: center;
+
+    // Vazirmatn is a taller font than the other display fonts. At the same
+    // line height its lines would sit too close together.
+    [lang*="ar"] & {
+      --logo-line-height: var(--ilo-line-height-md);
+    }
 
     &--image {
       height: 100%;
@@ -57,6 +66,10 @@
       justify-content: flex-start;
       width: 40%;
       bottom: var(--lockup-bottom-offset);
+
+      // Set here as well so that a line height in percent follows the font
+      // size of the lockup while the text is being fitted to it
+      line-height: var(--logo-line-height);
 
       &--separator {
         padding: 0 calc(var(--logo-image-height) * 0.25);
