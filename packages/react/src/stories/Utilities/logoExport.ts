@@ -14,20 +14,6 @@
  */
 import type { Font } from "fontkit/core";
 
-// The lockup is set in `--ilo-fonts-display` at weight 700 (see _logo.scss).
-// These are the files behind the web fonts that stack can resolve to,
-// including Vazirmatn which replaces the others for Arabic.
-import overpassBoldUrl from "@ilo-org/fonts/assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-700.woff2";
-import notoSansBoldUrl from "@ilo-org/fonts/assets/NotoSans-Bold.woff2";
-import vazirmatnBoldUrl from "@ilo-org/fonts/assets/Vazirmatn-Bold.woff2";
-
-const FONT_WEIGHT = "700";
-const FONT_FILES: Record<string, string> = {
-  overpass: overpassBoldUrl,
-  "noto sans": notoSansBoldUrl,
-  vazirmatn: vazirmatnBoldUrl,
-};
-
 // Width of the separator rule relative to the height of the logo image.
 // Mirrors the border width in _logo.scss. It isn't read from the preview
 // because browsers snap border widths to whole device pixels.
@@ -59,6 +45,23 @@ interface Character {
   font: number;
 }
 
+type CodePointRange = [first: number, last: number];
+
+/** A font file that the page declares with `@font-face` */
+interface FontSource {
+  family: string;
+  url: string;
+  style: string;
+  weights: [lightest: number, boldest: number];
+  // The characters the browser uses this file for. All of them if not set.
+  ranges?: CodePointRange[];
+}
+
+interface LoadedFont {
+  font: Font;
+  ranges?: CodePointRange[];
+}
+
 type Direction = "ltr" | "rtl";
 
 interface TextRun {
@@ -70,35 +73,149 @@ interface TextRun {
   font: number;
 }
 
+// Combining marks and joiners
+const MARK = /\p{M}|\u200d|\ufe0f/u;
+
 let fontkit: typeof import("fontkit/core") | undefined;
 const fontCache = new Map<string, Font>();
 
-/**
- * Loads and parses the fonts that the text is rendered in, in fallback order.
- * Only the leading fonts of the stack that we have files for are returned:
- * past the first one we can't read, the browser may be using a system font.
- */
-async function loadFonts({
-  fontFamily,
-  fontWeight,
-  fontStyle,
-}: CSSStyleDeclaration): Promise<Font[]> {
-  const urls: string[] = [];
+const unquote = (value: string) => value.trim().replace(/^["']|["']$/g, "");
 
-  if (fontWeight === FONT_WEIGHT && fontStyle === "normal") {
-    for (const family of fontFamily.split(",")) {
-      const name = family
-        .trim()
-        .replace(/^["']|["']$/g, "")
-        .toLowerCase();
-      if (!(name in FONT_FILES)) {
-        break;
+const inRanges = (codePoint: number, ranges?: CodePointRange[]) =>
+  !ranges ||
+  ranges.some(([first, last]) => first <= codePoint && codePoint <= last);
+
+/** Does the browser use this font for the character, and can it draw it? */
+const hasGlyph = ({ font, ranges }: LoadedFont, codePoint: number) =>
+  inRanges(codePoint, ranges) && font.hasGlyphForCodePoint(codePoint);
+
+/** Parses a `unicode-range` descriptor, like "U+0000-00FF, U+0131, U+4??" */
+function parseUnicodeRange(value: string): CodePointRange[] | undefined {
+  const ranges = value
+    .split(",")
+    .map((part) => part.trim().replace(/^u\+/i, ""))
+    .filter(Boolean)
+    .map((part): CodePointRange => {
+      const [first, last = first] = part.split("-");
+      return [
+        parseInt(first.replace(/\?/g, "0"), 16),
+        parseInt(last.replace(/\?/g, "F"), 16),
+      ];
+    });
+
+  return ranges.length ? ranges : undefined;
+}
+
+/** Parses a `font-weight` descriptor, like "700", "bold" or "300 700" */
+function parseWeights(value: string): FontSource["weights"] {
+  const weights = value
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((weight) =>
+      weight === "bold" ? 700 : weight === "normal" ? 400 : parseFloat(weight)
+    );
+  const [lightest = 400, boldest = lightest] = weights;
+
+  return [lightest, boldest];
+}
+
+/**
+ * Finds the font files that the page declares with `@font-face`. The fonts
+ * package decides which files there are and which characters each one covers
+ * (it splits a family into a file per script), so they're read from the
+ * stylesheets instead of being repeated here.
+ */
+function getFontFaces(): FontSource[] {
+  const faces: FontSource[] = [];
+
+  const collect = (rules: CSSRuleList, baseUrl: string) => {
+    Array.from(rules).forEach((rule) => {
+      if (rule instanceof CSSImportRule) {
+        collectSheet(rule.styleSheet);
+      } else if (rule instanceof CSSFontFaceRule) {
+        const descriptor = (name: string) => rule.style.getPropertyValue(name);
+
+        // Only WOFF2 files are read, which every font in the package has
+        const source = Array.from(
+          descriptor("src").matchAll(
+            /url\(\s*(["']?)(.*?)\1\s*\)(?:\s*format\(\s*["']?([\w-]+)["']?\s*\))?/g
+          )
+        ).find(
+          ([, , url, format]) =>
+            format === "woff2" || /\.woff2($|[?#])|^data:font\/woff2/.test(url)
+        );
+
+        if (source) {
+          faces.push({
+            family: unquote(descriptor("font-family")).toLowerCase(),
+            url: new URL(source[2], baseUrl).href,
+            style: descriptor("font-style") || "normal",
+            weights: parseWeights(descriptor("font-weight")),
+            ranges: parseUnicodeRange(descriptor("unicode-range")),
+          });
+        }
+      } else if ("cssRules" in rule) {
+        // Rules that hold other rules, such as @media and @layer
+        collect((rule as CSSGroupingRule).cssRules, baseUrl);
       }
-      urls.push(FONT_FILES[name]);
+    });
+  };
+
+  const collectSheet = (sheet: CSSStyleSheet | null) => {
+    try {
+      if (sheet) {
+        collect(sheet.cssRules, sheet.href ?? document.baseURI);
+      }
+    } catch {
+      // The rules of a stylesheet from another origin can't be read
     }
+  };
+
+  Array.from(document.styleSheets).forEach(collectSheet);
+
+  return faces;
+}
+
+/**
+ * Loads and parses the fonts that the browser renders `text` in, most
+ * preferred first. Only the leading families of the font stack that we have
+ * files for are included: past the first one we can't read, the browser may
+ * be using a system font.
+ */
+async function loadFonts(
+  text: string,
+  { fontFamily, fontWeight, fontStyle }: CSSStyleDeclaration
+): Promise<LoadedFont[]> {
+  const weight = parseFloat(fontWeight);
+  const codePoints = Array.from(text, (char) => char.codePointAt(0) as number);
+  const allFaces = getFontFaces();
+  const faces: FontSource[] = [];
+
+  for (const family of fontFamily.split(",")) {
+    const name = unquote(family).toLowerCase();
+    const familyFaces = allFaces.filter(
+      (face) =>
+        face.family === name &&
+        face.style === fontStyle &&
+        face.weights[0] <= weight &&
+        weight <= face.weights[1]
+    );
+
+    if (!familyFaces.length) {
+      break;
+    }
+
+    faces.push(
+      ...familyFaces
+        .filter(({ ranges }) =>
+          codePoints.some((codePoint) => inRanges(codePoint, ranges))
+        )
+        // When files cover the same character, the last one declared wins
+        .reverse()
+    );
   }
 
-  if (!urls.length) {
+  if (!faces.length) {
     return [];
   }
 
@@ -116,8 +233,9 @@ async function loadFonts({
   const { create } = fontkit;
 
   return Promise.all(
-    urls.map(async (url) => {
-      let font = fontCache.get(url);
+    faces.map(async ({ url, ranges }) => {
+      const key = `${weight} ${url}`;
+      let font = fontCache.get(key);
 
       if (!font) {
         const response = await fetch(url);
@@ -125,10 +243,15 @@ async function loadFonts({
           throw new Error(`Could not load font ${url}`);
         }
         font = create(new Uint8Array(await response.arrayBuffer()));
-        fontCache.set(url, font);
+
+        // A variable font holds every weight, pick the one that's rendered
+        if ("wght" in font.variationAxes) {
+          font = font.getVariation({ wght: weight });
+        }
+        fontCache.set(key, font);
       }
 
-      return font;
+      return { font, ranges };
     })
   );
 }
@@ -187,7 +310,7 @@ function recolor(artwork: Element, color: string) {
  */
 function getTextRuns(
   textElement: HTMLElement,
-  fonts: Font[],
+  fonts: LoadedFont[],
   toLocal: (rect: DOMRect) => Box
 ): TextRun[] {
   const fontSize = parseFloat(getComputedStyle(textElement).fontSize);
@@ -222,14 +345,17 @@ function getTextRuns(
         continue;
       }
 
-      // Spaces and joiners don't switch fonts, everything else uses the
-      // first font in the stack that has a glyph for it
+      // Marks and joiners stay in the font of the character they belong to
+      // if it has them. Everything else uses the first font that covers it.
       const codePoint = text.codePointAt(0) as number;
-      const isMark = /\p{M}|\u200d|\ufe0f/u.test(text);
-      const inheritsFont = isSpace || isMark;
-      const font =
-        (inheritsFont ? previousFont : undefined) ??
-        fonts.findIndex((f) => f.hasGlyphForCodePoint(codePoint));
+      const isMark = MARK.test(text);
+      const staysInFont =
+        isMark &&
+        previousFont !== undefined &&
+        fonts[previousFont]?.font.hasGlyphForCodePoint(codePoint);
+      const font = staysInFont
+        ? (previousFont as number)
+        : fonts.findIndex((f) => hasGlyph(f, codePoint));
       previousFont = font;
 
       const line = lines[lines.length - 1];
@@ -451,12 +577,12 @@ export async function buildLogoSvg(
       fill,
     });
 
-    const fonts = await loadFonts(textStyle);
+    const fonts = await loadFonts(textElement.textContent ?? "", textStyle);
     let outlines = "";
 
     getTextRuns(textElement, fonts, toLocal).forEach((run) => {
       if (run.font >= 0) {
-        const { d, right } = outline(run, fonts[run.font], fontSize);
+        const { d, right } = outline(run, fonts[run.font].font, fontSize);
         outlines += d;
         width = Math.max(width, right);
         return;

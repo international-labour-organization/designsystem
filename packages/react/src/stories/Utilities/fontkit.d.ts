@@ -29,6 +29,9 @@ declare module "fontkit/core" {
 
   export interface Font {
     unitsPerEm: number;
+    /** The axes of a variable font, by tag. Empty for a static font. */
+    variationAxes: Record<string, unknown>;
+    getVariation(settings: Record<string, number>): Font;
     hasGlyphForCodePoint(codePoint: number): boolean;
     layout(
       text: string,
@@ -50,9 +53,4 @@ declare module "fontkit/formats/WOFF2Font" {
 
 declare module "fontkit/shapers/ArabicShaper" {
   export const ArabicShaper: unknown;
-}
-
-declare module "*.woff2" {
-  const url: string;
-  export default url;
 }
