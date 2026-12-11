@@ -1,5 +1,13 @@
 # @ilo-org/react
 
+## 1.12.1
+
+### Patch Changes
+
+- f53d222: **Logo:** The lockup's line height is now set with `--logo-line-height`, a multiple of the font size that is larger for Vazirmatn than for the other display fonts.
+- Updated dependencies [f53d222]
+  - @ilo-org/styles@1.21.1
+
 ## 1.12.0
 
 ### Minor Changes

@@ -1,5 +1,12 @@
 # @ilo-org/twig
 
+## 1.19.2
+
+### Patch Changes
+
+- Updated dependencies [f53d222]
+  - @ilo-org/styles@1.21.1
+
 ## 1.19.1
 
 ### Patch Changes
