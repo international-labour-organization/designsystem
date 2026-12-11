@@ -1,0 +1,6 @@
+{% set own_class = className|default('') %}
+{% set className = null %}
+
+<div class="{{ prefix }}--mega-nav-column {{ own_class }}">
+  {% block content %}{% endblock %}
+</div>

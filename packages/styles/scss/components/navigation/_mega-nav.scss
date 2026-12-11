@@ -6,6 +6,8 @@
 @use "./internal/nav-shared" as *;
 
 $panel-column: px-to-rem(320px);
+// Above the page content (breadcrumb, video), below overlays (lightbox, modal)
+$panel-z-index: 100;
 $panel-shadow:
   0 px-to-rem(2px) px-to-rem(4px) rgba(30, 45, 190, 0.06),
   0 px-to-rem(8px) px-to-rem(24px) rgba(30, 45, 190, 0.12);
@@ -183,7 +185,7 @@ $panel-shadow:
     .ilo--mega-nav__item--open > & {
       transition: none;
       position: relative;
-      z-index: 4;
+      z-index: $panel-z-index + 1;
       box-shadow: $panel-shadow;
       clip-path: inset(px-to-rem(-32px) px-to-rem(-32px) 0 px-to-rem(-32px));
     }
@@ -276,6 +278,7 @@ $panel-shadow:
       padding: spacing(20) spacing(4) spacing(22);
       background-color: var(--ilo-color-light-container-bg-default);
       box-shadow: $panel-shadow;
+      z-index: $panel-z-index;
 
       &[hidden] {
         display: none;
@@ -308,6 +311,17 @@ $panel-shadow:
   }
 }
 
+// For a header over an image, the panels and the drawer keep their backgrounds
+.ilo--mega-nav--transparent {
+  .ilo--mega-nav__top,
+  .ilo--mega-nav__bar,
+  .ilo--mega-nav__widgets-corner,
+  .ilo--mega-nav__widgets-bar,
+  .ilo--mega-nav__widgets::after {
+    background-color: transparent;
+  }
+}
+
 .ilo--mega-nav-panel {
   position: absolute;
   top: 100%;
@@ -318,7 +332,7 @@ $panel-shadow:
   grid-auto-columns: $panel-column;
   background-color: var(--ilo-color-light-container-bg-default);
   box-shadow: $panel-shadow;
-  z-index: 3;
+  z-index: $panel-z-index;
 
   &[hidden] {
     display: none;
@@ -347,6 +361,10 @@ $panel-shadow:
     inset-inline-end: auto;
     grid-auto-columns: $panel-column;
   }
+}
+
+.ilo--mega-nav-searchfield {
+  display: flex;
 }
 
 .ilo--mega-nav-column {

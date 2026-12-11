@@ -1,0 +1,17 @@
+{# Cleared so the parts inside don't inherit it #}
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set element = as|default("header") %}
+{# UI Patterns reserves id #}
+{% set meganav_id = nav_id|default(id|default("meganav")) %}
+{% set id = null %}
+
+<{{ element }}
+  class="{{ prefix }}--mega-nav{{ transparent|boolval ? " " ~ prefix ~ "--mega-nav--transparent" }} {{ own_class }}"
+  data-loadcomponent="MegaNav"
+  data-prefix="{{ prefix }}"
+  data-hover-open="{{ hover_open|default(100) }}"
+  data-hover-close="{{ hover_close|default(300) }}"
+>
+  {% block content %}{% endblock %}
+</{{ element }}>

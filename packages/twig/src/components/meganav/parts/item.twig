@@ -1,0 +1,38 @@
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set base_class = prefix ~ "--mega-nav" %}
+{% set labels = { toggle: "@label submenu" }|merge(labels|default({})) %}
+{% set item_id = meganav_id|default("meganav") ~ "-" ~ id|default(label|lower|split(" ")|join("-")) %}
+{% set panel_markup %}{% block panel %}{% endblock %}{% endset %}
+{% set trigger_markup %}{% block trigger %}{% endblock %}{% endset %}
+{% set has_panel = panel_markup|trim is not empty %}
+{% set has_trigger = trigger_markup|trim is not empty %}
+{# true for a section on the path to the current page, "page" for the page itself #}
+{% set aria_current = current|default(false) is same as(true) ? "true" : current|default(false) %}
+
+<li
+  class="{{ base_class }}__item {{ own_class }}"
+  data-meganav-item
+  data-label="{{ label }}"
+  data-href="{{ href }}"
+>
+  {% if not has_panel %}
+    <a class="{{ has_trigger ? base_class ~ '__trigger' : base_class ~ '__link' }} {{ trigger_class|default('') }}" href="{{ href }}"{% if aria_current %} aria-current="{{ aria_current }}"{% endif %}>
+      {%- if has_trigger %}{{ trigger_markup }}{% else %}{{ label }}{% endif -%}
+    </a>
+  {% elseif has_trigger %}
+    <button type="button" class="{{ base_class }}__trigger {{ trigger_class|default('') }}" id="{{ item_id }}-toggle" aria-expanded="false" aria-controls="{{ item_id }}-panel"{% if aria_current %} aria-current="{{ aria_current }}"{% endif %} data-meganav-trigger>
+      {{ trigger_markup }}
+    </button>
+  {% else %}
+    <a class="{{ base_class }}__link {{ trigger_class|default('') }}" href="{{ href }}"{% if aria_current %} aria-current="{{ aria_current }}"{% endif %} data-meganav-link>{{ label }}</a>
+    <button type="button" class="{{ base_class }}__toggle" aria-label="{{ labels.toggle|replace({ "@label": label }) }}" id="{{ item_id }}-toggle" aria-expanded="false" aria-controls="{{ item_id }}-panel" data-meganav-toggle>
+      <span class="{{ base_class }}__toggle-icon"></span>
+    </button>
+  {% endif %}
+  {% if has_panel %}
+    <div id="{{ item_id }}-panel" class="{{ prefix }}--mega-nav-panel {{ panel_class|default('') }}" hidden data-meganav-panel>
+      {{ panel_markup }}
+    </div>
+  {% endif %}
+</li>

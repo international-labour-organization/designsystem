@@ -1,0 +1,5 @@
+{% set labels = { menu: "Open navigation" }|merge(labels|default({})) %}
+
+<button type="button" class="{{ prefix }}--mega-nav__burger {{ className|default('') }}" aria-label="{{ labels.menu }}" aria-expanded="false" data-meganav-burger>
+  <span class="{{ prefix }}--mega-nav__burger-icon"></span>
+</button>

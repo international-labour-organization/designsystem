@@ -1,0 +1,10 @@
+<form class="{{ prefix }}--searchfield--form {{ prefix }}--mega-nav-searchfield" action="{{ search.url }}">
+  {% include "@components/search/search.twig" with {
+    prefix: prefix,
+    id: fieldId,
+    name: search.name|default("search"),
+    type: "search",
+    placeholder: search.placeholder,
+    labelPlacement: "top",
+  } only %}
+</form>

@@ -1,0 +1,30 @@
+{% set own_class = className|default('') %}
+{% set className = null %}
+{% set base_class = prefix ~ "--mega-nav" %}
+{% set labels = { nav: "Main", more: "More" }|merge(labels|default({})) %}
+{% set more_class = prefix ~ "--mega-nav-more" %}
+{% set more_id = meganav_id|default("meganav") ~ "-more" %}
+
+<nav class="{{ base_class }}__menu {{ own_class }}" aria-label="{{ labels.nav }}" data-meganav-menu>
+  <ul class="{{ base_class }}__list">
+    {% block content %}{% endblock %}
+    <li class="{{ base_class }}__item {{ base_class }}__item--more {{ base_class }}__item--hidden" aria-hidden="true" data-meganav-more>
+      <button type="button" id="{{ more_id }}-toggle" class="{{ base_class }}__more" aria-expanded="false" aria-controls="{{ more_id }}-panel" data-meganav-more-toggle>
+        {{ labels.more }}<span class="{{ base_class }}__more-icon"></span>
+      </button>
+      <div id="{{ more_id }}-panel" class="{{ prefix }}--mega-nav-panel {{ more_class }}" hidden data-meganav-more-panel>
+        <div class="{{ more_class }}__items">
+          <p class="{{ more_class }}__title">{{ labels.more }}</p>
+          <ul class="{{ more_class }}__list" data-meganav-more-list></ul>
+        </div>
+        <div id="{{ more_id }}-main" class="{{ more_class }}__main {{ prefix }}--mega-nav-column" data-meganav-more-main></div>
+      </div>
+      <template data-meganav-more-entry>
+        <li><button type="button" class="{{ more_class }}__entry" aria-expanded="false" aria-controls="{{ more_id }}-main"><span class="{{ more_class }}__entry-icon"></span></button></li>
+      </template>
+      <template data-meganav-more-link>
+        <li><a class="{{ more_class }}__entry"></a></li>
+      </template>
+    </li>
+  </ul>
+</nav>
