@@ -1,0 +1,5 @@
+{% if branding.href %}
+  <a href="{{ branding.href }}" aria-label="{{ branding.label }}"><img src="{{ image }}" alt=""/></a>
+{% else %}
+  <img src="{{ image }}" alt=""/>
+{% endif %}

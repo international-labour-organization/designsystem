@@ -1,0 +1,86 @@
+<style>
+  .shell-nav { --ilo-mega-nav-menu-gap: 32px; }
+  .shell-nav__widgets { display: flex; align-items: center; gap: 24px; margin-inline-start: 24px; white-space: nowrap; }
+  .shell-nav__widgets > a { color: var(--ilo-color-light-text-inverse); font-size: 0.875rem; }
+  @media (max-width: 1023px) { .shell-nav__widgets { display: none; } }
+</style>
+
+{% embed "@components/meganav/meganav.twig" with { className: "shell-nav" } %}
+  {% block content %}
+    {% embed "@components/meganav/parts/bar.twig" with { logo: "always" } %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "@components/meganav/parts/item.twig" with { label: "Live now", href: "#live" } %}
+            {% embed "@components/meganav/parts/item.twig" with { label: "Upcoming events", href: "#upcoming" } %}
+              {% block panel %}
+                {% embed "@components/meganav/parts/column.twig" %}
+                  {% block content %}
+                    {% include "@components/meganav/parts/links.twig" with { title: "By format", links: [
+                      { label: "Conferences", href: "#conferences" },
+                      { label: "Webinars", href: "#webinars" },
+                      { label: "Panel discussions", href: "#panels" },
+                      { label: "Press briefings", href: "#press" },
+                    ] } %}
+                  {% endblock %}
+                {% endembed %}
+                {% embed "@components/meganav/parts/column.twig" %}
+                  {% block content %}
+                    {% include "@components/card_detail/card_detail.twig" with {
+                      eyebrow: "Next livestream",
+                      title: "World Employment and Social Outlook: Trends",
+                      dateExtra: "Geneva | 10:00 CET",
+                      image: { alt: "", url: [{ breakpoint: "(min-width: 0px)", src: "/images/ilo-live-screenshot.jpg" }] },
+                      link: "#weso",
+                      size: "narrow",
+                      isvideo: true,
+                    } %}
+                  {% endblock %}
+                {% endembed %}
+              {% endblock %}
+            {% endembed %}
+            {% embed "@components/meganav/parts/item.twig" with { label: "Past events", href: "#past" } %}
+              {% block panel %}
+                {% embed "@components/meganav/parts/column.twig" %}
+                  {% block content %}
+                    {% include "@components/meganav/parts/links.twig" with { title: "Recordings", links: [
+                      { label: "2026", href: "#2026" },
+                      { label: "2025", href: "#2025" },
+                      { label: "Full archive", href: "#archive" },
+                    ] } %}
+                  {% endblock %}
+                {% endembed %}
+              {% endblock %}
+            {% endembed %}
+            {% embed "@components/meganav/parts/item.twig" with { label: "Series", href: "#series" } %}
+              {% block panel %}
+                {% embed "@components/meganav/parts/column.twig" %}
+                  {% block content %}
+                    {% include "@components/meganav/parts/links.twig" with { links: [
+                      { label: "Future of work", href: "#future-of-work" },
+                      { label: "Global Coalition for Social Justice", href: "#social-justice" },
+                      { label: "Innovation Day", href: "#innovation" },
+                    ] } %}
+                  {% endblock %}
+                {% endembed %}
+              {% endblock %}
+            {% endembed %}
+            {% include "@components/meganav/parts/item.twig" with { label: "Podcasts", href: "#podcasts" } %}
+            {% include "@components/meganav/parts/item.twig" with { label: "About ILO Live", href: "#about-live" } %}
+          {% endblock %}
+        {% endembed %}
+        <div class="shell-nav__widgets">
+          <a href="https://www.ilo.org">Go to main ILO website</a>
+          {% include "@components/languagetoggle/languagetoggle.twig" with {
+            theme: "dark-blue",
+            language: widgets.language.language,
+            links: widgets.language.links,
+          } %}
+        </div>
+        {% include "@components/meganav/parts/search.twig" %}
+        {% include "@components/meganav/parts/burger.twig" %}
+      {% endblock %}
+    {% endembed %}
+    {% include "@components/meganav/parts/drawer.twig" %}
+  {% endblock %}
+{% endembed %}
