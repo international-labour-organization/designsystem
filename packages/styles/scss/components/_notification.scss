@@ -81,6 +81,12 @@ $notification-types: (
         }
       }
 
+      .ilo--notification--messages {
+        margin-inline-start: spacing(6);
+        margin-bottom: 0;
+        flex-grow: 1;
+      }
+
       .ilo--notification--date {
         padding-inline: spacing(6);
         margin: 0;
@@ -144,6 +150,41 @@ $notification-types: (
     font-weight: 400;
     @include typography("body-small");
     margin-bottom: spacing(4);
+  }
+
+  &--messages {
+    list-style: none;
+    margin-bottom: spacing(4);
+    padding: 0;
+  }
+
+  &--message {
+    display: flex;
+    gap: spacing(1);
+    font-weight: 400;
+    @include typography("body-small");
+
+    &:not(:last-child) {
+      margin-bottom: spacing(2);
+    }
+
+    &::before {
+      content: "";
+      flex: none;
+      width: px-to-rem(16px);
+      height: 1.35em;
+      height: 1lh;
+      @include icon(
+        "caret_right",
+        var(--ilo-color-light-icon-subtle),
+        px-to-rem(16px),
+        center
+      );
+
+      [dir="rtl"] & {
+        transform: scaleX(-1);
+      }
+    }
   }
 
   &--date {
