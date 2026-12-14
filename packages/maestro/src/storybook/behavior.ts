@@ -1,19 +1,18 @@
 declare global {
   interface Window {
     Drupal: {
-      behaviors: Record<string, { attach: () => void }>;
+      behaviors: Record<
+        string,
+        { attach?: (context: ParentNode, settings: object) => void }
+      >;
+      attachBehaviors: (context?: ParentNode, settings?: object) => void;
     };
   }
 }
 
 function BehaviorDecorator(storyFn: () => string) {
   const observer = new MutationObserver(() => {
-    for (const key in window.Drupal.behaviors) {
-      if (!window.Drupal.behaviors[key].attach) continue;
-
-      window.Drupal.behaviors[key].attach();
-    }
-
+    window.Drupal.attachBehaviors(wrapper);
     observer.disconnect();
   });
 

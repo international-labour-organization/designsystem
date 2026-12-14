@@ -566,19 +566,7 @@ export default class MegaNav extends StatefulComponent {
 
     document.body.append(this.drawer, this.nestedDrawer);
 
-    // Starts the components inside the drawer, the loop is for Storybook
-    const { Drupal, drupalSettings } = window;
-    if (Drupal?.attachBehaviors) {
-      Drupal.attachBehaviors(this.drawer, drupalSettings);
-    } else {
-      for (const behavior of Object.values(Drupal?.behaviors ?? {})) {
-        try {
-          behavior.attach?.(this.drawer, drupalSettings ?? {});
-        } catch (error) {
-          console.error(error);
-        }
-      }
-    }
+    window.Drupal?.attachBehaviors?.(this.drawer, window.drupalSettings);
 
     return this.drawer;
   };
