@@ -4,7 +4,6 @@ import classNames from "classnames";
 import "@videojs/html/video/player";
 import "@videojs/html/media/youtube-video";
 import "@ilo-org/videojs-skin";
-import "@ilo-org/videojs-skin/skin.css";
 import skinMarkup from "@ilo-org/videojs-skin/skin.html?raw";
 import { VideoNewProps } from "./VideoNew.props";
 
