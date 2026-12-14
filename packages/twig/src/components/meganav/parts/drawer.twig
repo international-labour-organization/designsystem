@@ -1,5 +1,5 @@
-{% set mobile_class = prefix ~ "--nav-mobile" %}
-{% set drawer_class = prefix ~ "--nav-mobile-drawer" %}
+{% set mobile_class = "ilo--nav-mobile" %}
+{% set drawer_class = "ilo--nav-mobile-drawer" %}
 {% set labels = { drawer: "Navigation", back: "Menu home", close: "Close navigation", overview: "Overview" }|merge(labels|default({})) %}
 {% set title_id = meganav_id|default("meganav") ~ "-drawer-title" %}
 
@@ -35,7 +35,7 @@
           {% endif %}
         </div>
       </div>
-      <ul class="{{ prefix }}--nav-mobile-menu" data-meganav-drawer-menu></ul>
+      <ul class="ilo--nav-mobile-menu" data-meganav-drawer-menu></ul>
     </div>
   </div>
 
@@ -62,13 +62,13 @@
     <li><button type="button" class="{{ mobile_class }}__more" aria-expanded="false"><span class="{{ mobile_class }}__more__icon"></span></button></li>
   </template>
   <template data-meganav-drawer-link>
-    <li class="{{ prefix }}--nav-mobile-menu__item"><a class="{{ prefix }}--nav-mobile-menu__link"></a></li>
+    <li class="ilo--nav-mobile-menu__item"><a class="ilo--nav-mobile-menu__link"></a></li>
   </template>
 
   {% if widgets.language %}
     <template data-meganav-languages data-title="{{ widgets.language.label }}">
       {% include "@components/nav/mobile/mobilemenulist.twig" with {
-        prefix: prefix,
+        prefix: "ilo",
         menu: [{ label: widgets.language.language, href: "#", isActive: true }]|merge(widgets.language.links),
       } only %}
     </template>

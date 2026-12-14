@@ -1,6 +1,6 @@
 {% set own_class = className|default('') %}
 {% set className = null %}
-{% set base_class = prefix ~ "--mega-nav" %}
+{% set base_class = "ilo--mega-nav" %}
 {% set labels = { toggle: "@label submenu" }|merge(labels|default({})) %}
 {% set item_id = meganav_id|default("meganav") ~ "-" ~ id|default(label|lower|split(" ")|join("-")) %}
 {% set panel_markup %}{% block panel %}{% endblock %}{% endset %}
@@ -31,7 +31,7 @@
     </button>
   {% endif %}
   {% if has_panel %}
-    <div id="{{ item_id }}-panel" class="{{ prefix }}--mega-nav-panel {{ panel_class|default('') }}" hidden data-meganav-panel>
+    <div id="{{ item_id }}-panel" class="ilo--mega-nav-panel {{ panel_class|default('') }}" hidden data-meganav-panel>
       {{ panel_markup }}
     </div>
   {% endif %}

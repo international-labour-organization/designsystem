@@ -1,4 +1,4 @@
-{% set base_class = prefix ~ "--mega-nav" %}
+{% set base_class = "ilo--mega-nav" %}
 
 <div class="{{ base_class }}__top {{ className|default('') }}">
   <div class="{{ base_class }}__widgets {{ base_class }}__container">
@@ -6,7 +6,7 @@
     <span class="{{ base_class }}__widgets-bar">
       {% if widgets.language %}
         {% include "@components/languagetoggle/languagetoggle.twig" with {
-          prefix: prefix,
+          prefix: "ilo",
           theme: "dark-blue",
           language: widgets.language.language,
           links: widgets.language.links,

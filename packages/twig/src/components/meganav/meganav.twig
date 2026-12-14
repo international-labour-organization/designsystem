@@ -7,9 +7,8 @@
 {% set id = null %}
 
 <{{ element }}
-  class="{{ prefix }}--mega-nav{{ transparent|boolval ? " " ~ prefix ~ "--mega-nav--transparent" }} {{ own_class }}"
+  class="ilo--mega-nav{{ transparent|boolval ? " ilo--mega-nav--transparent" }} {{ own_class }}"
   data-loadcomponent="MegaNav"
-  data-prefix="{{ prefix }}"
   data-hover-open="{{ hover_open|default(100) }}"
   data-hover-close="{{ hover_close|default(300) }}"
 >
