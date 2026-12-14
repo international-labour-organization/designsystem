@@ -15,8 +15,7 @@ export type NotificationProps = {
   closelabel?: string;
 
   /**
-   * Specify a message, or a list of messages. One renders as a paragraph, several as a list.
-   * Messages can hold markup, such as a link
+   * Specify a message, or a list of messages. One renders as a paragraph, several as a list
    */
   message: ReactNode | ReactNode[];
 
