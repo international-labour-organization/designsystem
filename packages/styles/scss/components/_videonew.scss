@@ -1,5 +1,6 @@
 @use "../functions" as *;
 @use "../config" as *;
+@use "./image" as *;
 
 // Custom properties driven by Video.js sliders. Registering them lets the
 // browser treat them as percentages so they can be used in widths/offsets.
@@ -15,61 +16,77 @@
   initial-value: 0%;
 }
 
-$video-player-control-size: px-to-rem(40px);
-$video-player-control-big-size: px-to-rem(80px);
-$video-player-icon-size: px-to-rem(24px);
-$video-player-icon-big-size: px-to-rem(40px);
-$video-player-caption-margin: px-to-rem(16px);
-$video-player-transition: 150ms ease-out;
+$video-new-control-size: px-to-rem(40px);
+$video-new-control-big-size: px-to-rem(80px);
+$video-new-icon-size: px-to-rem(24px);
+$video-new-icon-big-size: px-to-rem(40px);
+$video-new-caption-margin: px-to-rem(16px);
+$video-new-transition: 150ms ease-out;
 
-@mixin video-player-focus-ring {
+@mixin video-new-focus-ring {
   outline: px-to-rem(2px) solid var(--ilo-color-light-feedback-warning-default);
   outline-offset: px-to-rem(1px);
 }
 
-@mixin video-player-button-active {
+@mixin video-new-button-active {
   background-color: var(--ilo-color-light-feedback-info-light);
   color: var(--ilo-color-light-action-hover);
 }
 
-.#{$prefix}--video-player {
-  $video-player: &;
+.#{$prefix}--video-new {
+  $self: &;
 
-  // ======================================
-  // Container
-  // ======================================
   width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  font-size: px-to-rem(14px);
-  line-height: 1.25;
-  color: var(--ilo-color-light-icon-disabled);
-  background-color: #000;
-  outline-style: none;
-  display: block;
-  position: relative;
-  overflow: hidden;
-  container: media-root / inline-size;
 
-  &:fullscreen {
-    --media-object-fit: contain;
+  &--wrapper {
+    line-height: 0;
+    position: relative;
+    overflow: hidden;
   }
 
-  video {
-    object-fit: contain;
-    object-position: center;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    display: block;
-    height: 100% !important;
+  @include image-caption-styles;
+
+  &__theme__dark {
+    @include image-caption-dark-styles;
   }
 
-  youtube-video {
-    display: block;
+  // ======================================
+  // Player
+  // ======================================
+  &--player {
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
+    font-size: px-to-rem(14px);
+    line-height: 1.25;
+    color: var(--ilo-color-light-icon-disabled);
+    background-color: #000;
+    outline-style: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    container: media-root / inline-size;
+
+    &:fullscreen {
+      --media-object-fit: contain;
+    }
+
+    video {
+      object-fit: contain;
+      object-position: center;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      display: block;
+      height: 100% !important;
+    }
+
+    youtube-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   // ======================================
@@ -97,8 +114,8 @@ $video-player-transition: 150ms ease-out;
   // Buttons
   // ======================================
   &--button {
-    width: $video-player-control-size;
-    height: $video-player-control-size;
+    width: $video-new-control-size;
+    height: $video-new-control-size;
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-light-icon-disabled);
     border-radius: 0;
@@ -113,7 +130,7 @@ $video-player-transition: 150ms ease-out;
     &:hover,
     &:focus-visible,
     &[aria-expanded="true"] {
-      @include video-player-button-active;
+      @include video-new-button-active;
     }
 
     &:disabled,
@@ -144,11 +161,11 @@ $video-player-transition: 150ms ease-out;
     // Play button: swap the play and pause icons while playing.
     &__play {
       &[data-started]:not([data-paused]):not([data-ended]) {
-        #{$video-player}--icon__play {
+        #{$self}--icon__play {
           display: none;
         }
 
-        #{$video-player}--icon__pause {
+        #{$self}--icon__pause {
           display: block;
         }
       }
@@ -156,22 +173,22 @@ $video-player-transition: 150ms ease-out;
 
     // Mute button: swap the volume icons while muted.
     &__mute[data-muted] {
-      #{$video-player}--icon__volume-off {
+      #{$self}--icon__volume-off {
         display: block;
       }
 
-      #{$video-player}--icon__volume-on {
+      #{$self}--icon__volume-on {
         display: none;
       }
     }
 
     // Fullscreen button: swap the enter and exit icons while fullscreen.
     &__fullscreen[data-fullscreen] {
-      #{$video-player}--icon__fullscreen-exit {
+      #{$self}--icon__fullscreen-exit {
         display: block;
       }
 
-      #{$video-player}--icon__fullscreen-enter {
+      #{$self}--icon__fullscreen-enter {
         display: none;
       }
     }
@@ -185,8 +202,8 @@ $video-player-transition: 150ms ease-out;
   }
 
   &--icon {
-    width: $video-player-icon-size;
-    height: $video-player-icon-size;
+    width: $video-new-icon-size;
+    height: $video-new-icon-size;
     grid-area: 1 / 1;
     pointer-events: none;
 
@@ -207,15 +224,15 @@ $video-player-transition: 150ms ease-out;
     inset: 0;
 
     // Swap between the start and bar layouts once playback has started.
-    &[data-started] #{$video-player}--controls-start {
+    &[data-started] #{$self}--controls-start {
       display: none;
     }
 
-    &:not([data-started]) #{$video-player}--controls-bar {
+    &:not([data-started]) #{$self}--controls-bar {
       display: none;
     }
 
-    &:not([data-visible]) #{$video-player}--controls-bar {
+    &:not([data-visible]) #{$self}--controls-bar {
       pointer-events: none;
       opacity: 0;
     }
@@ -233,9 +250,9 @@ $video-player-transition: 150ms ease-out;
     // Hovering either part highlights both, as they read as one control.
     &:hover,
     &:has(:focus-visible) {
-      #{$video-player}--button,
-      #{$video-player}--duration {
-        @include video-player-button-active;
+      #{$self}--button,
+      #{$self}--duration {
+        @include video-new-button-active;
       }
     }
 
@@ -243,14 +260,14 @@ $video-player-transition: 150ms ease-out;
     @container media-root (width >= 34.3rem) {
       flex-direction: column;
 
-      #{$video-player}--button__large {
-        width: $video-player-control-big-size;
-        height: $video-player-control-big-size;
+      #{$self}--button__large {
+        width: $video-new-control-big-size;
+        height: $video-new-control-big-size;
       }
 
-      #{$video-player}--icon__large {
-        width: $video-player-icon-big-size;
-        height: $video-player-icon-big-size;
+      #{$self}--icon__large {
+        width: $video-new-icon-big-size;
+        height: $video-new-icon-big-size;
       }
     }
   }
@@ -259,8 +276,8 @@ $video-player-transition: 150ms ease-out;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: $video-player-control-big-size;
-    height: $video-player-control-size;
+    width: $video-new-control-big-size;
+    height: $video-new-control-size;
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-dark-text-subtle);
     font-size: px-to-rem(14px);
@@ -272,22 +289,20 @@ $video-player-transition: 150ms ease-out;
   &--controls-bar {
     pointer-events: auto;
     display: flex;
-    height: $video-player-control-size;
+    height: $video-new-control-size;
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    transition: opacity $video-player-transition;
+    transition: opacity $video-new-transition;
   }
 
   // Ended state: bring back the start layout.
-  &:has(
-    #{$video-player}--controls-bar #{$video-player}--button__play[data-ended]
-  ) {
-    #{$video-player}--controls-start {
+  &--player:has(#{$self}--controls-bar #{$self}--button__play[data-ended]) {
+    #{$self}--controls-start {
       display: flex;
     }
 
-    #{$video-player}--controls-bar {
+    #{$self}--controls-bar {
       display: none;
     }
 
@@ -301,15 +316,13 @@ $video-player-transition: 150ms ease-out;
   // ======================================
   // Default bottom margin
   video::-webkit-media-text-track-container {
-    translate: 0 calc(-1 * #{$video-player-caption-margin});
+    translate: 0 calc(-1 * #{$video-new-caption-margin});
   }
 
   // Raise above the control bar when it's visible
-  &[data-controls-visible] video::-webkit-media-text-track-container {
+  &--player[data-controls-visible] video::-webkit-media-text-track-container {
     translate: 0
-      calc(
-        -1 * (#{$video-player-caption-margin} + #{$video-player-control-size})
-      );
+      calc(-1 * (#{$video-new-caption-margin} + #{$video-new-control-size}));
   }
 
   // ======================================
@@ -337,19 +350,19 @@ $video-player-transition: 150ms ease-out;
       cursor: not-allowed;
       opacity: 0.4;
 
-      #{$video-player}--time-slider-preview {
+      #{$self}--time-slider-preview {
         display: none;
       }
     }
 
-    &[data-dragging] #{$video-player}--time-slider-fill {
+    &[data-dragging] #{$self}--time-slider-fill {
       // --media-slider-pointer is provided by video.js (https://videojs.org/docs/framework/html/reference/components/slider#root-css-custom-properties)
       width: var(--media-slider-pointer, 0%);
     }
 
     &[data-dragging],
     &[data-pointing] {
-      #{$video-player}--time-slider-preview {
+      #{$self}--time-slider-preview {
         opacity: 1;
       }
     }
@@ -420,7 +433,7 @@ $video-player-transition: 150ms ease-out;
     font-size: px-to-rem(12px);
     font-variant-numeric: tabular-nums;
     opacity: 0;
-    transition: opacity $video-player-transition;
+    transition: opacity $video-new-transition;
 
     &::after {
       content: "";
@@ -503,7 +516,7 @@ $video-player-transition: 150ms ease-out;
     outline-style: none;
     flex-shrink: 0;
 
-    &[aria-checked="true"] #{$video-player}--captions-menu-radio {
+    &[aria-checked="true"] #{$self}--captions-menu-radio {
       background-color: var(--ilo-color-light-container-bg-subtle);
       border: px-to-rem(4px) solid var(--ilo-color-light-border-brand-3);
 
@@ -512,8 +525,8 @@ $video-player-transition: 150ms ease-out;
       }
     }
 
-    &[data-highlighted]:focus-visible #{$video-player}--captions-menu-radio {
-      @include video-player-focus-ring;
+    &[data-highlighted]:focus-visible #{$self}--captions-menu-radio {
+      @include video-new-focus-ring;
     }
   }
 
@@ -534,7 +547,7 @@ $video-player-transition: 150ms ease-out;
   // Volume
   &--volume-popover {
     --media-popover-side-offset: #{px-to-rem(6px)};
-    width: $video-player-control-size;
+    width: $video-new-control-size;
     height: px-to-rem(138px);
     padding-block: px-to-rem(12px);
     background-color: var(--ilo-color-light-feedback-info-light);
@@ -596,7 +609,7 @@ $video-player-transition: 150ms ease-out;
     outline-style: none;
 
     &:focus-visible {
-      @include video-player-focus-ring;
+      @include video-new-focus-ring;
     }
   }
 

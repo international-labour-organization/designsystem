@@ -6,7 +6,7 @@ import { VideoNewProps } from "./VideoNew.props";
 // Note: React 18 sets `className` on custom elements as a literal `classname`
 // attribute, so the Video.js elements below use `class` instead.
 
-const playerClass = "ilo--video-player";
+const baseClass = "ilo--video-new";
 
 /**
  * The captions radio group clones this for each subtitle option and writes the
@@ -15,9 +15,9 @@ const playerClass = "ilo--video-player";
  */
 const captionsItemTemplate = {
   __html: `
-    <media-menu-radio-item class="${playerClass}--captions-menu-item">
-      <span class="${playerClass}--captions-menu-radio" aria-hidden="true"></span>
-      <span data-part="label" class="${playerClass}--captions-menu-label"></span>
+    <media-menu-radio-item class="${baseClass}--captions-menu-item">
+      <span class="${baseClass}--captions-menu-radio" aria-hidden="true"></span>
+      <span data-part="label" class="${baseClass}--captions-menu-label"></span>
     </media-menu-radio-item>
   `,
 };
@@ -55,7 +55,6 @@ const VideoNew = ({
   tracks,
   lang,
 }: VideoNewProps) => {
-  const baseClass = "ilo--video";
   // Popups are linked to their trigger buttons by id, so each player needs its own.
   const popupId = `ilo-video-popup-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const captionsMenuId = `${popupId}-captions`;
@@ -74,7 +73,7 @@ const VideoNew = ({
             poster={poster?.src}
             style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
           >
-            <media-container class={playerClass}>
+            <media-container class={`${baseClass}--player`}>
               {youtube ? (
                 <youtube-video
                   src={src}
@@ -96,88 +95,86 @@ const VideoNew = ({
                 </video>
               )}
 
-              <media-poster class={`${playerClass}--poster`}>
+              <media-poster class={`${baseClass}--poster`}>
                 <img
                   alt=""
                   decoding="async"
-                  className={`${playerClass}--poster-image`}
+                  className={`${baseClass}--poster-image`}
                 />
               </media-poster>
 
               <media-error-dialog>
                 <media-dialog-backdrop
-                  class={`${playerClass}--dialog-backdrop`}
+                  class={`${baseClass}--dialog-backdrop`}
                 />
-                <media-dialog-popup class={`${playerClass}--dialog`}>
-                  <media-dialog-title class={`${playerClass}--dialog-title`} />
+                <media-dialog-popup class={`${baseClass}--dialog`}>
+                  <media-dialog-title class={`${baseClass}--dialog-title`} />
                   <media-dialog-description
-                    class={`${playerClass}--dialog-description`}
+                    class={`${baseClass}--dialog-description`}
                   />
                   <media-dialog-close
-                    class={`${playerClass}--button ${playerClass}--button__dialog-close`}
+                    class={`${baseClass}--button ${baseClass}--button__dialog-close`}
                   />
                 </media-dialog-popup>
               </media-error-dialog>
 
               <media-controls>
-                <media-controls-content class={`${playerClass}--controls`}>
+                <media-controls-content class={`${baseClass}--controls`}>
                   {/* Initial and ended state */}
-                  <media-controls-group
-                    class={`${playerClass}--controls-start`}
-                  >
+                  <media-controls-group class={`${baseClass}--controls-start`}>
                     <media-play-button
-                      class={`${playerClass}--button ${playerClass}--button__large`}
+                      class={`${baseClass}--button ${baseClass}--button__large`}
                     >
                       <media-icon
                         family="ilo"
                         name="play"
-                        class={`${playerClass}--icon ${playerClass}--icon__large`}
+                        class={`${baseClass}--icon ${baseClass}--icon__large`}
                       />
                     </media-play-button>
                     <media-time
                       type="duration"
-                      class={`${playerClass}--duration`}
+                      class={`${baseClass}--duration`}
                     />
                   </media-controls-group>
 
                   {/* Playing state */}
-                  <media-controls-group class={`${playerClass}--controls-bar`}>
+                  <media-controls-group class={`${baseClass}--controls-bar`}>
                     <media-play-button
-                      class={`${playerClass}--button ${playerClass}--button__play`}
+                      class={`${baseClass}--button ${baseClass}--button__play`}
                     >
                       <media-icon
                         family="ilo"
                         name="play"
-                        class={`${playerClass}--icon ${playerClass}--icon__play`}
+                        class={`${baseClass}--icon ${baseClass}--icon__play`}
                       />
                       <media-icon
                         family="ilo"
                         name="pause"
-                        class={`${playerClass}--icon ${playerClass}--icon__pause`}
+                        class={`${baseClass}--icon ${baseClass}--icon__pause`}
                       />
                     </media-play-button>
 
-                    <div className={`${playerClass}--progress`}>
-                      <media-time-slider class={`${playerClass}--time-slider`}>
+                    <div className={`${baseClass}--progress`}>
+                      <media-time-slider class={`${baseClass}--time-slider`}>
                         <media-slider-track
-                          class={`${playerClass}--time-slider-track`}
+                          class={`${baseClass}--time-slider-track`}
                         >
                           <media-slider-buffer
-                            class={`${playerClass}--time-slider-buffer`}
+                            class={`${baseClass}--time-slider-buffer`}
                           />
                           <media-slider-fill
-                            class={`${playerClass}--time-slider-fill`}
+                            class={`${baseClass}--time-slider-fill`}
                           />
                         </media-slider-track>
                         <media-slider-thumb
-                          class={`${playerClass}--time-slider-thumb`}
+                          class={`${baseClass}--time-slider-thumb`}
                         />
                         <media-slider-preview
-                          class={`${playerClass}--time-slider-preview`}
+                          class={`${baseClass}--time-slider-preview`}
                         >
                           <media-slider-value
                             type="pointer"
-                            class={`${playerClass}--time-slider-value`}
+                            class={`${baseClass}--time-slider-value`}
                           />
                         </media-slider-preview>
                       </media-time-slider>
@@ -185,31 +182,31 @@ const VideoNew = ({
 
                     <media-captions-button
                       menu-for={captionsMenuId}
-                      class={`${playerClass}--button ${playerClass}--button__captions`}
+                      class={`${baseClass}--button ${baseClass}--button__captions`}
                     >
                       <media-icon
                         family="ilo"
                         name="captions"
-                        class={`${playerClass}--icon`}
+                        class={`${baseClass}--icon`}
                       />
                     </media-captions-button>
                     <media-menu
                       id={captionsMenuId}
                       side="top"
                       align="center"
-                      class={`${playerClass}--popup ${playerClass}--captions-menu`}
+                      class={`${baseClass}--popup ${baseClass}--captions-menu`}
                     >
                       <media-menu-content
-                        class={`${playerClass}--captions-menu-content`}
+                        class={`${baseClass}--captions-menu-content`}
                       >
                         <div
-                          className={`${playerClass}--captions-menu-title`}
+                          className={`${baseClass}--captions-menu-title`}
                           aria-hidden="true"
                         >
                           Choose subtitles
                         </div>
                         <media-captions-radio-group
-                          class={`${playerClass}--captions-menu-group`}
+                          class={`${baseClass}--captions-menu-group`}
                         >
                           <template
                             dangerouslySetInnerHTML={captionsItemTemplate}
@@ -220,17 +217,17 @@ const VideoNew = ({
 
                     <media-mute-button
                       commandfor={volumePopoverId}
-                      class={`${playerClass}--button ${playerClass}--button__mute`}
+                      class={`${baseClass}--button ${baseClass}--button__mute`}
                     >
                       <media-icon
                         family="ilo"
                         name="volume-off"
-                        class={`${playerClass}--icon ${playerClass}--icon__volume-off`}
+                        class={`${baseClass}--icon ${baseClass}--icon__volume-off`}
                       />
                       <media-icon
                         family="ilo"
                         name="volume-on"
-                        class={`${playerClass}--icon ${playerClass}--icon__volume-on`}
+                        class={`${baseClass}--icon ${baseClass}--icon__volume-on`}
                       />
                     </media-mute-button>
                     <media-volume-popover
@@ -239,38 +236,38 @@ const VideoNew = ({
                       delay="0"
                       close-delay="150"
                       side="top"
-                      class={`${playerClass}--popup ${playerClass}--volume-popover`}
+                      class={`${baseClass}--popup ${baseClass}--volume-popover`}
                     >
                       <media-volume-slider
                         orientation="vertical"
                         thumb-alignment="edge"
-                        class={`${playerClass}--volume-slider`}
+                        class={`${baseClass}--volume-slider`}
                       >
                         <media-slider-track
-                          class={`${playerClass}--volume-slider-track`}
+                          class={`${baseClass}--volume-slider-track`}
                         >
                           <media-slider-fill
-                            class={`${playerClass}--volume-slider-fill`}
+                            class={`${baseClass}--volume-slider-fill`}
                           />
                         </media-slider-track>
                         <media-slider-thumb
-                          class={`${playerClass}--volume-slider-thumb`}
+                          class={`${baseClass}--volume-slider-thumb`}
                         />
                       </media-volume-slider>
                     </media-volume-popover>
 
                     <media-fullscreen-button
-                      class={`${playerClass}--button ${playerClass}--button__fullscreen`}
+                      class={`${baseClass}--button ${baseClass}--button__fullscreen`}
                     >
                       <media-icon
                         family="ilo"
                         name="fullscreen-enter"
-                        class={`${playerClass}--icon ${playerClass}--icon__fullscreen-enter`}
+                        class={`${baseClass}--icon ${baseClass}--icon__fullscreen-enter`}
                       />
                       <media-icon
                         family="ilo"
                         name="fullscreen-exit"
-                        class={`${playerClass}--icon ${playerClass}--icon__fullscreen-exit`}
+                        class={`${baseClass}--icon ${baseClass}--icon__fullscreen-exit`}
                       />
                     </media-fullscreen-button>
                   </media-controls-group>
@@ -288,7 +285,7 @@ const VideoNew = ({
               ))}
 
               <media-status-announcer
-                class={`${playerClass}--status-announcer`}
+                class={`${baseClass}--status-announcer`}
               />
             </media-container>
           </video-player>
