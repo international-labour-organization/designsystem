@@ -1,5 +1,6 @@
-import "./skin.css";
-import "@videojs/html/i18n";
+// Registers the Video.js custom elements, icons and translations used by VideoNew.
+import "@videojs/html/video/player";
+import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";
 import "@videojs/html/ui/poster";
 import "@videojs/html/ui/error-dialog";
@@ -35,6 +36,7 @@ import "@videojs/html/ui/status-announcer";
 import { registerI18n } from "@videojs/html/i18n";
 import { registerIcons } from "@videojs/html/icons";
 import {
+  type IconNode,
   ClosedCaptions24,
   Fullscreen24,
   Pause24,
@@ -43,12 +45,6 @@ import {
   SoundOn24,
   TriangleRight24,
 } from "@ilo-org/icons";
-
-type IconNode = {
-  elem: string;
-  attrs: Record<string, string | number>;
-  content?: IconNode[];
-};
 
 // Serialise an @ilo-org/icons descriptor to SVG markup.
 const toSvg = ({ elem, attrs, content = [] }: IconNode): string => {
