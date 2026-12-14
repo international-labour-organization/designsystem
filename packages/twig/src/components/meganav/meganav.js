@@ -1,16 +1,27 @@
-import { StatefulComponent, createFocusTrap } from "../../utils";
+import {
+  StatefulComponent,
+  createBreakpointObserver,
+  createDataFinder,
+  createFocusTrap,
+  setHidden,
+} from "../../utils";
 
-const DESKTOP_QUERY = "(min-width: 1024px)";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const find = (root, name) => root?.querySelector(`[data-meganav-${name}]`);
+// Finds a MegaNav part by its `data-meganav-<name>` attribute
+const find = createDataFinder("meganav");
 
-const setHidden = (node, hidden) => {
-  if (hidden) node.setAttribute("aria-hidden", "true");
-  else node.removeAttribute("aria-hidden");
-};
-
+/**
+ * Clones a row from a template and fills its link or button
+ *
+ * @param {HTMLTemplateElement} template - The template holding the row
+ * @param {string} label - The label of the row
+ * @param {string|null} href - The URL, for links
+ * @param {string|null} target - The link target
+ * @param {string|null} current - The `aria-current` value
+ * @returns {HTMLElement} The row
+ */
 const row = (template, label, href, target, current) => {
   const node = template.content.firstElementChild.cloneNode(true);
   const control = node.querySelector("a, button");
@@ -21,46 +32,94 @@ const row = (template, label, href, target, current) => {
   return node;
 };
 
+/**
+ * The MegaNav component. The markup is rendered by the Twig parts, this class
+ * measures which items fit, fills the "More" panel and builds the mobile drawer.
+ *
+ * @extends StatefulComponent
+ */
 export default class MegaNav extends StatefulComponent {
+  /**
+   * Creates a new MegaNav instance
+   *
+   * @param {HTMLElement} element - The root element of the MegaNav
+   */
   constructor(element) {
-    const desktop = window.matchMedia(DESKTOP_QUERY);
-
-    super(element, {
+    // Initialize state for our component
+    const initialState = {
       // The open entry: an item, this.more, this.search or null
       open: null,
-      isDesktop: desktop.matches,
+      isDesktop: true,
       visibleCount: Infinity,
       // The item whose links "More" shows
       selected: null,
       drawerOpen: false,
       // An item, "language" or null
       nested: null,
-    });
+    };
+
+    // Initial state must be passed to the constructor for the StatefulComponent to work
+    super(element, initialState);
 
     const { dataset } = element;
-    const prefix = dataset.prefix || "ilo";
     this.classes = {
-      hidden: `${prefix}--mega-nav__item--hidden`,
-      open: `${prefix}--mega-nav__item--open`,
-      searchOpen: `${prefix}--mega-nav__search--open`,
-      selected: `${prefix}--mega-nav-more__entry--selected`,
-      drawerOpen: `${prefix}--nav-mobile-drawer--open`,
+      hidden: "ilo--mega-nav__item--hidden",
+      open: "ilo--mega-nav__item--open",
+      searchOpen: "ilo--mega-nav__search--open",
+      selected: "ilo--mega-nav-more__entry--selected",
+      drawerOpen: "ilo--nav-mobile-drawer--open",
     };
     this.delay = {
       open: Number(dataset.hoverOpen ?? 100),
       close: Number(dataset.hoverClose ?? 300),
     };
 
-    desktop.addEventListener("change", (event) => {
-      this.state.isDesktop = event.matches;
+    // Placeholders for DOM references for elements that haven't been added to the DOM yet
+    this.drawer = null;
+    this.nestedDrawer = null;
+
+    // Set up a breakpoint observer to track viewport size changes
+    this.breakpointObserver = createBreakpointObserver((breakpoint) => {
+      this.state.isDesktop = ["xl", "xxl"].includes(breakpoint);
     });
 
     element.megaNav = this;
-    this.collect().enableHandlers().registerStateHandlers().observe();
-    this.measure();
+    this.init();
   }
 
-  collect() {
+  /**
+   * Initializes the component by caching DOM references, enabling handlers,
+   * registering state handlers, starting the observers and measuring the menu
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  init = () => {
+    this.cacheDomReferences()
+      .enableHandlers()
+      .registerStateHandlers()
+      .startBreakpointObserver()
+      .startResizeObserver()
+      .measure();
+
+    return this;
+  };
+
+  /**
+   * Starts the breakpoint observer
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  startBreakpointObserver = () => {
+    this.breakpointObserver.start();
+    return this;
+  };
+
+  /**
+   * Caches references to the parts, and builds the "More" rows of the items
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  cacheDomReferences = () => {
     const { element } = this;
     this.menu = find(element, "menu");
     this.burger = find(element, "burger");
@@ -131,10 +190,16 @@ export default class MegaNav extends StatefulComponent {
     ].filter(Boolean);
 
     return this;
-  }
+  };
 
-  links(item) {
-    return item.groups.map((group) =>
+  /**
+   * Collects the links of an item's panel, one list per group
+   *
+   * @param {Object} item - The item
+   * @returns {Array<Array<Object>>} The links of each group
+   */
+  links = (item) =>
+    item.groups.map((group) =>
       Array.from(group.querySelectorAll("a[href]"), (link) => ({
         href: link.getAttribute("href"),
         label: link.dataset.label || link.textContent.trim(),
@@ -142,9 +207,13 @@ export default class MegaNav extends StatefulComponent {
         current: link.getAttribute("aria-current"),
       }))
     );
-  }
 
-  observe() {
+  /**
+   * Measures the menu again when it or one of its items changes size
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  startResizeObserver = () => {
     // Next frame, measuring changes the observed layout
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(this.frame);
@@ -154,11 +223,16 @@ export default class MegaNav extends StatefulComponent {
     for (const item of this.items) observer.observe(item.node);
 
     return this;
-  }
+  };
 
-  measure() {
+  /**
+   * Counts how many items fit in the menu on desktop, the others go to "More"
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  measure = () => {
     const { menu } = this;
-    if (!this.state.isDesktop || !menu?.clientWidth) return;
+    if (!this.state.isDesktop || !menu?.clientWidth) return this;
 
     const widths = this.items.map((item) => item.node.offsetWidth);
     const styles = getComputedStyle(menu);
@@ -181,13 +255,22 @@ export default class MegaNav extends StatefulComponent {
     this.state.visibleCount = fitting;
     // The CSS keeps the items invisible until measured
     menu.dataset.measured = "";
-  }
 
-  isHidden(item) {
-    return this.items.indexOf(item) >= this.state.visibleCount;
-  }
+    return this;
+  };
 
-  updateVisible() {
+  /**
+   * Whether an item is moved to "More"
+   *
+   * @param {Object} item - The item
+   * @returns {boolean} True when the item doesn't fit in the menu
+   */
+  isHidden = (item) => this.items.indexOf(item) >= this.state.visibleCount;
+
+  /**
+   * Shows the items that fit, and their "More" rows for the others
+   */
+  updateVisible = () => {
     const { classes, more } = this;
     let hasMore = false;
 
@@ -209,9 +292,12 @@ export default class MegaNav extends StatefulComponent {
       this.state.open = null;
     }
     this.renderSelected();
-  }
+  };
 
-  renderSelected() {
+  /**
+   * Shows the links of the selected item in the "More" panel
+   */
+  renderSelected = () => {
     if (!this.more) return;
 
     const withLinks = this.items.filter(
@@ -231,15 +317,25 @@ export default class MegaNav extends StatefulComponent {
       ...(selected?.groups.map((group) => group.cloneNode(true)) ?? [])
     );
     this.more.main.hidden = !selected;
-  }
+  };
 
-  toggle(entry) {
+  /**
+   * Opens an entry, or closes it when it's open
+   *
+   * @param {Object} entry - An item, this.more or this.search
+   */
+  toggle = (entry) => {
     clearTimeout(this.timer);
     this.openedByHover = false;
     this.state.open = this.state.open === entry ? null : entry;
-  }
+  };
 
-  enableHover(item) {
+  /**
+   * Opens an item's panel on mouse hover, after a delay, and closes it on leave
+   *
+   * @param {Object} item - The item
+   */
+  enableHover = (item) => {
     const enter = (event) => {
       if (event.pointerType !== "mouse" || this.isHidden(item)) return;
       clearTimeout(this.timer);
@@ -249,8 +345,11 @@ export default class MegaNav extends StatefulComponent {
         this.openedByHover = true;
         this.state.open = item;
       };
-      if (this.state.open) show();
-      else this.timer = setTimeout(show, this.delay.open);
+      if (this.state.open) {
+        show();
+      } else {
+        this.timer = setTimeout(show, this.delay.open);
+      }
     };
 
     const leave = (event) => {
@@ -267,9 +366,14 @@ export default class MegaNav extends StatefulComponent {
       target?.addEventListener("pointerenter", enter);
       target?.addEventListener("pointerleave", leave);
     }
-  }
+  };
 
-  enableHandlers() {
+  /**
+   * Enables event listeners for user interactions
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  enableHandlers = () => {
     for (const entry of this.entries) {
       entry.toggle.addEventListener("click", () => this.toggle(entry));
     }
@@ -328,9 +432,14 @@ export default class MegaNav extends StatefulComponent {
     });
 
     return this;
-  }
+  };
 
-  position(panel) {
+  /**
+   * Aligns a panel with its item, kept inside the bar
+   *
+   * @param {HTMLElement} panel - The panel to position
+   */
+  position = (panel) => {
     const bar = panel.offsetParent;
     const item = panel.closest("li");
     if (!(bar instanceof HTMLElement) || !item) return;
@@ -350,9 +459,14 @@ export default class MegaNav extends StatefulComponent {
       "--ilo-mega-nav-panel-offset",
       `${Math.max(start, Math.min(offset, max))}px`
     );
-  }
+  };
 
-  renderOpen(open) {
+  /**
+   * Shows the open entry's panel and hides the others
+   *
+   * @param {Object|null} open - The open entry
+   */
+  renderOpen = (open) => {
     for (const entry of this.entries) {
       const isOpen = entry === open;
       entry.node?.classList.toggle(this.classes.open, isOpen);
@@ -366,9 +480,14 @@ export default class MegaNav extends StatefulComponent {
       this.search.toggle.classList.toggle(this.classes.searchOpen, isOpen);
       if (isOpen) this.search.panel.querySelector("input")?.focus();
     }
-  }
+  };
 
-  registerStateHandlers() {
+  /**
+   * Registers handlers for state changes
+   *
+   * @returns {MegaNav} The instance for method chaining
+   */
+  registerStateHandlers = () => {
     this.registerStateHandler("open", (open) => this.renderOpen(open));
     this.registerStateHandler("visibleCount", () => this.updateVisible());
     this.registerStateHandler("selected", () => this.renderSelected());
@@ -386,9 +505,14 @@ export default class MegaNav extends StatefulComponent {
     });
 
     return this;
-  }
+  };
 
-  createDrawer() {
+  /**
+   * Builds the mobile drawers from their template, the first time they open
+   *
+   * @returns {HTMLElement|null} The main drawer
+   */
+  createDrawer = () => {
     if (this.drawer || !this.drawerTemplate) return this.drawer;
 
     const content = this.drawerTemplate.content.cloneNode(true);
@@ -431,8 +555,11 @@ export default class MegaNav extends StatefulComponent {
       });
       drawer.addEventListener("keydown", (event) => {
         createFocusTrap(event, drawer.querySelectorAll(FOCUSABLE), () => {
-          if (this.state.nested) this.state.nested = null;
-          else this.state.drawerOpen = false;
+          if (this.state.nested) {
+            this.state.nested = null;
+          } else {
+            this.state.drawerOpen = false;
+          }
         });
       });
     }
@@ -454,16 +581,30 @@ export default class MegaNav extends StatefulComponent {
     }
 
     return this.drawer;
-  }
+  };
 
-  showDrawer(drawer, isOpen) {
+  /**
+   * Opens or closes a drawer
+   *
+   * @param {HTMLElement} drawer - The drawer
+   * @param {boolean} isOpen - Whether the drawer is open
+   */
+  showDrawer = (drawer, isOpen) => {
     drawer.classList.toggle(this.classes.drawerOpen, isOpen);
     drawer.setAttribute("aria-hidden", !isOpen);
-    if (isOpen) drawer.setAttribute("tabindex", "-1");
-    else drawer.removeAttribute("tabindex");
-  }
+    if (isOpen) {
+      drawer.setAttribute("tabindex", "-1");
+    } else {
+      drawer.removeAttribute("tabindex");
+    }
+  };
 
-  renderDrawer(isOpen) {
+  /**
+   * Opens or closes the main drawer, and dispatches the `meganav:drawer` event
+   *
+   * @param {boolean} isOpen - Whether the drawer is open
+   */
+  renderDrawer = (isOpen) => {
     const drawer = isOpen ? this.createDrawer() : this.drawer;
     this.burger?.setAttribute("aria-expanded", isOpen);
 
@@ -476,13 +617,22 @@ export default class MegaNav extends StatefulComponent {
 
     if (drawer) {
       this.showDrawer(drawer, isOpen);
-      if (isOpen) drawer.focus();
-      else this.state.nested = null;
+      if (isOpen) {
+        drawer.focus();
+      } else {
+        this.state.nested = null;
+      }
     }
     if (!isOpen && this.state.isDesktop === false) this.burger?.focus();
-  }
+  };
 
-  renderNested(nested, previous) {
+  /**
+   * Shows the links of an item, or the languages, in the nested drawer
+   *
+   * @param {Object|string|null} nested - An item, "language" or null
+   * @param {Object|string|null} previous - The previously nested entry
+   */
+  renderNested = (nested, previous) => {
     if (!this.nestedDrawer) return;
 
     const buttonOf = (entry) =>
@@ -526,7 +676,10 @@ export default class MegaNav extends StatefulComponent {
     }
 
     this.showDrawer(this.nestedDrawer, !!nested);
-    if (nested) this.nestedDrawer.focus();
-    else buttonOf(previous)?.focus();
-  }
+    if (nested) {
+      this.nestedDrawer.focus();
+    } else {
+      buttonOf(previous)?.focus();
+    }
+  };
 }
