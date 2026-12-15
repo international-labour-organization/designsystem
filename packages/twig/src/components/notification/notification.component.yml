@@ -10,9 +10,9 @@ notification:
       description: The label for the close button
       required: true
       preview: "Close"
-    message:
+    messages:
       type: object
-      label: Message
+      label: Messages
       description: A message, or a list of messages. One renders as a paragraph, several as a list
       required: true
       preview: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
@@ -64,7 +64,7 @@ notification:
       description: Several messages of the same type, rendered as a list
       fields:
         headline: "Error"
-        message:
+        messages:
           - "The email address is required."
           - "The password must be at least 12 characters."
           - "The passwords do not match."

@@ -3,14 +3,14 @@
 {% set placement = placement|default("dialog") %}
 {% set type = type|default("info") %}
 {# A render array is one message, its keys start with # #}
-{% set is_list = message is iterable and not ((message|keys|first) starts with '#') %}
-{% set messages = is_list ? message : (message ? [message] : []) %}
+{% set is_list = messages is iterable and not ((messages|keys|first) starts with '#') %}
+{% set messages = is_list ? messages : (messages ? [messages] : []) %}
 
 <div class="ilo--notification ilo--notification--{{placement}} icon icon--{{type}}" role="status" aria-live="polite" aria-relevant="additions" data-loadcomponent="Notification">
   <div class="ilo--notification--content">
     <h2 class="ilo--notification--headline">{{headline}}</h2>
     {% if messages|length == 1 %}
-      <p class="ilo--notification--copy">{{messages|first}}</p>
+      <p class="ilo--notification--messages">{{messages|first}}</p>
     {% elseif messages|length > 1 %}
       <ul class="ilo--notification--messages">
         {% for item in messages %}
