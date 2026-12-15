@@ -337,6 +337,15 @@ importers:
       '@popperjs/core':
         specifier: ^2.11.8
         version: 2.11.8
+      '@videojs/hlsjs-video':
+        specifier: 10.7.0
+        version: 10.7.0
+      '@videojs/html':
+        specifier: 10.7.0
+        version: 10.7.0(@videojs/hlsjs-video@10.7.0)(@videojs/youtube-video@10.7.0)(react@18.3.1)
+      '@videojs/youtube-video':
+        specifier: 10.7.0
+        version: 10.7.0
       classnames:
         specifier: ^2.3.1
         version: 2.5.1
@@ -413,15 +422,6 @@ importers:
       '@types/react-syntax-highlighter':
         specifier: ^15.5.13
         version: 15.5.13
-      '@videojs/hlsjs-video':
-        specifier: 10.7.0
-        version: 10.7.0
-      '@videojs/html':
-        specifier: 10.7.0
-        version: 10.7.0(@videojs/hlsjs-video@10.7.0)(@videojs/youtube-video@10.7.0)(react@18.3.1)
-      '@videojs/youtube-video':
-        specifier: 10.7.0
-        version: 10.7.0
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(sass@1.105.1)(terser@5.51.2)(yaml@2.9.1))
@@ -10447,7 +10447,11 @@ snapshots:
       jest-runner: 26.6.3
       jest-runtime: 26.6.3
     transitivePeerDependencies:
+      - bufferutil
+      - canvas
       - supports-color
+      - ts-node
+      - utf-8-validate
 
   '@jest/test-sequencer@27.5.1':
     dependencies:
