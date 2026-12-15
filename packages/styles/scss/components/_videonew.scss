@@ -16,13 +16,6 @@
   initial-value: 0%;
 }
 
-$video-new-control-size: px-to-rem(40px);
-$video-new-control-big-size: px-to-rem(80px);
-$video-new-icon-size: px-to-rem(24px);
-$video-new-icon-big-size: px-to-rem(40px);
-$video-new-caption-margin: px-to-rem(16px);
-$video-new-transition: 150ms ease-out;
-
 @mixin video-new-focus-ring {
   outline: px-to-rem(2px) solid var(--ilo-color-light-feedback-warning-default);
   outline-offset: px-to-rem(1px);
@@ -33,8 +26,15 @@ $video-new-transition: 150ms ease-out;
   color: var(--ilo-color-light-action-hover);
 }
 
-.#{$prefix}--video-new {
+.ilo--video-new {
   $self: &;
+
+  --ilo-video-new-control-size: #{px-to-rem(40px)};
+  --ilo-video-new-control-big-size: #{px-to-rem(80px)};
+  --ilo-video-new-icon-size: #{px-to-rem(24px)};
+  --ilo-video-new-icon-big-size: #{px-to-rem(40px)};
+  --ilo-video-new-caption-margin: #{px-to-rem(16px)};
+  --ilo-video-new-transition: 150ms ease-out;
 
   width: 100%;
 
@@ -114,8 +114,8 @@ $video-new-transition: 150ms ease-out;
   // Buttons
   // ======================================
   &--button {
-    width: $video-new-control-size;
-    height: $video-new-control-size;
+    width: var(--ilo-video-new-control-size);
+    height: var(--ilo-video-new-control-size);
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-light-icon-disabled);
     border-radius: 0;
@@ -202,8 +202,8 @@ $video-new-transition: 150ms ease-out;
   }
 
   &--icon {
-    width: $video-new-icon-size;
-    height: $video-new-icon-size;
+    width: var(--ilo-video-new-icon-size);
+    height: var(--ilo-video-new-icon-size);
     grid-area: 1 / 1;
     pointer-events: none;
 
@@ -261,13 +261,13 @@ $video-new-transition: 150ms ease-out;
       flex-direction: column;
 
       #{$self}--button__large {
-        width: $video-new-control-big-size;
-        height: $video-new-control-big-size;
+        width: var(--ilo-video-new-control-big-size);
+        height: var(--ilo-video-new-control-big-size);
       }
 
       #{$self}--icon__large {
-        width: $video-new-icon-big-size;
-        height: $video-new-icon-big-size;
+        width: var(--ilo-video-new-icon-big-size);
+        height: var(--ilo-video-new-icon-big-size);
       }
     }
   }
@@ -276,8 +276,8 @@ $video-new-transition: 150ms ease-out;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: $video-new-control-big-size;
-    height: $video-new-control-size;
+    width: var(--ilo-video-new-control-big-size);
+    height: var(--ilo-video-new-control-size);
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-dark-text-subtle);
     font-size: px-to-rem(14px);
@@ -289,11 +289,12 @@ $video-new-transition: 150ms ease-out;
   &--controls-bar {
     pointer-events: auto;
     display: flex;
-    height: $video-new-control-size;
+    gap: px-to-rem(2px);
+    height: var(--ilo-video-new-control-size);
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    transition: opacity $video-new-transition;
+    transition: opacity var(--ilo-video-new-transition);
   }
 
   // Ended state: bring back the start layout.
@@ -316,13 +317,19 @@ $video-new-transition: 150ms ease-out;
   // ======================================
   // Default bottom margin
   video::-webkit-media-text-track-container {
-    translate: 0 calc(-1 * #{$video-new-caption-margin});
+    translate: 0 calc(-1 * var(--ilo-video-new-caption-margin));
   }
 
   // Raise above the control bar when it's visible
   &--player[data-controls-visible] video::-webkit-media-text-track-container {
     translate: 0
-      calc(-1 * (#{$video-new-caption-margin} + #{$video-new-control-size}));
+      calc(
+        -1 *
+          (
+            var(--ilo-video-new-caption-margin) +
+              var(--ilo-video-new-control-size)
+          )
+      );
   }
 
   // ======================================
@@ -433,7 +440,7 @@ $video-new-transition: 150ms ease-out;
     font-size: px-to-rem(12px);
     font-variant-numeric: tabular-nums;
     opacity: 0;
-    transition: opacity $video-new-transition;
+    transition: opacity var(--ilo-video-new-transition);
 
     &::after {
       content: "";
@@ -547,7 +554,7 @@ $video-new-transition: 150ms ease-out;
   // Volume
   &--volume-popover {
     --media-popover-side-offset: #{px-to-rem(6px)};
-    width: $video-new-control-size;
+    width: var(--ilo-video-new-control-size);
     height: px-to-rem(138px);
     padding-block: px-to-rem(12px);
     background-color: var(--ilo-color-light-feedback-info-light);
