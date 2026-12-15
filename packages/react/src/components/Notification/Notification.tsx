@@ -17,7 +17,7 @@ export type NotificationProps = {
   /**
    * Specify a message, or a list of messages. One renders as a paragraph, several as a list
    */
-  message: ReactNode | ReactNode[];
+  messages: ReactNode | ReactNode[];
 
   /**
    * Specify the settings for an option CTA
@@ -70,7 +70,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
     {
       className,
       closelabel = "Close",
-      message,
+      messages,
       cta,
       headline,
       placement,
@@ -80,7 +80,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
     ref
   ) => {
     const [display, setDisplay] = useState(true);
-    const messageList = [message].flat().filter(Boolean);
+    const messageList = [messages].flat().filter(Boolean);
 
     const baseClass = "ilo--notification";
     const notificationClasses = classNames(baseClass, className, {
@@ -101,7 +101,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
             <div className={`${baseClass}--content`}>
               <h2 className={`${baseClass}--headline`}>{headline}</h2>
               {messageList.length === 1 && (
-                <p className={`${baseClass}--copy`}>{messageList[0]}</p>
+                <p className={`${baseClass}--messages`}>{messageList[0]}</p>
               )}
               {messageList.length > 1 && (
                 <ul className={`${baseClass}--messages`}>
