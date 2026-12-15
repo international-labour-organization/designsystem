@@ -1,11 +1,54 @@
 import { useId } from "react";
 import classNames from "classnames";
-import "./registerComponents";
 import { VideoNewProps } from "./VideoNew.props";
+import {
+  gestures,
+  hotkeys,
+  registerVideoI18n,
+  registerVideoIcons,
+} from "./utils";
+
+// Import Video.js web components
+import "@videojs/html/video/player";
+import "@videojs/html/media/youtube-video";
+import "@videojs/html/ui/container";
+import "@videojs/html/ui/poster";
+import "@videojs/html/ui/error-dialog";
+import "@videojs/html/ui/dialog-backdrop";
+import "@videojs/html/ui/dialog-popup";
+import "@videojs/html/ui/dialog-title";
+import "@videojs/html/ui/dialog-description";
+import "@videojs/html/ui/dialog-close";
+import "@videojs/html/ui/controls";
+import "@videojs/html/ui/controls-content";
+import "@videojs/html/ui/controls-group";
+import "@videojs/html/ui/play-button";
+import "@videojs/html/ui/time";
+import "@videojs/html/ui/time-slider";
+import "@videojs/html/ui/slider-track";
+import "@videojs/html/ui/slider-buffer";
+import "@videojs/html/ui/slider-fill";
+import "@videojs/html/ui/slider-thumb";
+import "@videojs/html/ui/slider-preview";
+import "@videojs/html/ui/slider-value";
+import "@videojs/html/ui/captions-button";
+import "@videojs/html/ui/menu";
+import "@videojs/html/ui/menu-content";
+import "@videojs/html/ui/menu-radio-item";
+import "@videojs/html/ui/captions-radio-group";
+import "@videojs/html/ui/mute-button";
+import "@videojs/html/ui/volume-popover";
+import "@videojs/html/ui/volume-slider";
+import "@videojs/html/ui/fullscreen-button";
+import "@videojs/html/ui/hotkey";
+import "@videojs/html/ui/gesture";
+import "@videojs/html/ui/status-announcer";
+
+registerVideoIcons();
+registerVideoI18n();
 
 // Note: React 18 sets `className` on custom elements as a literal `classname`
 // attribute, so the Video.js elements below use `class` instead.
-
 const baseClass = "ilo--video-new";
 
 /**
@@ -22,29 +65,6 @@ const captionsItemTemplate = {
   `,
 };
 
-const hotkeys = [
-  { keys: "Space", action: "togglePaused" },
-  { keys: "k", action: "togglePaused" },
-  { keys: "m", action: "toggleMuted" },
-  { keys: "ArrowRight", action: "seekStep" },
-  { keys: "ArrowLeft", action: "seekStep" },
-  { keys: "l", action: "seekStep" },
-  { keys: "j", action: "seekStep" },
-  { keys: "ArrowUp", action: "volumeStep" },
-  { keys: "ArrowDown", action: "volumeStep" },
-  { keys: "0-9", action: "seekToPercent" },
-  { keys: "Home", action: "seekToPercent", value: "0" },
-  { keys: "End", action: "seekToPercent", value: "100" },
-  { keys: "f", action: "toggleFullscreen" },
-  { keys: "c", action: "toggleSubtitles" },
-];
-
-const gestures = [
-  { type: "tap", action: "togglePaused", pointer: "mouse", region: "center" },
-  { type: "tap", action: "toggleControls", pointer: "touch" },
-  { type: "doubletap", action: "toggleFullscreen", region: "center" },
-];
-
 const VideoNew = ({
   src,
   youtube,
@@ -56,7 +76,9 @@ const VideoNew = ({
   lang,
 }: VideoNewProps) => {
   // Popups are linked to their trigger buttons by id, so each player needs its own.
-  const popupId = `ilo-video-popup-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const id = useId();
+  // VideoJS popups doesn't work with special characters in the id so strip them
+  const popupId = `ilo-video-popup-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const captionsMenuId = `${popupId}-captions`;
   const volumePopoverId = `${popupId}-volume`;
 
