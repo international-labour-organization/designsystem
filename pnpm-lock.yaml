@@ -331,6 +331,9 @@ importers:
       '@ilo-org/styles':
         specifier: workspace:*
         version: link:../styles
+      '@ilo-org/utils':
+        specifier: workspace:*
+        version: link:../utils
       '@popperjs/core':
         specifier: ^2.11.8
         version: 2.11.8
@@ -528,6 +531,9 @@ importers:
       '@ilo-org/styles':
         specifier: workspace:*
         version: link:../styles
+      '@ilo-org/utils':
+        specifier: workspace:*
+        version: link:../utils
       '@popperjs/core':
         specifier: ^2.11.8
         version: 2.11.8
@@ -10524,7 +10530,11 @@ snapshots:
       jest-runner: 26.6.3
       jest-runtime: 26.6.3
     transitivePeerDependencies:
+      - bufferutil
+      - canvas
       - supports-color
+      - ts-node
+      - utf-8-validate
 
   '@jest/test-sequencer@27.5.1':
     dependencies:

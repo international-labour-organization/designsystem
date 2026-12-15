@@ -10,30 +10,21 @@ import {
   SoundOn24,
   TriangleRight24,
 } from "@ilo-org/icons";
+import { toSvg } from "@ilo-org/utils";
 
-// Serialise an @ilo-org/icons descriptor to SVG markup.
-const toSvg = ({ elem, attrs, content = [] }) => {
-  // Drop the fixed width and height so Video.js can control the icon size.
-  const { width, height, ...rest } = attrs;
-
-  // Set aria-hidden just like Video.js's default icons
-  const attributes = Object.entries(
-    elem === "svg" ? { ...rest, "aria-hidden": "true" } : attrs
-  )
-    .map(([key, value]) => ` ${key}="${value}"`)
-    .join("");
-  return `<${elem}${attributes}>${content.map(toSvg).join("")}</${elem}>`;
-};
+// Drop the fixed width and height so Video.js can control the icon size,
+// and set aria-hidden just like Video.js's default icons.
+const iconAttrs = { width: null, height: null, "aria-hidden": "true" };
 
 export const registerVideoIcons = () => {
   registerIcons("ilo", {
-    play: toSvg(TriangleRight24),
-    pause: toSvg(Pause24),
-    captions: toSvg(ClosedCaptions24),
-    "volume-on": toSvg(SoundOn24),
-    "volume-off": toSvg(SoundOff24),
-    "fullscreen-enter": toSvg(Fullscreen24),
-    "fullscreen-exit": toSvg(Reduce24),
+    play: toSvg(TriangleRight24, iconAttrs),
+    pause: toSvg(Pause24, iconAttrs),
+    captions: toSvg(ClosedCaptions24, iconAttrs),
+    "volume-on": toSvg(SoundOn24, iconAttrs),
+    "volume-off": toSvg(SoundOff24, iconAttrs),
+    "fullscreen-enter": toSvg(Fullscreen24, iconAttrs),
+    "fullscreen-exit": toSvg(Reduce24, iconAttrs),
   });
 };
 
