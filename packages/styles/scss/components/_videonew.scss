@@ -22,7 +22,7 @@
 }
 
 @mixin video-new-button-active {
-  background-color: var(--ilo-color-light-feedback-info-light);
+  background-color: var(--ilo-color-light-container-bg-subtle);
   color: var(--ilo-color-light-action-hover);
 }
 
@@ -60,8 +60,8 @@
     min-height: 0;
     font-size: px-to-rem(14px);
     line-height: 1.25;
-    color: var(--ilo-color-light-icon-disabled);
-    background-color: #000;
+    color: var(--ilo-color-light-icon-inverse);
+    background-color: var(--ilo-color-light-container-bg-inverse);
     outline-style: none;
     display: block;
     position: relative;
@@ -372,7 +372,7 @@
 
   &--time-slider-track {
     height: px-to-rem(8px);
-    background-color: rgb(115 133 159 / 0.5);
+    background-color: var(--ilo-color-light-container-bg-inverse-subtle);
     position: absolute;
     inset-inline: 0;
     isolation: isolate;
@@ -393,12 +393,12 @@
 
   &--time-slider-buffer {
     width: var(--media-slider-buffer, 0%);
-    background-color: var(--ilo-color-light-container-bg-inactive);
+    background-color: var(--ilo-color-light-border-default);
   }
 
   &--time-slider-fill {
     width: var(--media-slider-fill, 0%);
-    background-color: var(--ilo-color-light-feedback-info-light);
+    background-color: var(--ilo-color-light-border-subtle);
 
     @media (forced-colors: active) {
       forced-color-adjust: none;
@@ -520,7 +520,7 @@
 
     &[aria-checked="true"] #{$self}--captions-menu-radio {
       background-color: var(--ilo-color-light-container-bg-subtle);
-      border: px-to-rem(4px) solid var(--ilo-color-light-border-brand-3);
+      border: px-to-rem(5px) solid var(--ilo-color-light-container-bg-brand);
 
       @media (forced-colors: active) {
         background-color: highlight;
@@ -529,6 +529,7 @@
 
     &[data-highlighted]:focus-visible #{$self}--captions-menu-radio {
       @include video-new-focus-ring;
+      outline-color: var(--ilo-color-light-container-bg-brand);
     }
   }
 
@@ -537,7 +538,7 @@
     height: px-to-rem(20px);
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: var(--ilo-color-light-border-default);
+    background-color: var(--ilo-color-light-container-bg-inactive);
 
     @media (forced-colors: active) {
       forced-color-adjust: none;
@@ -552,7 +553,7 @@
     width: var(--ilo-video-new-control-size);
     height: px-to-rem(138px);
     padding-block: px-to-rem(12px);
-    background-color: var(--ilo-color-light-feedback-info-light);
+    background-color: var(--ilo-color-light-container-bg-subtle);
 
     @media (forced-colors: active) {
       outline: 1px solid canvastext;
@@ -628,7 +629,7 @@
   // ======================================
   &--dialog-backdrop {
     z-index: 40;
-    background-color: #000;
+    background-color: var(--ilo-color-light-container-bg-inverse);
     position: absolute;
     inset: 0;
 
