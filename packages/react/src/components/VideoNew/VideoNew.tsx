@@ -9,6 +9,7 @@ import {
 } from "./utils";
 
 // Import Video.js web components
+import "@videojs/html/i18n";
 import "@videojs/html/video/player";
 import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";
@@ -225,7 +226,9 @@ const VideoNew = ({
                           className={`${baseClass}--captions-menu-title`}
                           aria-hidden="true"
                         >
-                          Choose subtitles
+                          <media-text token="captions.title">
+                            Choose subtitles
+                          </media-text>
                         </div>
                         <media-captions-radio-group
                           class={`${baseClass}--captions-menu-group`}

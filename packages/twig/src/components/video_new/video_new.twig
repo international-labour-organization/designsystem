@@ -97,7 +97,7 @@
                 <media-menu id="{{ captionsMenuId }}" side="top" align="center" class="{{ baseClass }}--popup {{ baseClass }}--captions-menu">
                   <media-menu-content class="{{ baseClass }}--captions-menu-content">
                     <div class="{{ baseClass }}--captions-menu-title" aria-hidden="true">
-                      {{ chooseSubtitlesText|default("Choose subtitles") }}
+                      <media-text token="captions.title">Choose subtitles</media-text>
                     </div>
                     <media-captions-radio-group class="{{ baseClass }}--captions-menu-group">
                       {# The radio group clones this for each subtitle option and writes the track's name into the label. #}

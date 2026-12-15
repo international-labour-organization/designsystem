@@ -30,5 +30,9 @@ export const registerVideoIcons = () => {
 
 export const registerVideoI18n = () => {
   // The design labels the "captions off" option in the subtitles menu "None".
-  registerI18n("en", { menu: { off: "None" } });
+  registerI18n("en", {
+    menu: { off: "None" },
+    // Custom key for the subtitles menu title.
+    captions: { title: "Choose subtitles" },
+  });
 };

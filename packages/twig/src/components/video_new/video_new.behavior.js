@@ -1,9 +1,7 @@
-// The player is built from Video.js custom elements, which upgrade any
-// matching markup on the page, including markup added later by Drupal AJAX.
-// Loading this file is all the setup the component needs, so there is no
-// Drupal.behaviors entry.
 import { registerVideoI18n, registerVideoIcons } from "./video_new";
 
+// Import Video.js web components
+import "@videojs/html/i18n";
 import "@videojs/html/video/player";
 import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";

@@ -36,11 +36,6 @@ video_new:
       type: string
       label: Language
       description: BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit the nearest ancestor `lang` attribute, falling back to English.
-    chooseSubtitlesText:
-      type: string
-      label: Choose subtitles text
-      description: The title of the subtitles menu.
-      preview: "Choose subtitles"
     className:
       type: string
       label: Class name
