@@ -1,0 +1,81 @@
+video_new:
+  namespace: Components/Media
+  use: "@components/video_new/video_new.twig"
+  label: VideoNew
+  description: A component for displaying a video, sourced from either a server or YouTube, built on Video.js web components.
+  fields:
+    src:
+      type: string
+      label: Source
+      description: The video file URL, or the YouTube URL or video id when `youtube` is set.
+      required: true
+      preview: "/images/video-example.mp4"
+    youtube:
+      type: boolean
+      label: YouTube
+      description: Set to true when `src` is a YouTube URL or video id. Text tracks are ignored for YouTube; captions come from YouTube itself.
+      preview: false
+    poster:
+      type: object
+      label: Poster
+      description: The poster image shown before playback, with `src` and `alt`.
+      preview:
+        src: "/images/media-file-poster.jpg"
+        alt: "The ILO logo on a blue background"
+    caption:
+      type: string
+      label: Caption
+      description: The caption shown below the video.
+      preview: "The ILO brings together governments, employers and workers to set labour standards and promote decent work."
+    tracks:
+      type: object
+      label: Tracks
+      description: Optional closed-caption tracks, each with `src`, `srclang`, `label`, and optional `kind` (captions or subtitles) and `default`.
+      preview: null
+    lang:
+      type: string
+      label: Language
+      description: BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit the nearest ancestor `lang` attribute, falling back to English.
+    chooseSubtitlesText:
+      type: string
+      label: Choose subtitles text
+      description: The title of the subtitles menu.
+      preview: "Choose subtitles"
+    className:
+      type: string
+      label: Class name
+      description: An optional class added to the component's root element.
+  settings:
+    theme:
+      type: select
+      label: Theme
+      description: The theme to be used for the VideoNew component.
+      options:
+        light: light
+        dark: dark
+      preview: "light"
+  variants:
+    default:
+      label: Media file
+    captioned:
+      label: Media with captions
+      fields:
+        tracks:
+          - src: "/video-example.en.vtt"
+            srclang: "en"
+            label: "English"
+            kind: "captions"
+            default: true
+          - src: "/video-example.es.vtt"
+            srclang: "es"
+            label: "Spanish"
+            kind: "captions"
+    youtube:
+      label: YouTube
+      fields:
+        src: "https://youtu.be/X72_A4_6zjU"
+        youtube: true
+        caption: "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez"
+        poster:
+          src: "/images/youtube-video-poster.avif"
+          alt: "An smiling woman with gray hair holds a bowl full of corn in front of her home."
