@@ -72,7 +72,7 @@ $notification-types: (
         margin-bottom: 0;
       }
 
-      .ilo--notification--copy {
+      .ilo--notification--messages {
         margin-inline-start: spacing(6);
         margin-bottom: 0;
 
@@ -81,9 +81,7 @@ $notification-types: (
         }
       }
 
-      .ilo--notification--messages {
-        margin-inline-start: spacing(6);
-        margin-bottom: 0;
+      ul.ilo--notification--messages {
         flex-grow: 1;
       }
 
@@ -146,13 +144,9 @@ $notification-types: (
     margin-bottom: spacing(3);
   }
 
-  &--copy {
+  &--messages {
     font-weight: 400;
     @include typography("body-small");
-    margin-bottom: spacing(4);
-  }
-
-  &--messages {
     list-style: none;
     margin-bottom: spacing(4);
     padding: 0;
@@ -161,8 +155,6 @@ $notification-types: (
   &--message {
     display: flex;
     gap: spacing(1);
-    font-weight: 400;
-    @include typography("body-small");
 
     &:not(:last-child) {
       margin-bottom: spacing(2);
