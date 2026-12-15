@@ -9,7 +9,7 @@ const meta: Meta<typeof VideoNew> = {
   argTypes: {
     type: {
       control: "select",
-      options: ["file", "youtube"],
+      options: ["file", "hls", "youtube"],
     },
     theme: {
       control: "select",
@@ -33,6 +33,11 @@ export const VideoFileMedia: Story = {
 export const VideoFileWithCaptions: Story = {
   name: "Media with captions",
   args: videoNewArgs.videofileWithCaptions,
+};
+
+export const HLS: Story = {
+  name: "HLS",
+  args: videoNewArgs.hls,
 };
 
 export const YouTube: Story = {

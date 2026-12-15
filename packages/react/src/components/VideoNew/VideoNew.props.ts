@@ -18,10 +18,10 @@ export interface VideoNewProps {
 
   /**
    * The kind of source `src` points to: "file" for a video file URL (default),
-   * or "youtube" for a YouTube URL or video id. Text tracks are ignored for
-   * YouTube; captions come from YouTube itself.
+   * "hls" for an HLS manifest (.m3u8) URL, or "youtube" for a YouTube URL or
+   * video id.
    */
-  type?: "file" | "youtube";
+  type?: "file" | "hls" | "youtube";
 
   /**
    * BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit
@@ -44,7 +44,10 @@ export interface VideoNewProps {
    */
   poster?: Poster;
 
-  // Optional closed-caption tracks
+  /**
+   * Optional closed-caption tracks. Ignored for YouTube; captions come from YouTube
+   * itself.
+   */
   tracks?: VideoTextTrack[];
 
   /**

@@ -41,6 +41,26 @@ export const videofileWithCaptions: VideoNewProps = {
   theme: "light",
 };
 
+export const hls: VideoNewProps = {
+  className: "image",
+  poster: {
+    src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/poster.jpg",
+    alt: "",
+  },
+  tracks: [
+    {
+      src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/captions/en.vtt",
+      srclang: "en",
+      label: "English",
+      kind: "captions",
+      default: true,
+    },
+  ],
+  src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/master.m3u8",
+  type: "hls",
+  theme: "light",
+};
+
 export const youtube: VideoNewProps = {
   caption:
     "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez",
@@ -60,6 +80,7 @@ export const youtube: VideoNewProps = {
 const videoNewArgs = {
   videofile,
   videofileWithCaptions,
+  hls,
   youtube,
 };
 

@@ -47,6 +47,15 @@
             </video>
           {% endif %}
 
+          {% if type == "hls" %}
+            {# Without `crossorigin`, browsers block text tracks from other origins. #}
+            <hlsjs-video crossorigin="anonymous" src="{{ src }}" playsinline preload="metadata">
+              {% for track in tracks %}
+                <track kind="{{ track.kind|default('captions') }}" src="{{ track.src }}" srclang="{{ track.srclang }}" label="{{ track.label }}"{{ track.default ? ' default' }}>
+              {% endfor %}
+            </hlsjs-video>
+          {% endif %}
+
           {% if type == "youtube" %}
             <youtube-video src="{{ src }}" playsinline="true" preload="metadata"></youtube-video>
           {% endif %}

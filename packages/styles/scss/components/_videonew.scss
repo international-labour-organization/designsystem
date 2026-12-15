@@ -68,6 +68,25 @@
     overflow: hidden;
     container: media-root / inline-size;
 
+    // CSS variable used by hls-video for caption track vertical offset.
+    --media-caption-track-y: calc(-1 * var(--ilo-video-new-caption-margin));
+
+    // Raise captions above the control bar when it's visible
+    &[data-controls-visible] {
+      --media-caption-track-y: calc(
+        -1 *
+          (
+            var(--ilo-video-new-caption-margin) +
+              var(--ilo-video-new-control-size)
+          )
+      );
+    }
+
+    // CSS variable only works for hls-video, use this to target standard video captions as well
+    video::-webkit-media-text-track-container {
+      translate: 0 var(--media-caption-track-y);
+    }
+
     &:fullscreen {
       --media-object-fit: contain;
     }
@@ -306,30 +325,6 @@
     #{$self}--controls-bar {
       display: none;
     }
-
-    video::-webkit-media-text-track-container {
-      display: none;
-    }
-  }
-
-  // ======================================
-  // Captions
-  // ======================================
-  // Default bottom margin
-  video::-webkit-media-text-track-container {
-    translate: 0 calc(-1 * var(--ilo-video-new-caption-margin));
-  }
-
-  // Raise above the control bar when it's visible
-  &--player[data-controls-visible] video::-webkit-media-text-track-container {
-    translate: 0
-      calc(
-        -1 *
-          (
-            var(--ilo-video-new-caption-margin) +
-              var(--ilo-video-new-control-size)
-          )
-      );
   }
 
   // ======================================

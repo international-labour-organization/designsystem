@@ -11,6 +11,7 @@ import {
 // Import Video.js web components
 import "@videojs/html/i18n";
 import "@videojs/html/video/player";
+import "@videojs/html/media/hlsjs-video";
 import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";
 import "@videojs/html/ui/poster";
@@ -88,6 +89,17 @@ const VideoNew = ({
     [`${baseClass}__theme__${theme}`]: theme,
   });
 
+  const trackElements = tracks?.map((track) => (
+    <track
+      key={`${track.srclang}-${track.src}`}
+      kind={track.kind ?? "captions"}
+      src={track.src}
+      srcLang={track.srclang}
+      label={track.label}
+      default={track.default}
+    />
+  ));
+
   return (
     <figure className={videoClasses}>
       <div className={`${baseClass}--wrapper`}>
@@ -104,18 +116,20 @@ const VideoNew = ({
                   preload="metadata"
                 />
               )}
+              {type === "hls" && (
+                // Without `crossorigin`, browsers block text tracks from other origins.
+                <hlsjs-video
+                  crossorigin="anonymous"
+                  src={src}
+                  playsinline=""
+                  preload="metadata"
+                >
+                  {trackElements}
+                </hlsjs-video>
+              )}
               {type === "file" && (
                 <video src={src} playsInline preload="auto">
-                  {tracks?.map((track) => (
-                    <track
-                      key={`${track.srclang}-${track.src}`}
-                      kind={track.kind ?? "captions"}
-                      src={track.src}
-                      srcLang={track.srclang}
-                      label={track.label}
-                      default={track.default}
-                    />
-                  ))}
+                  {trackElements}
                 </video>
               )}
 

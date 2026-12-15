@@ -2,12 +2,12 @@ video_new:
   namespace: Components/Media
   use: "@components/video_new/video_new.twig"
   label: VideoNew
-  description: A component for displaying a video, sourced from either a server or YouTube, built on Video.js web components.
+  description: A component for displaying a video, sourced from a video file, an HLS stream or YouTube, built on Video.js web components.
   fields:
     src:
       type: string
       label: Source
-      description: The video file URL, or the YouTube URL or video id when `type` is `youtube`.
+      description: The video file URL, the HLS manifest (.m3u8) URL when `type` is `hls`, or the YouTube URL or video id when `type` is `youtube`.
       required: true
       preview: "/images/video-example.mp4"
     poster:
@@ -25,7 +25,7 @@ video_new:
     tracks:
       type: object
       label: Tracks
-      description: Optional closed-caption tracks, each with `src`, `srclang`, `label`, and optional `kind` (captions or subtitles) and `default`.
+      description: Optional closed-caption tracks, each with `src`, `srclang`, `label`, and optional `kind` (captions or subtitles) and `default`. Ignored for YouTube; captions come from YouTube itself.
       preview: null
     lang:
       type: string
@@ -39,9 +39,10 @@ video_new:
     type:
       type: select
       label: Type
-      description: The kind of source `src` points to, either a video file URL (default) or a YouTube URL or video id.
+      description: The kind of source `src` points to, either a video file URL (default), an HLS manifest (.m3u8) URL, or a YouTube URL or video id.
       options:
         file: file
+        hls: hls
         youtube: youtube
       preview: "file"
     theme:
@@ -68,6 +69,22 @@ video_new:
             srclang: "es"
             label: "Spanish"
             kind: "captions"
+    hls:
+      label: HLS
+      settings:
+        type: "hls"
+      fields:
+        src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/master.m3u8"
+        caption: ""
+        poster:
+          src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/poster.jpg"
+          alt: ""
+        tracks:
+          - src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/captions/en.vtt"
+            srclang: "en"
+            label: "English"
+            kind: "captions"
+            default: true
     youtube:
       label: YouTube
       settings:
