@@ -27,7 +27,7 @@ export { HeroCard } from "./HeroCard";
 export { LinkList } from "./LinkList";
 export { Pagination } from "./Pagination";
 export { SearchField } from "./SearchField";
-export { Video } from "./Video";
+export { VideoNew } from "./VideoNew";
 export { Dropdown } from "./Dropdown";
 export { Icon } from "./Icon";
 export { List } from "./List";
