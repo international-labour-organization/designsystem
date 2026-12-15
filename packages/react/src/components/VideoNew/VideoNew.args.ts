@@ -9,6 +9,7 @@ export const videofile: VideoNewProps = {
     alt: "The ILO logo on a blue background",
   },
   src: "/video-example.mp4",
+  type: "file",
   theme: "light",
 };
 
@@ -36,6 +37,7 @@ export const videofileWithCaptions: VideoNewProps = {
     },
   ],
   src: "/video-example.mp4",
+  type: "file",
   theme: "light",
 };
 
@@ -48,7 +50,7 @@ export const youtube: VideoNewProps = {
     alt: "An smiling woman with gray hair holds a bowl full of corn in front of her home.",
   },
   src: "https://youtu.be/X72_A4_6zjU",
-  youtube: true,
+  type: "youtube",
   theme: "light",
 };
 

@@ -7,6 +7,10 @@ const meta: Meta<typeof VideoNew> = {
   component: VideoNew,
   tags: ["autodocs"],
   argTypes: {
+    type: {
+      control: "select",
+      options: ["file", "youtube"],
+    },
     theme: {
       control: "select",
       options: ["light", "dark"],

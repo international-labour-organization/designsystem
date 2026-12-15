@@ -17,10 +17,11 @@ export interface VideoNewProps {
   src: string;
 
   /**
-   * Set to true when `src` is a YouTube URL or video id. Text tracks are
-   * ignored for YouTube; captions come from YouTube itself.
+   * The kind of source `src` points to: "file" for a video file URL (default),
+   * or "youtube" for a YouTube URL or video id. Text tracks are ignored for
+   * YouTube; captions come from YouTube itself.
    */
-  youtube?: boolean;
+  type?: "file" | "youtube";
 
   /**
    * BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit

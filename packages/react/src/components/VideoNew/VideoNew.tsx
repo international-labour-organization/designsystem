@@ -68,7 +68,7 @@ const captionsItemTemplate = {
 
 const VideoNew = ({
   src,
-  youtube,
+  type = "file",
   className,
   caption,
   theme,
@@ -97,13 +97,14 @@ const VideoNew = ({
             style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
           >
             <media-container class={`${baseClass}--player`}>
-              {youtube ? (
+              {type === "youtube" && (
                 <youtube-video
                   src={src}
                   playsinline="true"
                   preload="metadata"
                 />
-              ) : (
+              )}
+              {type === "file" && (
                 <video src={src} playsInline preload="auto">
                   {tracks?.map((track) => (
                     <track

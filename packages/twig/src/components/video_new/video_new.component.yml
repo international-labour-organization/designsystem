@@ -7,14 +7,9 @@ video_new:
     src:
       type: string
       label: Source
-      description: The video file URL, or the YouTube URL or video id when `youtube` is set.
+      description: The video file URL, or the YouTube URL or video id when `type` is `youtube`.
       required: true
       preview: "/images/video-example.mp4"
-    youtube:
-      type: boolean
-      label: YouTube
-      description: Set to true when `src` is a YouTube URL or video id. Text tracks are ignored for YouTube; captions come from YouTube itself.
-      preview: false
     poster:
       type: object
       label: Poster
@@ -41,6 +36,14 @@ video_new:
       label: Class name
       description: An optional class added to the component's root element.
   settings:
+    type:
+      type: select
+      label: Type
+      description: The kind of source `src` points to, either a video file URL (default) or a YouTube URL or video id.
+      options:
+        file: file
+        youtube: youtube
+      preview: "file"
     theme:
       type: select
       label: Theme
@@ -67,9 +70,10 @@ video_new:
             kind: "captions"
     youtube:
       label: YouTube
+      settings:
+        type: "youtube"
       fields:
         src: "https://youtu.be/X72_A4_6zjU"
-        youtube: true
         caption: "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez"
         poster:
           src: "/images/youtube-video-poster.avif"

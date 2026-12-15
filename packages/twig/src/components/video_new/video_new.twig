@@ -2,6 +2,7 @@
   VIDEO NEW COMPONENT
 #}
 {% set baseClass = "ilo--video-new" %}
+{% set type = type|default("file") %}
 {# Popups are linked to their trigger buttons by id, so each player needs its own. #}
 {% set popupId = "ilo-video-popup-" ~ random(1000000000) %}
 {% set captionsMenuId = popupId ~ "-captions" %}
@@ -38,14 +39,16 @@
         style="display: block; width: 100%; aspect-ratio: 16 / 9;"
       >
         <media-container class="{{ baseClass }}--player">
-          {% if youtube %}
-            <youtube-video src="{{ src }}" playsinline="true" preload="metadata"></youtube-video>
-          {% else %}
+          {% if type == "file" %}
             <video src="{{ src }}" playsinline preload="auto">
               {% for track in tracks %}
                 <track kind="{{ track.kind|default('captions') }}" src="{{ track.src }}" srclang="{{ track.srclang }}" label="{{ track.label }}"{{ track.default ? ' default' }}>
               {% endfor %}
             </video>
+          {% endif %}
+
+          {% if type == "youtube" %}
+            <youtube-video src="{{ src }}" playsinline="true" preload="metadata"></youtube-video>
           {% endif %}
 
           <media-poster class="{{ baseClass }}--poster">
