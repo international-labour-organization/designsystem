@@ -1,4 +1,4 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, ReactNode, useState } from "react";
 import classNames from "classnames";
 import { Button } from "../Button";
 import { NotificationPlacement, NotificationTypes } from "../../types";
@@ -15,9 +15,9 @@ export type NotificationProps = {
   closelabel?: string;
 
   /**
-   * Specify the copy
+   * Specify a message, or a list of messages. One renders as a paragraph, several as a list
    */
-  copy: string;
+  messages: ReactNode | ReactNode[];
 
   /**
    * Specify the settings for an option CTA
@@ -70,7 +70,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
     {
       className,
       closelabel = "Close",
-      copy,
+      messages,
       cta,
       headline,
       placement,
@@ -80,6 +80,7 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
     ref
   ) => {
     const [display, setDisplay] = useState(true);
+    const messageList = [messages].flat().filter(Boolean);
 
     const baseClass = "ilo--notification";
     const notificationClasses = classNames(baseClass, className, {
@@ -99,7 +100,18 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(
           >
             <div className={`${baseClass}--content`}>
               <h2 className={`${baseClass}--headline`}>{headline}</h2>
-              <p className={`${baseClass}--copy`}>{copy}</p>
+              {messageList.length === 1 && (
+                <p className={`${baseClass}--messages`}>{messageList[0]}</p>
+              )}
+              {messageList.length > 1 && (
+                <ul className={`${baseClass}--messages`}>
+                  {messageList.map((item, index) => (
+                    <li key={index} className={`${baseClass}--message`}>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {timestamp && (
                 <time
                   className={`${baseClass}--date`}

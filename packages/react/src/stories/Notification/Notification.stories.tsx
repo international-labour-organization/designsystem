@@ -27,7 +27,7 @@ const meta: Meta<typeof Notification> = {
 export const Default: StoryObj<NotificationProps> = {
   args: {
     headline: "With CTA",
-    copy: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    messages: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
     type: "info",
     placement: "inline",
     closelabel: "Close",
@@ -41,6 +41,21 @@ export const Default: StoryObj<NotificationProps> = {
     },
   },
   name: "Default",
+};
+
+export const MultipleMessages: StoryObj<NotificationProps> = {
+  args: {
+    headline: "Error",
+    messages: [
+      "The email address is required.",
+      "The password must be at least 12 characters.",
+      "The passwords do not match.",
+    ],
+    type: "error",
+    placement: "inline",
+    closelabel: "Close",
+  },
+  name: "Multiple Messages",
 };
 
 export default meta;

@@ -10,10 +10,10 @@ notification:
       description: The label for the close button
       required: true
       preview: "Close"
-    copy:
-      type: string
-      label: Copy
-      description: The text content of the notification
+    messages:
+      type: object
+      label: Messages
+      description: A message, or a list of messages. One renders as a paragraph, several as a list
       required: true
       preview: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     cta:
@@ -56,4 +56,20 @@ notification:
         success: Success
         warning: Warning
       preview: "info"
+  variants:
+    default:
+      label: Default
+    multiple_messages:
+      label: Multiple Messages
+      description: Several messages of the same type, rendered as a list
+      fields:
+        headline: "Error"
+        messages:
+          - "The email address is required."
+          - "The password must be at least 12 characters."
+          - "The passwords do not match."
+        cta: null
+        timestamp: null
+      settings:
+        type: error
   visibility: storybook
