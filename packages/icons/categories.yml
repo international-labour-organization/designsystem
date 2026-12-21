@@ -19,20 +19,20 @@ categories:
           - chevron_up
           - double_chevron_left
           - double_chevron_right
-          - triangle_right
           - triangle_left
+          - triangle_right
 
       - name: Media Controls
         members:
+          - pause
           - play
+          - skip_backward15
+          - skip_forward15
           - skip_next
           - skip_previous
-          - pause
           - sound_off
           - sound_on
           - stream
-          - skip_backward15
-          - skip_forward15
 
       - name: Interface
         members:
@@ -41,11 +41,14 @@ categories:
           - close
           - closed_captions
           - copyright
+          - delete
           - dot_menu
           - download
+          - edit
           - fullscreen
           - globe
           - home
+          - image
           - launch
           - mail
           - map
@@ -70,7 +73,6 @@ categories:
           - transcript
           - upload
           - video
-          - image
           - zoom
 
       - name: Social Media

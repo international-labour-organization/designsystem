@@ -34,7 +34,10 @@ function generateIconTable(icons) {
   tableHeader +=
     "| -------------------------- | ------------------------------------------- |\n";
 
-  const tableRows = icons.map((icon) => {
+  // List icons alphabetically, regardless of their order in icons.yml
+  const sortedIcons = [...icons].sort((a, b) => a.name.localeCompare(b.name));
+
+  const tableRows = sortedIcons.map((icon) => {
     const imagePath = `./src/svg/${icon.name}.svg`; // Assuming icons are named as per the 'name' field
     return `| \`${icon.name}\`| <img src="${imagePath}" width="24px" height="24px"> |`;
   });
