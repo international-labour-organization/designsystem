@@ -1,4 +1,4 @@
-import { registerVideoI18n, registerVideoIcons } from "./video_new";
+import { registerVideoI18n, registerVideoIcons } from "./video";
 
 // Import Video.js web components
 import "@videojs/html/i18n";

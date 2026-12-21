@@ -16,25 +16,25 @@
   initial-value: 0%;
 }
 
-@mixin video-new-focus-ring {
+@mixin video-focus-ring {
   outline: px-to-rem(2px) solid var(--ilo-color-light-feedback-warning-default);
   outline-offset: px-to-rem(1px);
 }
 
-@mixin video-new-button-active {
+@mixin video-button-active {
   background-color: var(--ilo-color-light-container-bg-subtle);
   color: var(--ilo-color-light-action-hover);
 }
 
-.ilo--video-new {
+.ilo--video {
   $self: &;
 
-  --ilo-video-new-control-size: #{px-to-rem(40px)};
-  --ilo-video-new-control-big-size: #{px-to-rem(80px)};
-  --ilo-video-new-icon-size: #{px-to-rem(24px)};
-  --ilo-video-new-icon-big-size: #{px-to-rem(40px)};
-  --ilo-video-new-caption-margin: #{px-to-rem(16px)};
-  --ilo-video-new-transition: 150ms ease-out;
+  --ilo-video-control-size: #{px-to-rem(40px)};
+  --ilo-video-control-big-size: #{px-to-rem(80px)};
+  --ilo-video-icon-size: #{px-to-rem(24px)};
+  --ilo-video-icon-big-size: #{px-to-rem(40px)};
+  --ilo-video-caption-margin: #{px-to-rem(16px)};
+  --ilo-video-transition: 150ms ease-out;
 
   width: 100%;
 
@@ -69,16 +69,12 @@
     container: media-root / inline-size;
 
     // CSS variable used by hls-video for caption track vertical offset.
-    --media-caption-track-y: calc(-1 * var(--ilo-video-new-caption-margin));
+    --media-caption-track-y: calc(-1 * var(--ilo-video-caption-margin));
 
     // Raise captions above the control bar when it's visible
     &[data-controls-visible] {
       --media-caption-track-y: calc(
-        -1 *
-          (
-            var(--ilo-video-new-caption-margin) +
-              var(--ilo-video-new-control-size)
-          )
+        -1 * (var(--ilo-video-caption-margin) + var(--ilo-video-control-size))
       );
     }
 
@@ -133,8 +129,8 @@
   // Buttons
   // ======================================
   &--button {
-    width: var(--ilo-video-new-control-size);
-    height: var(--ilo-video-new-control-size);
+    width: var(--ilo-video-control-size);
+    height: var(--ilo-video-control-size);
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-light-icon-disabled);
     border-radius: 0;
@@ -149,7 +145,7 @@
     &:hover,
     &:focus-visible,
     &[aria-expanded="true"] {
-      @include video-new-button-active;
+      @include video-button-active;
     }
 
     &:disabled,
@@ -221,8 +217,8 @@
   }
 
   &--icon {
-    width: var(--ilo-video-new-icon-size);
-    height: var(--ilo-video-new-icon-size);
+    width: var(--ilo-video-icon-size);
+    height: var(--ilo-video-icon-size);
     grid-area: 1 / 1;
     pointer-events: none;
 
@@ -271,7 +267,7 @@
     &:has(:focus-visible) {
       #{$self}--button,
       #{$self}--duration {
-        @include video-new-button-active;
+        @include video-button-active;
       }
     }
 
@@ -280,13 +276,13 @@
       flex-direction: column;
 
       #{$self}--button__large {
-        width: var(--ilo-video-new-control-big-size);
-        height: var(--ilo-video-new-control-big-size);
+        width: var(--ilo-video-control-big-size);
+        height: var(--ilo-video-control-big-size);
       }
 
       #{$self}--icon__large {
-        width: var(--ilo-video-new-icon-big-size);
-        height: var(--ilo-video-new-icon-big-size);
+        width: var(--ilo-video-icon-big-size);
+        height: var(--ilo-video-icon-big-size);
       }
     }
   }
@@ -295,8 +291,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--ilo-video-new-control-big-size);
-    height: var(--ilo-video-new-control-size);
+    width: var(--ilo-video-control-big-size);
+    height: var(--ilo-video-control-size);
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-dark-text-subtle);
     font-size: px-to-rem(14px);
@@ -309,11 +305,11 @@
     pointer-events: auto;
     display: flex;
     gap: px-to-rem(2px);
-    height: var(--ilo-video-new-control-size);
+    height: var(--ilo-video-control-size);
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    transition: opacity var(--ilo-video-new-transition);
+    transition: opacity var(--ilo-video-transition);
   }
 
   // Ended state: bring back the start layout.
@@ -435,7 +431,7 @@
     font-size: px-to-rem(12px);
     font-variant-numeric: tabular-nums;
     opacity: 0;
-    transition: opacity var(--ilo-video-new-transition);
+    transition: opacity var(--ilo-video-transition);
 
     &::after {
       content: "";
@@ -528,7 +524,7 @@
     }
 
     &[data-highlighted]:focus-visible #{$self}--captions-menu-radio {
-      @include video-new-focus-ring;
+      @include video-focus-ring;
       outline-color: var(--ilo-color-light-container-bg-brand);
     }
   }
@@ -550,7 +546,7 @@
   // Volume
   &--volume-popover {
     --media-popover-side-offset: #{px-to-rem(6px)};
-    width: var(--ilo-video-new-control-size);
+    width: var(--ilo-video-control-size);
     height: px-to-rem(138px);
     padding-block: px-to-rem(12px);
     background-color: var(--ilo-color-light-container-bg-subtle);
@@ -612,7 +608,7 @@
     outline-style: none;
 
     &:focus-visible {
-      @include video-new-focus-ring;
+      @include video-focus-ring;
     }
   }
 

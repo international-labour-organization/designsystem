@@ -1,6 +1,6 @@
 import { useId } from "react";
 import classNames from "classnames";
-import { VideoNewProps } from "./VideoNew.props";
+import { VideoProps } from "./Video.props";
 import {
   gestures,
   hotkeys,
@@ -51,7 +51,7 @@ registerVideoI18n();
 
 // Note: React 18 sets `className` on custom elements as a literal `classname`
 // attribute, so the Video.js elements below use `class` instead.
-const baseClass = "ilo--video-new";
+const baseClass = "ilo--video";
 
 /**
  * The captions radio group clones this for each subtitle option and writes the
@@ -67,7 +67,7 @@ const captionsItemTemplate = {
   `,
 };
 
-const VideoNew = ({
+const Video = ({
   src,
   type = "file",
   className,
@@ -76,7 +76,7 @@ const VideoNew = ({
   poster,
   tracks,
   lang,
-}: VideoNewProps) => {
+}: VideoProps) => {
   // Popups are linked to their trigger buttons by id, so each player needs its own.
   const id = useId();
   // VideoJS popups doesn't work with special characters in the id so strip them
@@ -338,4 +338,4 @@ const VideoNew = ({
   );
 };
 
-export default VideoNew;
+export default Video;

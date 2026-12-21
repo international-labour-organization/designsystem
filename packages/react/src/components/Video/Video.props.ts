@@ -13,7 +13,7 @@ export interface VideoTextTrack {
   default?: boolean;
 }
 
-export interface VideoNewProps {
+export interface VideoProps {
   src: string;
 
   /**

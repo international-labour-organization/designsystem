@@ -1,4 +1,4 @@
-// Video.js icons and translations used by the VideoNew component.
+// Video.js icons and translations used by the Video component.
 import { registerI18n } from "@videojs/html/i18n";
 import { registerIcons } from "@videojs/html/icons";
 import {

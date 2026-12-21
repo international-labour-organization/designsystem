@@ -1,7 +1,7 @@
-video_new:
+video:
   namespace: Components/Media
-  use: "@components/video_new/video_new.twig"
-  label: VideoNew
+  use: "@components/video/video.twig"
+  label: Video
   description: A component for displaying a video, sourced from a video file, an HLS stream or YouTube, built on Video.js web components.
   fields:
     src:
@@ -48,7 +48,7 @@ video_new:
     theme:
       type: select
       label: Theme
-      description: The theme to be used for the VideoNew component.
+      description: The theme to be used for the Video component.
       options:
         light: light
         dark: dark

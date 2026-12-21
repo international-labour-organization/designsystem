@@ -1,4 +1,4 @@
-// Video.js icons, translations, hotkeys and gestures used by VideoNew.
+// Video.js icons, translations, hotkeys and gestures used by Video.
 import { registerI18n } from "@videojs/html/i18n";
 import { registerIcons } from "@videojs/html/icons";
 import {

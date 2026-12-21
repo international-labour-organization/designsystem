@@ -1,6 +1,6 @@
-import { VideoNewProps } from "./VideoNew.props";
+import { VideoProps } from "./Video.props";
 
-export const videofile: VideoNewProps = {
+export const videofile: VideoProps = {
   className: "image",
   caption:
     "The ILO brings together governments, employers and workers to set labour standards and promote decent work.",
@@ -13,7 +13,7 @@ export const videofile: VideoNewProps = {
   theme: "light",
 };
 
-export const videofileWithCaptions: VideoNewProps = {
+export const videofileWithCaptions: VideoProps = {
   className: "image",
   caption:
     "The ILO brings together governments, employers and workers to set labour standards and promote decent work.",
@@ -41,7 +41,7 @@ export const videofileWithCaptions: VideoNewProps = {
   theme: "light",
 };
 
-export const hls: VideoNewProps = {
+export const hls: VideoProps = {
   className: "image",
   poster: {
     src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/poster.jpg",
@@ -61,7 +61,7 @@ export const hls: VideoNewProps = {
   theme: "light",
 };
 
-export const youtube: VideoNewProps = {
+export const youtube: VideoProps = {
   caption:
     "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez",
   className: "image",
@@ -75,13 +75,13 @@ export const youtube: VideoNewProps = {
 };
 
 /**
- * Sample prop definitions for VideoNew's enumerable properties (imported in stories and tests).
+ * Sample prop definitions for Video's enumerable properties (imported in stories and tests).
  */
-const videoNewArgs = {
+const videoArgs = {
   videofile,
   videofileWithCaptions,
   hls,
   youtube,
 };
 
-export default videoNewArgs;
+export default videoArgs;

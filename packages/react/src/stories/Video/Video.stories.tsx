@@ -1,10 +1,10 @@
 import { Meta, StoryObj } from "@storybook/react-vite";
-import VideoNew from "../../components/VideoNew/VideoNew";
-import * as videoNewArgs from "../../components/VideoNew/VideoNew.args";
+import Video from "../../components/Video/Video";
+import * as videoArgs from "../../components/Video/Video.args";
 
-const meta: Meta<typeof VideoNew> = {
-  title: "Components/Media/VideoNew",
-  component: VideoNew,
+const meta: Meta<typeof Video> = {
+  title: "Components/Media/Video",
+  component: Video,
   tags: ["autodocs"],
   argTypes: {
     type: {
@@ -23,24 +23,24 @@ const meta: Meta<typeof VideoNew> = {
 
 export default meta;
 
-type Story = StoryObj<typeof VideoNew>;
+type Story = StoryObj<typeof Video>;
 
 export const VideoFileMedia: Story = {
   name: "Media file",
-  args: videoNewArgs.videofile,
+  args: videoArgs.videofile,
 };
 
 export const VideoFileWithCaptions: Story = {
   name: "Media with captions",
-  args: videoNewArgs.videofileWithCaptions,
+  args: videoArgs.videofileWithCaptions,
 };
 
 export const HLS: Story = {
   name: "HLS",
-  args: videoNewArgs.hls,
+  args: videoArgs.hls,
 };
 
 export const YouTube: Story = {
   name: "YouTube",
-  args: videoNewArgs.youtube,
+  args: videoArgs.youtube,
 };
