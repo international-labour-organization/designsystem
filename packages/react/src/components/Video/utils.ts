@@ -1,4 +1,4 @@
-// Video.js icons, translations, hotkeys and gestures used by Video.
+import { useEffect, useState } from "react";
 import { registerI18n } from "@videojs/html/i18n";
 import { registerIcons } from "@videojs/html/icons";
 import {
@@ -11,6 +11,7 @@ import {
   TriangleRight24,
 } from "@ilo-org/icons";
 import { toSvg } from "@ilo-org/utils";
+import { VideoProps } from "./Video.props";
 
 // Drop the fixed width and height so Video.js can control the icon size,
 // and set aria-hidden just like Video.js's default icons.
@@ -59,3 +60,63 @@ export const gestures = [
   { type: "tap", action: "toggleControls", pointer: "touch" },
   { type: "doubletap", action: "toggleFullscreen", region: "center" },
 ];
+
+type MediaType = NonNullable<VideoProps["type"]>;
+
+/**
+ * Load custom media type players only when needed.
+ * Prevents large downloads (e.g. hls.js)
+ */
+const mediaLoaders: Partial<
+  Record<MediaType, { tag: string; load: () => Promise<unknown> }>
+> = {
+  hls: {
+    tag: "hlsjs-video",
+    load: () => import("@videojs/html/media/hlsjs-video"),
+  },
+  youtube: {
+    tag: "youtube-video",
+    load: () => import("@videojs/html/media/youtube-video"),
+  },
+};
+
+const isMediaDefined = (type: MediaType) => {
+  const loader = mediaLoaders[type];
+  return (
+    !loader ||
+    (typeof customElements !== "undefined" && !!customElements.get(loader.tag))
+  );
+};
+
+export const useMediaElement = (type: MediaType) => {
+  const [ready, setReady] = useState(() => isMediaDefined(type));
+
+  useEffect(() => {
+    const loader = mediaLoaders[type];
+    if (!loader) {
+      return;
+    }
+
+    if (isMediaDefined(type)) {
+      setReady(true);
+      return;
+    }
+
+    let cancelled = false;
+    setReady(false);
+    loader
+      .load()
+      .then(() => {
+        if (!cancelled) setReady(true);
+      })
+      .catch((error) => {
+        console.error(`Failed to load the "${loader.tag}" element`, error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [type]);
+
+  return ready;
+};

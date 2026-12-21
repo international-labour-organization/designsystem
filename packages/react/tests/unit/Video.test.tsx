@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { Video } from "../../src/components/Video";
 import videoArgs from "../../src/components/Video/Video.args";
@@ -89,8 +89,12 @@ describe("Video", () => {
       expect(video?.querySelectorAll("track")).toHaveLength(2);
     });
 
-    it("renders an hlsjs-video element for an HLS source", () => {
+    it("renders an hlsjs-video element for an HLS source", async () => {
       const { container } = render(<Video {...videoArgs.hls} />);
+      // The hlsjs-video element is code split and only rendered after load.
+      await waitFor(() =>
+        expect(container.querySelector("hlsjs-video")).toBeInTheDocument()
+      );
       const { video, hls, youtube } = getPlayer(container);
 
       expect(hls).toBeInTheDocument();
@@ -103,8 +107,12 @@ describe("Video", () => {
       expect(youtube).not.toBeInTheDocument();
     });
 
-    it("renders a youtube-video element for a YouTube source", () => {
+    it("renders a youtube-video element for a YouTube source", async () => {
       const { container } = render(<Video {...videoArgs.youtube} />);
+      // The youtube-video element is code split and only rendered after load.
+      await waitFor(() =>
+        expect(container.querySelector("youtube-video")).toBeInTheDocument()
+      );
       const { video, hls, youtube } = getPlayer(container);
 
       expect(youtube).toBeInTheDocument();

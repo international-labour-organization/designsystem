@@ -6,13 +6,12 @@ import {
   hotkeys,
   registerVideoI18n,
   registerVideoIcons,
+  useMediaElement,
 } from "./utils";
 
 // Import Video.js web components
 import "@videojs/html/i18n";
 import "@videojs/html/video/player";
-import "@videojs/html/media/hlsjs-video";
-import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";
 import "@videojs/html/ui/poster";
 import "@videojs/html/ui/error-dialog";
@@ -90,6 +89,9 @@ const Video = forwardRef<VideoPlayerElement, VideoProps>(
     const captionsMenuId = `${popupId}-captions`;
     const volumePopoverId = `${popupId}-volume`;
 
+    // HLS and YouTube elements are loaded on demand, only for players that use them.
+    const mediaReady = useMediaElement(type);
+
     const videoClasses = classNames(className, {
       [baseClass]: true,
       [`${baseClass}__theme__${theme}`]: theme,
@@ -116,14 +118,14 @@ const Video = forwardRef<VideoPlayerElement, VideoProps>(
               style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
             >
               <media-container class={`${baseClass}--player`}>
-                {type === "youtube" && (
+                {type === "youtube" && mediaReady && (
                   <youtube-video
                     src={src}
                     playsinline="true"
                     preload="metadata"
                   />
                 )}
-                {type === "hls" && (
+                {type === "hls" && mediaReady && (
                   // Without `crossorigin`, browsers block text tracks from other origins.
                   <hlsjs-video
                     crossorigin="anonymous"
