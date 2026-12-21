@@ -19,7 +19,7 @@ const nameArgType = {
   control: {
     type: "select",
   },
-  options: Array.from(iconNames),
+  options: Array.from(iconNames).sort(),
 };
 
 const argTypes = { ...story.meta.argTypes, name: nameArgType };

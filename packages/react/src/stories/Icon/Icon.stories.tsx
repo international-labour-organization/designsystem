@@ -8,7 +8,7 @@ import {
 import { Icon, IconProps } from "../../components/Icon";
 import * as icons from "@ilo-org/icons-react/next";
 
-const iconNames = Array.from(new Set<string>(Object.keys(icons)));
+const iconNames = Array.from(new Set<string>(Object.keys(icons))).sort();
 
 const nameArgType = {
   control: {

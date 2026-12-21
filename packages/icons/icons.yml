@@ -131,6 +131,13 @@
   sizes:
     - glyph
 
+- name: delete
+  friendly_name: delete
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: dot_menu
   friendly_name: dot_menu
   aliases:
@@ -159,6 +166,13 @@
   sizes:
     - glyph
 
+- name: edit
+  friendly_name: edit
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: fullscreen
   friendly_name: fullscreen
   aliases:
@@ -180,6 +194,13 @@
   sizes:
     - glyph
 
+- name: image
+  friendly_name: image
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: launch
   friendly_name: launch
   aliases:
@@ -189,6 +210,13 @@
 
 - name: mail
   friendly_name: mail
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: map
+  friendly_name: map
   aliases:
     - ILO Icons
   sizes:
@@ -257,6 +285,13 @@
   sizes:
     - glyph
 
+- name: play
+  friendly_name: play
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: plus
   friendly_name: plus
   aliases:
@@ -271,8 +306,22 @@
   sizes:
     - glyph
 
+- name: reduce
+  friendly_name: reduce
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: search
   friendly_name: search
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: search_more
+  friendly_name: search_more
   aliases:
     - ILO Icons
   sizes:
@@ -299,22 +348,36 @@
   sizes:
     - glyph
 
-- name: sound_off
-  friendly_name: sound_off
+- name: skip_backward15
+  friendly_name: skip_backward15
   aliases:
     - ILO Icons
   sizes:
     - glyph
 
-- name: sound_on
-  friendly_name: sound_on
+- name: skip_forward15
+  friendly_name: skip_forward15
   aliases:
     - ILO Icons
   sizes:
     - glyph
 
-- name: statistics
-  friendly_name: statistics
+- name: skip_next
+  friendly_name: skip_next
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: skip_previous
+  friendly_name: skip_previous
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: social_apple_podcasts
+  friendly_name: social_apple_podcasts
   aliases:
     - ILO Icons
   sizes:
@@ -362,6 +425,13 @@
   sizes:
     - glyph
 
+- name: social_spotify
+  friendly_name: social_spotify
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: social_tiktok
   friendly_name: social_tiktok
   aliases:
@@ -397,6 +467,27 @@
   sizes:
     - glyph
 
+- name: sound_off
+  friendly_name: sound_off
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: sound_on
+  friendly_name: sound_on
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
+- name: statistics
+  friendly_name: statistics
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: stream
   friendly_name: stream
   aliases:
@@ -411,8 +502,8 @@
   sizes:
     - glyph
 
-- name: triangle_right
-  friendly_name: triangle_right
+- name: transcript
+  friendly_name: transcript
   aliases:
     - ILO Icons
   sizes:
@@ -425,92 +516,15 @@
   sizes:
     - glyph
 
+- name: triangle_right
+  friendly_name: triangle_right
+  aliases:
+    - ILO Icons
+  sizes:
+    - glyph
+
 - name: upload
   friendly_name: upload
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: skip_backward15
-  friendly_name: skip_backward15
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: skip_forward15
-  friendly_name: skip_forward15
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: image
-  friendly_name: image
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: map
-  friendly_name: map
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: play
-  friendly_name: play
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: reduce
-  friendly_name: reduce
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: search_more
-  friendly_name: search_more
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: skip_next
-  friendly_name: skip_next
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: skip_previous
-  friendly_name: skip_previous
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: social_apple_podcasts
-  friendly_name: social_apple_podcasts
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: social_spotify
-  friendly_name: social_spotify
-  aliases:
-    - ILO Icons
-  sizes:
-    - glyph
-
-- name: transcript
-  friendly_name: transcript
   aliases:
     - ILO Icons
   sizes:
