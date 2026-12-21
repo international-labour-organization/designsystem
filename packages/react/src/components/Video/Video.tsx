@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { forwardRef, useId } from "react";
 import classNames from "classnames";
 import { VideoProps } from "./Video.props";
 import {
@@ -67,275 +67,287 @@ const captionsItemTemplate = {
   `,
 };
 
-const Video = ({
-  src,
-  type = "file",
-  className,
-  caption,
-  theme,
-  poster,
-  tracks,
-  lang,
-}: VideoProps) => {
-  // Popups are linked to their trigger buttons by id, so each player needs its own.
-  const id = useId();
-  // VideoJS popups doesn't work with special characters in the id so strip them
-  const popupId = `ilo-video-popup-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const captionsMenuId = `${popupId}-captions`;
-  const volumePopoverId = `${popupId}-volume`;
+/**
+ * TODO: Use types from the Video.js after upgrading to TypeScript 5+
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type VideoPlayerElement = HTMLElement & { store: any };
 
-  const videoClasses = classNames(className, {
-    [baseClass]: true,
-    [`${baseClass}__theme__${theme}`]: theme,
-  });
+/**
+ * The forwarded ref points to the `<video-player>` element; use its `store` to
+ * control the player (e.g. `ref.current?.store.play()`).
+ * https://videojs.org/docs/framework/html/reference/api/player-store
+ */
+const Video = forwardRef<VideoPlayerElement, VideoProps>(
+  (
+    { src, type = "file", className, caption, theme, poster, tracks, lang },
+    ref
+  ) => {
+    // Popups are linked to their trigger buttons by id, so each player needs its own.
+    const id = useId();
+    // VideoJS popups doesn't work with special characters in the id so strip them
+    const popupId = `ilo-video-popup-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+    const captionsMenuId = `${popupId}-captions`;
+    const volumePopoverId = `${popupId}-volume`;
 
-  const trackElements = tracks?.map((track) => (
-    <track
-      key={`${track.srclang}-${track.src}`}
-      kind={track.kind ?? "captions"}
-      src={track.src}
-      srcLang={track.srclang}
-      label={track.label}
-      default={track.default}
-    />
-  ));
+    const videoClasses = classNames(className, {
+      [baseClass]: true,
+      [`${baseClass}__theme__${theme}`]: theme,
+    });
 
-  return (
-    <figure className={videoClasses}>
-      <div className={`${baseClass}--wrapper`}>
-        <media-i18n lang={lang}>
-          <video-player
-            poster={poster?.src}
-            style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
-          >
-            <media-container class={`${baseClass}--player`}>
-              {type === "youtube" && (
-                <youtube-video
-                  src={src}
-                  playsinline="true"
-                  preload="metadata"
-                />
-              )}
-              {type === "hls" && (
-                // Without `crossorigin`, browsers block text tracks from other origins.
-                <hlsjs-video
-                  crossorigin="anonymous"
-                  src={src}
-                  playsinline=""
-                  preload="metadata"
-                >
-                  {trackElements}
-                </hlsjs-video>
-              )}
-              {type === "file" && (
-                <video src={src} playsInline preload="auto">
-                  {trackElements}
-                </video>
-              )}
+    const trackElements = tracks?.map((track) => (
+      <track
+        key={`${track.srclang}-${track.src}`}
+        kind={track.kind ?? "captions"}
+        src={track.src}
+        srcLang={track.srclang}
+        label={track.label}
+        default={track.default}
+      />
+    ));
 
-              <media-poster class={`${baseClass}--poster`}>
-                <img
-                  alt=""
-                  decoding="async"
-                  className={`${baseClass}--poster-image`}
-                />
-              </media-poster>
-
-              <media-error-dialog>
-                <media-dialog-backdrop
-                  class={`${baseClass}--dialog-backdrop`}
-                />
-                <media-dialog-popup class={`${baseClass}--dialog`}>
-                  <media-dialog-title class={`${baseClass}--dialog-title`} />
-                  <media-dialog-description
-                    class={`${baseClass}--dialog-description`}
+    return (
+      <figure className={videoClasses}>
+        <div className={`${baseClass}--wrapper`}>
+          <media-i18n lang={lang}>
+            <video-player
+              ref={ref}
+              poster={poster?.src}
+              style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
+            >
+              <media-container class={`${baseClass}--player`}>
+                {type === "youtube" && (
+                  <youtube-video
+                    src={src}
+                    playsinline="true"
+                    preload="metadata"
                   />
-                  <media-dialog-close
-                    class={`${baseClass}--button ${baseClass}--button__dialog-close`}
-                  />
-                </media-dialog-popup>
-              </media-error-dialog>
+                )}
+                {type === "hls" && (
+                  // Without `crossorigin`, browsers block text tracks from other origins.
+                  <hlsjs-video
+                    crossorigin="anonymous"
+                    src={src}
+                    playsinline=""
+                    preload="metadata"
+                  >
+                    {trackElements}
+                  </hlsjs-video>
+                )}
+                {type === "file" && (
+                  <video src={src} playsInline preload="auto">
+                    {trackElements}
+                  </video>
+                )}
 
-              <media-controls>
-                <media-controls-content class={`${baseClass}--controls`}>
-                  {/* Initial and ended state */}
-                  <media-controls-group class={`${baseClass}--controls-start`}>
-                    <media-play-button
-                      class={`${baseClass}--button ${baseClass}--button__large`}
-                    >
-                      <media-icon
-                        family="ilo"
-                        name="play"
-                        class={`${baseClass}--icon ${baseClass}--icon__large`}
-                      />
-                    </media-play-button>
-                    <media-time
-                      type="duration"
-                      class={`${baseClass}--duration`}
+                <media-poster class={`${baseClass}--poster`}>
+                  <img
+                    alt=""
+                    decoding="async"
+                    className={`${baseClass}--poster-image`}
+                  />
+                </media-poster>
+
+                <media-error-dialog>
+                  <media-dialog-backdrop
+                    class={`${baseClass}--dialog-backdrop`}
+                  />
+                  <media-dialog-popup class={`${baseClass}--dialog`}>
+                    <media-dialog-title class={`${baseClass}--dialog-title`} />
+                    <media-dialog-description
+                      class={`${baseClass}--dialog-description`}
                     />
-                  </media-controls-group>
+                    <media-dialog-close
+                      class={`${baseClass}--button ${baseClass}--button__dialog-close`}
+                    />
+                  </media-dialog-popup>
+                </media-error-dialog>
 
-                  {/* Playing state */}
-                  <media-controls-group class={`${baseClass}--controls-bar`}>
-                    <media-play-button
-                      class={`${baseClass}--button ${baseClass}--button__play`}
+                <media-controls>
+                  <media-controls-content class={`${baseClass}--controls`}>
+                    {/* Initial and ended state */}
+                    <media-controls-group
+                      class={`${baseClass}--controls-start`}
                     >
-                      <media-icon
-                        family="ilo"
-                        name="play"
-                        class={`${baseClass}--icon ${baseClass}--icon__play`}
-                      />
-                      <media-icon
-                        family="ilo"
-                        name="pause"
-                        class={`${baseClass}--icon ${baseClass}--icon__pause`}
-                      />
-                    </media-play-button>
-
-                    <div className={`${baseClass}--progress`}>
-                      <media-time-slider class={`${baseClass}--time-slider`}>
-                        <media-slider-track
-                          class={`${baseClass}--time-slider-track`}
-                        >
-                          <media-slider-buffer
-                            class={`${baseClass}--time-slider-buffer`}
-                          />
-                          <media-slider-fill
-                            class={`${baseClass}--time-slider-fill`}
-                          />
-                        </media-slider-track>
-                        <media-slider-thumb
-                          class={`${baseClass}--time-slider-thumb`}
-                        />
-                        <media-slider-preview
-                          class={`${baseClass}--time-slider-preview`}
-                        >
-                          <media-slider-value
-                            type="pointer"
-                            class={`${baseClass}--time-slider-value`}
-                          />
-                        </media-slider-preview>
-                      </media-time-slider>
-                    </div>
-
-                    <media-captions-button
-                      menu-for={captionsMenuId}
-                      class={`${baseClass}--button ${baseClass}--button__captions`}
-                    >
-                      <media-icon
-                        family="ilo"
-                        name="captions"
-                        class={`${baseClass}--icon`}
-                      />
-                    </media-captions-button>
-                    <media-menu
-                      id={captionsMenuId}
-                      side="top"
-                      align="center"
-                      class={`${baseClass}--popup ${baseClass}--captions-menu`}
-                    >
-                      <media-menu-content
-                        class={`${baseClass}--captions-menu-content`}
+                      <media-play-button
+                        class={`${baseClass}--button ${baseClass}--button__large`}
                       >
-                        <div
-                          className={`${baseClass}--captions-menu-title`}
-                          aria-hidden="true"
-                        >
-                          <media-text token="captions.title">
-                            Choose subtitles
-                          </media-text>
-                        </div>
-                        <media-captions-radio-group
-                          class={`${baseClass}--captions-menu-group`}
-                        >
-                          <template
-                            dangerouslySetInnerHTML={captionsItemTemplate}
-                          />
-                        </media-captions-radio-group>
-                      </media-menu-content>
-                    </media-menu>
-
-                    <media-mute-button
-                      commandfor={volumePopoverId}
-                      class={`${baseClass}--button ${baseClass}--button__mute`}
-                    >
-                      <media-icon
-                        family="ilo"
-                        name="volume-off"
-                        class={`${baseClass}--icon ${baseClass}--icon__volume-off`}
-                      />
-                      <media-icon
-                        family="ilo"
-                        name="volume-on"
-                        class={`${baseClass}--icon ${baseClass}--icon__volume-on`}
-                      />
-                    </media-mute-button>
-                    <media-volume-popover
-                      id={volumePopoverId}
-                      open-on-hover=""
-                      delay="0"
-                      close-delay="150"
-                      side="top"
-                      class={`${baseClass}--popup ${baseClass}--volume-popover`}
-                    >
-                      <media-volume-slider
-                        orientation="vertical"
-                        thumb-alignment="edge"
-                        class={`${baseClass}--volume-slider`}
-                      >
-                        <media-slider-track
-                          class={`${baseClass}--volume-slider-track`}
-                        >
-                          <media-slider-fill
-                            class={`${baseClass}--volume-slider-fill`}
-                          />
-                        </media-slider-track>
-                        <media-slider-thumb
-                          class={`${baseClass}--volume-slider-thumb`}
+                        <media-icon
+                          family="ilo"
+                          name="play"
+                          class={`${baseClass}--icon ${baseClass}--icon__large`}
                         />
-                      </media-volume-slider>
-                    </media-volume-popover>
-
-                    <media-fullscreen-button
-                      class={`${baseClass}--button ${baseClass}--button__fullscreen`}
-                    >
-                      <media-icon
-                        family="ilo"
-                        name="fullscreen-enter"
-                        class={`${baseClass}--icon ${baseClass}--icon__fullscreen-enter`}
+                      </media-play-button>
+                      <media-time
+                        type="duration"
+                        class={`${baseClass}--duration`}
                       />
-                      <media-icon
-                        family="ilo"
-                        name="fullscreen-exit"
-                        class={`${baseClass}--icon ${baseClass}--icon__fullscreen-exit`}
-                      />
-                    </media-fullscreen-button>
-                  </media-controls-group>
-                </media-controls-content>
-              </media-controls>
+                    </media-controls-group>
 
-              {hotkeys.map((hotkey) => (
-                <media-hotkey key={hotkey.keys} {...hotkey} />
-              ))}
-              {gestures.map((gesture) => (
-                <media-gesture
-                  key={`${gesture.type}-${gesture.action}`}
-                  {...gesture}
+                    {/* Playing state */}
+                    <media-controls-group class={`${baseClass}--controls-bar`}>
+                      <media-play-button
+                        class={`${baseClass}--button ${baseClass}--button__play`}
+                      >
+                        <media-icon
+                          family="ilo"
+                          name="play"
+                          class={`${baseClass}--icon ${baseClass}--icon__play`}
+                        />
+                        <media-icon
+                          family="ilo"
+                          name="pause"
+                          class={`${baseClass}--icon ${baseClass}--icon__pause`}
+                        />
+                      </media-play-button>
+
+                      <div className={`${baseClass}--progress`}>
+                        <media-time-slider class={`${baseClass}--time-slider`}>
+                          <media-slider-track
+                            class={`${baseClass}--time-slider-track`}
+                          >
+                            <media-slider-buffer
+                              class={`${baseClass}--time-slider-buffer`}
+                            />
+                            <media-slider-fill
+                              class={`${baseClass}--time-slider-fill`}
+                            />
+                          </media-slider-track>
+                          <media-slider-thumb
+                            class={`${baseClass}--time-slider-thumb`}
+                          />
+                          <media-slider-preview
+                            class={`${baseClass}--time-slider-preview`}
+                          >
+                            <media-slider-value
+                              type="pointer"
+                              class={`${baseClass}--time-slider-value`}
+                            />
+                          </media-slider-preview>
+                        </media-time-slider>
+                      </div>
+
+                      <media-captions-button
+                        menu-for={captionsMenuId}
+                        class={`${baseClass}--button ${baseClass}--button__captions`}
+                      >
+                        <media-icon
+                          family="ilo"
+                          name="captions"
+                          class={`${baseClass}--icon`}
+                        />
+                      </media-captions-button>
+                      <media-menu
+                        id={captionsMenuId}
+                        side="top"
+                        align="center"
+                        class={`${baseClass}--popup ${baseClass}--captions-menu`}
+                      >
+                        <media-menu-content
+                          class={`${baseClass}--captions-menu-content`}
+                        >
+                          <div
+                            className={`${baseClass}--captions-menu-title`}
+                            aria-hidden="true"
+                          >
+                            <media-text token="captions.title">
+                              Choose subtitles
+                            </media-text>
+                          </div>
+                          <media-captions-radio-group
+                            class={`${baseClass}--captions-menu-group`}
+                          >
+                            <template
+                              dangerouslySetInnerHTML={captionsItemTemplate}
+                            />
+                          </media-captions-radio-group>
+                        </media-menu-content>
+                      </media-menu>
+
+                      <media-mute-button
+                        commandfor={volumePopoverId}
+                        class={`${baseClass}--button ${baseClass}--button__mute`}
+                      >
+                        <media-icon
+                          family="ilo"
+                          name="volume-off"
+                          class={`${baseClass}--icon ${baseClass}--icon__volume-off`}
+                        />
+                        <media-icon
+                          family="ilo"
+                          name="volume-on"
+                          class={`${baseClass}--icon ${baseClass}--icon__volume-on`}
+                        />
+                      </media-mute-button>
+                      <media-volume-popover
+                        id={volumePopoverId}
+                        open-on-hover=""
+                        delay="0"
+                        close-delay="150"
+                        side="top"
+                        class={`${baseClass}--popup ${baseClass}--volume-popover`}
+                      >
+                        <media-volume-slider
+                          orientation="vertical"
+                          thumb-alignment="edge"
+                          class={`${baseClass}--volume-slider`}
+                        >
+                          <media-slider-track
+                            class={`${baseClass}--volume-slider-track`}
+                          >
+                            <media-slider-fill
+                              class={`${baseClass}--volume-slider-fill`}
+                            />
+                          </media-slider-track>
+                          <media-slider-thumb
+                            class={`${baseClass}--volume-slider-thumb`}
+                          />
+                        </media-volume-slider>
+                      </media-volume-popover>
+
+                      <media-fullscreen-button
+                        class={`${baseClass}--button ${baseClass}--button__fullscreen`}
+                      >
+                        <media-icon
+                          family="ilo"
+                          name="fullscreen-enter"
+                          class={`${baseClass}--icon ${baseClass}--icon__fullscreen-enter`}
+                        />
+                        <media-icon
+                          family="ilo"
+                          name="fullscreen-exit"
+                          class={`${baseClass}--icon ${baseClass}--icon__fullscreen-exit`}
+                        />
+                      </media-fullscreen-button>
+                    </media-controls-group>
+                  </media-controls-content>
+                </media-controls>
+
+                {hotkeys.map((hotkey) => (
+                  <media-hotkey key={hotkey.keys} {...hotkey} />
+                ))}
+                {gestures.map((gesture) => (
+                  <media-gesture
+                    key={`${gesture.type}-${gesture.action}`}
+                    {...gesture}
+                  />
+                ))}
+
+                <media-status-announcer
+                  class={`${baseClass}--status-announcer`}
                 />
-              ))}
+              </media-container>
+            </video-player>
+          </media-i18n>
+        </div>
+        {caption && (
+          <figcaption className={`${baseClass}--caption`}>{caption}</figcaption>
+        )}
+      </figure>
+    );
+  }
+);
 
-              <media-status-announcer
-                class={`${baseClass}--status-announcer`}
-              />
-            </media-container>
-          </video-player>
-        </media-i18n>
-      </div>
-      {caption && (
-        <figcaption className={`${baseClass}--caption`}>{caption}</figcaption>
-      )}
-    </figure>
-  );
-};
+Video.displayName = "Video";
 
 export default Video;
