@@ -1,5 +1,11 @@
 # @ilo-org/icons
 
+## 2.5.0
+
+### Minor Changes
+
+- 2a22353: Add `edit` and `delete` icons
+
 ## 2.4.2
 
 ### Patch Changes
