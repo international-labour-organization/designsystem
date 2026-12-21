@@ -531,9 +531,6 @@ importers:
       '@popperjs/core':
         specifier: ^2.11.8
         version: 2.11.8
-      '@videojs/hlsjs-video':
-        specifier: 10.7.0
-        version: 10.7.0
       '@videojs/html':
         specifier: 10.7.0
         version: 10.7.0(@videojs/hlsjs-video@10.7.0)(@videojs/youtube-video@10.7.0)(react@18.3.1)

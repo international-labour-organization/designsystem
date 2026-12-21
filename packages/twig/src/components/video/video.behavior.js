@@ -3,7 +3,6 @@ import { registerVideoI18n, registerVideoIcons } from "./video";
 // Import Video.js web components
 import "@videojs/html/i18n";
 import "@videojs/html/video/player";
-import "@videojs/html/media/hlsjs-video";
 import "@videojs/html/media/youtube-video";
 import "@videojs/html/ui/container";
 import "@videojs/html/ui/poster";

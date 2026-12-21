@@ -14,7 +14,7 @@ const Meta = {
   ...story.meta,
 };
 
-const [Default, Captioned, HLS, YouTube] = story.stories;
+const [Default, Captioned, YouTube] = story.stories;
 
 export default Meta;
-export { Default, Captioned, HLS, YouTube };
+export { Default, Captioned, YouTube };
