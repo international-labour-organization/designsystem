@@ -1,5 +1,18 @@
 # @ilo-org/react
 
+## 1.13.0
+
+### Minor Changes
+
+- 2a22353: **Icons:** Add `edit` and `delete` icons
+
+### Patch Changes
+
+- Updated dependencies [2a22353]
+  - @ilo-org/icons@2.5.0
+  - @ilo-org/icons-react@1.0.9
+  - @ilo-org/styles@1.21.2
+
 ## 1.12.1
 
 ### Patch Changes

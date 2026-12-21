@@ -1,5 +1,12 @@
 # @ilo-org/styles
 
+## 1.21.2
+
+### Patch Changes
+
+- Updated dependencies [2a22353]
+  - @ilo-org/icons@2.5.0
+
 ## 1.21.1
 
 ### Patch Changes
