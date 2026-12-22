@@ -1,23 +1,33 @@
 import { ThemeTypes } from "../../types";
-import { VideoPlayerControls, VideoTextTrack } from "./VideoPlayer.props";
 
 export interface Poster {
   src: string;
   alt: string;
 }
 
+export interface VideoTextTrack {
+  src: string;
+  srclang: string;
+  label: string;
+  kind?: "captions" | "subtitles";
+  default?: boolean;
+}
+
 export interface VideoProps {
   src: string;
 
   /**
-   * Specify the strings to be used as labels for the video controls
+   * The kind of source `src` points to: "file" for a video file URL (default),
+   * "hls" for an HLS manifest (.m3u8) URL, or "youtube" for a YouTube URL or
+   * video id.
    */
-  controls?: VideoPlayerControls;
+  type?: "file" | "hls" | "youtube";
 
   /**
-   * if YouTube, set to true
+   * BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit
+   * the nearest ancestor `lang` attribute, falling back to English.
    */
-  youtube?: boolean;
+  lang?: string;
 
   /**
    * Specify the caption for the image/video
@@ -34,7 +44,10 @@ export interface VideoProps {
    */
   poster?: Poster;
 
-  // Optional closed-caption tracks
+  /**
+   * Optional closed-caption tracks. Ignored for YouTube; captions come from YouTube
+   * itself.
+   */
   tracks?: VideoTextTrack[];
 
   /**

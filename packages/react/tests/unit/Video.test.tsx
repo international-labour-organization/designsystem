@@ -1,133 +1,126 @@
-import { createRef } from "react";
-import { expect, describe, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
-
+import { render, waitFor } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
 import { Video } from "../../src/components/Video";
-import { VideoPlayerRef } from "../../src/components/Video/VideoPlayer.props";
+import videoArgs from "../../src/components/Video/Video.args";
 
-const { mockPlayer, videojsMock } = vi.hoisted(() => {
-  const mockPlayer = {
-    dispose: vi.fn(),
-    poster: vi.fn(),
-    src: vi.fn(),
-  };
-  const videojsMock = vi.fn<
-    (
-      element: HTMLVideoElement,
-      options: Record<string, unknown>
-    ) => typeof mockPlayer
-  >(() => mockPlayer);
-  return { mockPlayer, videojsMock };
+const getPlayer = (container: HTMLElement) => ({
+  figure: container.querySelector("figure"),
+  video: container.querySelector("video"),
+  hls: container.querySelector("hlsjs-video"),
+  youtube: container.querySelector("youtube-video"),
+  player: container.querySelector("video-player"),
+  i18n: container.querySelector("media-i18n"),
+  caption: container.querySelector("figcaption"),
+  tracks: container.querySelectorAll("track"),
 });
 
-vi.mock("video.js", () => ({
-  default: videojsMock,
-}));
-
-vi.mock("videojs-youtube", () => ({}));
-
-const fixture = {
-  src: "/video-example.mp4",
-  poster: {
-    src: "/media-file-poster.jpg",
-    alt: "Poster alt text",
-  },
-  caption:
-    "The ILO brings together governments, employers and workers to set labour standards.",
-  tracks: [
-    {
-      src: "/video-example.en.vtt",
-      srclang: "en",
-      label: "English",
-      kind: "captions" as const,
-      default: true,
-    },
-    {
-      src: "/video-example.es.vtt",
-      srclang: "es",
-      label: "Spanish",
-      kind: "captions" as const,
-    },
-  ],
-};
-
 describe("Video", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
+  describe("source types", () => {
+    it("renders correctly with defaults", () => {
+      const { container } = render(<Video src="/video-example.mp4" />);
+      const { video, hls, youtube, player, i18n, caption, tracks } =
+        getPlayer(container);
 
-  it("should render the figure with base and wrapper classes", () => {
-    const { container } = render(<Video src={fixture.src} />);
-    const figure = container.querySelector("figure");
-
-    expect(figure).toHaveClass("ilo--video");
-    expect(container.querySelector(".ilo--video--wrapper")).toBeInTheDocument();
-    expect(container.querySelector(".ilo--videoplayer")).toBeInTheDocument();
-  });
-
-  it("should render the caption when provided", () => {
-    render(<Video src={fixture.src} caption={fixture.caption} />);
-
-    const caption = screen.getByText(fixture.caption);
-    expect(caption).toBeInTheDocument();
-    expect(caption.tagName).toBe("FIGCAPTION");
-    expect(caption).toHaveClass("ilo--video--caption");
-  });
-
-  it("should initialize video.js with src and poster", async () => {
-    render(<Video src={fixture.src} poster={fixture.poster} />);
-
-    await waitFor(() => expect(videojsMock).toHaveBeenCalled());
-
-    const [videoElement, options] = videojsMock.mock.calls[0];
-    expect(videoElement).toHaveClass("ilo--video--element");
-    expect(options).toMatchObject({
-      poster: fixture.poster.src,
-      sources: [{ type: undefined, src: fixture.src }],
+      expect(video).toBeInTheDocument();
+      expect(video).toHaveAttribute("src", "/video-example.mp4");
+      expect(hls).not.toBeInTheDocument();
+      expect(youtube).not.toBeInTheDocument();
+      expect(caption).not.toBeInTheDocument();
+      expect(player).not.toHaveAttribute("poster");
+      expect(tracks).toHaveLength(0);
+      expect(i18n).not.toHaveAttribute("lang");
     });
-  });
 
-  it("should use the youtube source type when youtube is true", async () => {
-    const youtubeSrc = "https://youtu.be/X72_A4_6zjU";
-    render(<Video src={youtubeSrc} youtube />);
+    it("renders the optional props", () => {
+      const { container } = render(
+        <Video
+          src="/video-example.mp4"
+          className="custom-class"
+          theme="dark"
+          lang="fr"
+          caption="A video caption"
+          poster={{ src: "/poster.jpg", alt: "A poster" }}
+          tracks={[
+            {
+              src: "/video-example.en.vtt",
+              srclang: "en",
+              label: "English",
+            },
+          ]}
+        />
+      );
+      const { figure, player, i18n, caption, tracks } = getPlayer(container);
 
-    await waitFor(() => expect(videojsMock).toHaveBeenCalled());
-
-    const [, options] = videojsMock.mock.calls[0];
-    expect(options).toMatchObject({
-      sources: [{ type: "video/youtube", src: youtubeSrc }],
+      expect(figure).toHaveClass(
+        "ilo--video",
+        "custom-class",
+        "ilo--video__theme__dark"
+      );
+      expect(i18n).toHaveAttribute("lang", "fr");
+      expect(caption).toHaveTextContent("A video caption");
+      expect(caption).toHaveClass("ilo--video--caption");
+      expect(player).toHaveAttribute("poster", "/poster.jpg");
+      expect(tracks).toHaveLength(1);
+      expect(tracks[0]).toHaveAttribute("src", "/video-example.en.vtt");
+      expect(tracks[0]).toHaveAttribute("srclang", "en");
+      expect(tracks[0]).toHaveAttribute("label", "English");
+      expect(tracks[0]).toHaveAttribute("kind", "captions");
     });
-  });
 
-  it("should append text tracks to the video element", async () => {
-    render(<Video src={fixture.src} tracks={fixture.tracks} />);
+    it("renders a native video element for a media file", () => {
+      const { container } = render(<Video {...videoArgs.videofile} />);
+      const { video, hls, youtube } = getPlayer(container);
 
-    await waitFor(() => expect(videojsMock).toHaveBeenCalled());
+      expect(video).toBeInTheDocument();
+      expect(video).toHaveAttribute("src", videoArgs.videofile.src);
+      expect(video).toHaveAttribute("playsinline");
+      expect(video).toHaveAttribute("preload", "auto");
+      expect(hls).not.toBeInTheDocument();
+      expect(youtube).not.toBeInTheDocument();
+    });
 
-    const [videoElement] = videojsMock.mock.calls[0];
-    const trackElements = videoElement.querySelectorAll("track");
+    it("renders caption tracks inside the native video element", () => {
+      const { container } = render(
+        <Video {...videoArgs.videofileWithCaptions} />
+      );
+      const { video } = getPlayer(container);
 
-    expect(trackElements).toHaveLength(fixture.tracks.length);
-    expect(trackElements[0]).toHaveAttribute("src", fixture.tracks[0].src);
-    expect(trackElements[0]).toHaveAttribute("srclang", "en");
-    expect(trackElements[0]).toHaveAttribute("label", "English");
-    expect(trackElements[0]).toHaveAttribute("kind", "captions");
-    expect(trackElements[0]).toHaveAttribute("default");
-  });
+      expect(video).toBeInTheDocument();
+      expect(video?.querySelectorAll("track")).toHaveLength(2);
+    });
 
-  it("should expose the video.js player via ref", async () => {
-    const ref = createRef<VideoPlayerRef>();
-    render(<Video src={fixture.src} ref={ref} />);
+    it("renders an hlsjs-video element for an HLS source", async () => {
+      const { container } = render(<Video {...videoArgs.hls} />);
+      // The hlsjs-video element is code split and only rendered after load.
+      await waitFor(() =>
+        expect(container.querySelector("hlsjs-video")).toBeInTheDocument()
+      );
+      const { video, hls, youtube } = getPlayer(container);
 
-    await waitFor(() => expect(ref.current?.player).toBe(mockPlayer));
-  });
+      expect(hls).toBeInTheDocument();
+      expect(hls).toHaveAttribute("src", videoArgs.hls.src);
+      expect(hls).toHaveAttribute("crossorigin", "anonymous");
+      expect(hls).toHaveAttribute("playsinline");
+      expect(hls).toHaveAttribute("preload", "metadata");
+      expect(hls?.querySelectorAll("track")).toHaveLength(1);
+      expect(video).not.toBeInTheDocument();
+      expect(youtube).not.toBeInTheDocument();
+    });
 
-  it("should dispose the player on unmount", async () => {
-    const { unmount } = render(<Video src={fixture.src} />);
+    it("renders a youtube-video element for a YouTube source", async () => {
+      const { container } = render(<Video {...videoArgs.youtube} />);
+      // The youtube-video element is code split and only rendered after load.
+      await waitFor(() =>
+        expect(container.querySelector("youtube-video")).toBeInTheDocument()
+      );
+      const { video, hls, youtube } = getPlayer(container);
 
-    await waitFor(() => expect(videojsMock).toHaveBeenCalled());
-    unmount();
-
-    expect(mockPlayer.dispose).toHaveBeenCalled();
+      expect(youtube).toBeInTheDocument();
+      expect(youtube).toHaveAttribute("src", videoArgs.youtube.src);
+      expect(youtube).toHaveAttribute("playsinline", "true");
+      expect(youtube).toHaveAttribute("preload", "metadata");
+      expect(video).not.toBeInTheDocument();
+      expect(hls).not.toBeInTheDocument();
+    });
   });
 });

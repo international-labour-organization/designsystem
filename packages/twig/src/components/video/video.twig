@@ -1,19 +1,153 @@
 {#
   VIDEO COMPONENT
 #}
-{% set theme = theme|default("light") %}
-<figure class="ilo--video ilo--video__theme__{{theme}}">
-  <div class="ilo--video--wrapper">
-    {% include "@components/video/videoplayer.twig" with {
-      alt: alt,
-      controls: video.controls,
-      src: video.src,
-      tracks: video.tracks,
-      url: url,
-      vjsType: vjsType
-    } %}
+{% set baseClass = "ilo--video" %}
+{% set type = type|default("file") %}
+{# Popups are linked to their trigger buttons by id, so each player needs its own. #}
+{% set popupId = "ilo-video-popup-" ~ random(1000000000) %}
+{% set captionsMenuId = popupId ~ "-captions" %}
+{% set volumePopoverId = popupId ~ "-volume" %}
+
+{% set hotkeys = [
+  { keys: "Space", action: "togglePaused" },
+  { keys: "k", action: "togglePaused" },
+  { keys: "m", action: "toggleMuted" },
+  { keys: "ArrowRight", action: "seekStep" },
+  { keys: "ArrowLeft", action: "seekStep" },
+  { keys: "l", action: "seekStep" },
+  { keys: "j", action: "seekStep" },
+  { keys: "ArrowUp", action: "volumeStep" },
+  { keys: "ArrowDown", action: "volumeStep" },
+  { keys: "0-9", action: "seekToPercent" },
+  { keys: "Home", action: "seekToPercent", value: "0" },
+  { keys: "End", action: "seekToPercent", value: "100" },
+  { keys: "f", action: "toggleFullscreen" },
+  { keys: "c", action: "toggleSubtitles" },
+] %}
+
+{% set gestures = [
+  { type: "tap", action: "togglePaused", pointer: "mouse", region: "center" },
+  { type: "tap", action: "toggleControls", pointer: "touch" },
+  { type: "doubletap", action: "toggleFullscreen", region: "center" },
+] %}
+
+<figure class="{{ className ? className ~ ' ' }}{{ baseClass }}{{ theme ? ' ' ~ baseClass ~ '__theme__' ~ theme }}">
+  <div class="{{ baseClass }}--wrapper">
+    <media-i18n{% if lang %} lang="{{ lang }}"{% endif %}>
+      <video-player
+        {% if poster.src %}poster="{{ poster.src }}"{% endif %}
+        style="display: block; width: 100%; aspect-ratio: 16 / 9;"
+      >
+        <media-container class="{{ baseClass }}--player">
+          {% if type == "file" %}
+            <video src="{{ src }}" playsinline preload="auto">
+              {% for track in tracks %}
+                <track kind="{{ track.kind|default('captions') }}" src="{{ track.src }}" srclang="{{ track.srclang }}" label="{{ track.label }}"{{ track.default ? ' default' }}>
+              {% endfor %}
+            </video>
+          {% endif %}
+
+          {% if type == "youtube" %}
+            <youtube-video src="{{ src }}" playsinline="true" preload="metadata"></youtube-video>
+          {% endif %}
+
+          <media-poster class="{{ baseClass }}--poster">
+            <img alt="" decoding="async" class="{{ baseClass }}--poster-image">
+          </media-poster>
+
+          <media-error-dialog>
+            <media-dialog-backdrop class="{{ baseClass }}--dialog-backdrop"></media-dialog-backdrop>
+            <media-dialog-popup class="{{ baseClass }}--dialog">
+              <media-dialog-title class="{{ baseClass }}--dialog-title"></media-dialog-title>
+              <media-dialog-description class="{{ baseClass }}--dialog-description"></media-dialog-description>
+              <media-dialog-close class="{{ baseClass }}--button {{ baseClass }}--button__dialog-close"></media-dialog-close>
+            </media-dialog-popup>
+          </media-error-dialog>
+
+          <media-controls>
+            <media-controls-content class="{{ baseClass }}--controls">
+              {# Initial and ended state #}
+              <media-controls-group class="{{ baseClass }}--controls-start">
+                <media-play-button class="{{ baseClass }}--button {{ baseClass }}--button__large">
+                  <media-icon family="ilo" name="play" class="{{ baseClass }}--icon {{ baseClass }}--icon__large"></media-icon>
+                </media-play-button>
+                <media-time type="duration" class="{{ baseClass }}--duration"></media-time>
+              </media-controls-group>
+
+              {# Playing state #}
+              <media-controls-group class="{{ baseClass }}--controls-bar">
+                <media-play-button class="{{ baseClass }}--button {{ baseClass }}--button__play">
+                  <media-icon family="ilo" name="play" class="{{ baseClass }}--icon {{ baseClass }}--icon__play"></media-icon>
+                  <media-icon family="ilo" name="pause" class="{{ baseClass }}--icon {{ baseClass }}--icon__pause"></media-icon>
+                </media-play-button>
+
+                <div class="{{ baseClass }}--progress">
+                  <media-time-slider class="{{ baseClass }}--time-slider">
+                    <media-slider-track class="{{ baseClass }}--time-slider-track">
+                      <media-slider-buffer class="{{ baseClass }}--time-slider-buffer"></media-slider-buffer>
+                      <media-slider-fill class="{{ baseClass }}--time-slider-fill"></media-slider-fill>
+                    </media-slider-track>
+                    <media-slider-thumb class="{{ baseClass }}--time-slider-thumb"></media-slider-thumb>
+                    <media-slider-preview class="{{ baseClass }}--time-slider-preview">
+                      <media-slider-value type="pointer" class="{{ baseClass }}--time-slider-value"></media-slider-value>
+                    </media-slider-preview>
+                  </media-time-slider>
+                </div>
+
+                <media-captions-button menu-for="{{ captionsMenuId }}" class="{{ baseClass }}--button {{ baseClass }}--button__captions">
+                  <media-icon family="ilo" name="captions" class="{{ baseClass }}--icon"></media-icon>
+                </media-captions-button>
+                <media-menu id="{{ captionsMenuId }}" side="top" align="center" class="{{ baseClass }}--popup {{ baseClass }}--captions-menu">
+                  <media-menu-content class="{{ baseClass }}--captions-menu-content">
+                    <div class="{{ baseClass }}--captions-menu-title" aria-hidden="true">
+                      <media-text token="captions.title">Choose subtitles</media-text>
+                    </div>
+                    <media-captions-radio-group class="{{ baseClass }}--captions-menu-group">
+                      {# The radio group clones this for each subtitle option and writes the track's name into the label. #}
+                      <template>
+                        <media-menu-radio-item class="{{ baseClass }}--captions-menu-item">
+                          <span class="{{ baseClass }}--captions-menu-radio" aria-hidden="true"></span>
+                          <span data-part="label" class="{{ baseClass }}--captions-menu-label"></span>
+                        </media-menu-radio-item>
+                      </template>
+                    </media-captions-radio-group>
+                  </media-menu-content>
+                </media-menu>
+
+                <media-mute-button commandfor="{{ volumePopoverId }}" class="{{ baseClass }}--button {{ baseClass }}--button__mute">
+                  <media-icon family="ilo" name="volume-off" class="{{ baseClass }}--icon {{ baseClass }}--icon__volume-off"></media-icon>
+                  <media-icon family="ilo" name="volume-on" class="{{ baseClass }}--icon {{ baseClass }}--icon__volume-on"></media-icon>
+                </media-mute-button>
+                <media-volume-popover id="{{ volumePopoverId }}" open-on-hover delay="0" close-delay="150" side="top" class="{{ baseClass }}--popup {{ baseClass }}--volume-popover">
+                  <media-volume-slider orientation="vertical" thumb-alignment="edge" class="{{ baseClass }}--volume-slider">
+                    <media-slider-track class="{{ baseClass }}--volume-slider-track">
+                      <media-slider-fill class="{{ baseClass }}--volume-slider-fill"></media-slider-fill>
+                    </media-slider-track>
+                    <media-slider-thumb class="{{ baseClass }}--volume-slider-thumb"></media-slider-thumb>
+                  </media-volume-slider>
+                </media-volume-popover>
+
+                <media-fullscreen-button class="{{ baseClass }}--button {{ baseClass }}--button__fullscreen">
+                  <media-icon family="ilo" name="fullscreen-enter" class="{{ baseClass }}--icon {{ baseClass }}--icon__fullscreen-enter"></media-icon>
+                  <media-icon family="ilo" name="fullscreen-exit" class="{{ baseClass }}--icon {{ baseClass }}--icon__fullscreen-exit"></media-icon>
+                </media-fullscreen-button>
+              </media-controls-group>
+            </media-controls-content>
+          </media-controls>
+
+          {% for hotkey in hotkeys %}
+            <media-hotkey keys="{{ hotkey.keys }}" action="{{ hotkey.action }}"{% if hotkey.value is defined %} value="{{ hotkey.value }}"{% endif %}></media-hotkey>
+          {% endfor %}
+          {% for gesture in gestures %}
+            <media-gesture type="{{ gesture.type }}" action="{{ gesture.action }}"{% if gesture.pointer is defined %} pointer="{{ gesture.pointer }}"{% endif %}{% if gesture.region is defined %} region="{{ gesture.region }}"{% endif %}></media-gesture>
+          {% endfor %}
+
+          <media-status-announcer class="{{ baseClass }}--status-announcer"></media-status-announcer>
+        </media-container>
+      </video-player>
+    </media-i18n>
   </div>
   {% if caption %}
-    <figcaption class="ilo--video--caption">{{caption}}</figcaption>
+    <figcaption class="{{ baseClass }}--caption">{{ caption }}</figcaption>
   {% endif %}
 </figure>

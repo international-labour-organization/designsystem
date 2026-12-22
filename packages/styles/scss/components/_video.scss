@@ -1,72 +1,42 @@
 @use "../functions" as *;
+@use "../config" as *;
 @use "./image" as *;
-@use "../mixins" as *;
 
-// ======================================
-// Video Button
-// ======================================
-@mixin videobutton($name, $size: "standard") {
-  $height: 24px;
-  $box: 40px;
+// Custom properties driven by Video.js sliders. Registering them lets the
+// browser treat them as percentages so they can be used in widths/offsets.
+@property --media-slider-fill {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 
-  @if $size == "big" {
-    $height: 72px;
-    $box: 80px;
-  }
+@property --media-slider-buffer {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 
-  $width: $height;
+@mixin video-focus-ring {
+  outline: px-to-rem(2px) solid var(--ilo-color-light-feedback-warning-default);
+  outline-offset: px-to-rem(1px);
+}
 
-  cursor: pointer;
-  border: none;
-  background-color: var(--ilo-color-light-container-bg-inverse);
-  width: $box;
-  height: $box;
-  position: relative;
-
-  &::after {
-    @include icon(
-      $name,
-      var(--ilo-color-light-icon-disabled),
-      $width $height,
-      center center
-    );
-    content: "";
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  &:hover,
-  &:focus {
-    background-color: var(--ilo-color-light-feedback-info-light);
-
-    &::after {
-      background-color: var(--ilo-color-light-action-hover);
-    }
-  }
+@mixin video-button-active {
+  background-color: var(--ilo-color-light-container-bg-subtle);
+  color: var(--ilo-color-light-action-hover);
 }
 
 .ilo--video {
+  $self: &;
+
+  --ilo-video-control-size: #{px-to-rem(40px)};
+  --ilo-video-control-big-size: #{px-to-rem(80px)};
+  --ilo-video-icon-size: #{px-to-rem(24px)};
+  --ilo-video-icon-big-size: #{px-to-rem(40px)};
+  --ilo-video-caption-margin: #{px-to-rem(16px)};
+  --ilo-video-transition: 150ms ease-out;
+
   width: 100%;
-
-  .video-js {
-    height: auto;
-  }
-
-  .vjs-loading-spinner {
-    display: none;
-  }
-
-  .vjs-tech {
-    width: 100%;
-  }
-
-  &--element {
-    height: auto;
-    object-fit: cover;
-    width: inherit;
-  }
 
   &--wrapper {
     line-height: 0;
@@ -80,505 +50,626 @@
     @include image-caption-dark-styles;
   }
 
-  // ? drupal style reset issue
-  button {
-    padding: 0;
-  }
-  // Remove extra controls
-  .vjs-time-divider,
-  .vjs-remaining-time,
-  .vjs-current-time,
-  .vjs-control-text,
-  .vjs-custom-control-spacer {
-    display: none;
-  }
-
-  // Show Controls
-  // Only while the pointer is over the player window or a control has
-  // keyboard focus. Using :focus-visible rather than :focus-within means a
-  // mouse click on a control doesn't pin the control bar open after the
-  // pointer leaves, where it would cover the subtitles.
-  &--wrapper:hover,
-  &--wrapper:has(:focus-visible) {
-    .vjs-control-bar {
-      opacity: 1;
-      transition: opacity 150ms ease-out;
-    }
-
-    // Lift the captions clear of the control bar while it is showing. Only
-    // once playback has started and before it ends, as otherwise the control
-    // bar sits at the top of the player.
-    .vjs-has-started:not(.vjs-ended) {
-      .vjs-text-track-display {
-        transform: translateY(-#{px-to-rem(40px)});
-      }
-
-      // Safari renders captions natively instead of in .vjs-text-track-display
-      video::-webkit-media-text-track-container {
-        transform: translateY(-#{px-to-rem(40px)});
-      }
-    }
-  }
-
-  // Captions
-  // Cue positions are computed in px by video.js when a cue is laid out, so
-  // the display is moved with a transform rather than resized. It needs to
-  // fill the player explicitly so the transform doesn't change the box the
-  // cues are laid out in.
-  .vjs-text-track-display {
-    inset: 0;
-    pointer-events: none;
-    position: absolute;
-    transition: transform 150ms ease-out;
-  }
-
-  video::-webkit-media-text-track-container {
-    transition: transform 150ms ease-out;
-  }
-
-  // Youtube spacing
-  .vjs-youtube {
-    padding-bottom: 56.25%;
-  }
-
-  // Initial and ended state
-  &--element:not(.vjs-has-started),
-  &--element.vjs-ended {
-    .vjs-poster {
-      background-size: cover;
-      object-fit: cover;
-      height: 100%;
-      overflow: hidden;
-      position: absolute;
-      width: 100%;
-      left: 0;
-      top: 0;
-    }
-
-    .vjs-control-bar {
-      & {
-        bottom: auto;
-        opacity: 1;
-        top: 0;
-        width: px-to-rem(124px);
-
-        &:hover,
-        &:focus {
-          .vjs-duration,
-          .vjs-play-control {
-            background-color: var(--ilo-color-light-feedback-info-light);
-            color: var(--ilo-color-light-action-hover);
-          }
-
-          .vjs-play-control::after {
-            background-color: var(--ilo-color-light-action-hover);
-          }
-        }
-
-        .vjs-play-control {
-          @include videobutton("triangle_right");
-
-          &.vjs-paused {
-            @include videobutton("triangle_right");
-          }
-        }
-
-        .vjs-duration {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          font-weight: 700;
-          font-size: px-to-rem(14px);
-          height: px-to-rem(40px);
-          width: px-to-rem(80px);
-          background-color: var(--ilo-color-light-container-bg-inverse);
-          color: var(--ilo-color-dark-text-subtle);
-        }
-
-        @include breakpoint("lg") {
-          width: px-to-rem(80px);
-          flex-direction: column;
-          height: px-to-rem(124px);
-          gap: px-to-rem(4px);
-          .vjs-play-control {
-            @include videobutton("triangle_right", "big");
-
-            &.vjs-paused {
-              @include videobutton("triangle_right", "big");
-            }
-          }
-        }
-      }
-
-      // Hide controls for initial state
-      .vjs-fullscreen-control {
-        display: none;
-      }
-
-      .vjs-progress-control {
-        display: none;
-      }
-
-      .vjs-volume-panel {
-        display: none;
-      }
-
-      .vjs-subs-caps-button {
-        display: none;
-      }
-    }
-  }
-
-  // Video With Non Initial State
-  .vjs-control-bar {
-    order: 1;
-    opacity: 0;
-    transition: opacity 150ms ease-out;
-    position: absolute;
-    display: flex;
+  // ======================================
+  // Player
+  // ======================================
+  &--player {
     width: 100%;
-    height: px-to-rem(40px);
-    bottom: 0;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    font-size: px-to-rem(14px);
+    line-height: 1.25;
+    color: var(--ilo-color-light-icon-inverse);
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    outline-style: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    container: media-root / inline-size;
 
-    // TODO: BIG SCREEN
-    .vjs-duration {
+    // CSS variable used by hls-video for caption track vertical offset.
+    --media-caption-track-y: calc(-1 * var(--ilo-video-caption-margin));
+
+    // Raise captions above the control bar when it's visible
+    &[data-controls-visible] {
+      --media-caption-track-y: calc(
+        -1 * (var(--ilo-video-caption-margin) + var(--ilo-video-control-size))
+      );
+    }
+
+    // CSS variable only works for hls-video, use this to target standard video captions as well
+    video::-webkit-media-text-track-container {
+      translate: 0 var(--media-caption-track-y);
+    }
+
+    &:fullscreen {
+      --media-object-fit: contain;
+    }
+
+    video {
+      object-fit: contain;
+      object-position: center;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      display: block;
+      height: 100% !important;
+    }
+
+    youtube-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // ======================================
+  // Poster
+  // ======================================
+  &--poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    &:not([data-visible]) {
+      display: none;
+    }
+  }
+
+  &--poster-image {
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  // ======================================
+  // Buttons
+  // ======================================
+  &--button {
+    width: var(--ilo-video-control-size);
+    height: var(--ilo-video-control-size);
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    color: var(--ilo-color-light-icon-disabled);
+    border-radius: 0;
+    outline-style: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    position: relative;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+      @include video-button-active;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    &[data-hidden],
+    &[data-availability="unavailable"],
+    &[data-availability="unsupported"] {
       display: none;
     }
 
-    .vjs-poster {
-      display: none;
-    }
+    @media (forced-colors: active) {
+      color: buttontext;
+      background-color: buttonface;
+      forced-color-adjust: none;
+      border: 1px solid buttontext;
 
-    // Play Button
-    .vjs-play-control {
-      @include videobutton("triangle_right");
-      margin-right: px-to-rem(2px);
-      &.vjs-paused,
-      &.vjs-ended {
-        @include videobutton("triangle_right");
-      }
-
-      &.vjs-playing {
-        @include videobutton("pause");
+      &:hover,
+      &:focus-visible {
+        color: highlighttext;
+        background-color: highlight;
       }
     }
 
-    // Fullscreen control
-    .vjs-fullscreen-control {
-      order: 5;
-      @include videobutton("fullscreen");
-    }
-
-    // Closed captions control
-    .vjs-subs-caps-button {
-      order: 3;
-      margin-right: px-to-rem(2px);
-      position: relative;
-      z-index: 30;
-
-      > .vjs-menu-button {
-        @include videobutton("closed_captions");
-      }
-
-      &.vjs-hover > .vjs-menu-button,
-      &:hover > .vjs-menu-button,
-      &:focus-within > .vjs-menu-button {
-        background-color: var(--ilo-color-light-feedback-info-light);
-
-        &::after {
-          background-color: var(--ilo-color-light-action-hover);
-        }
-      }
-
-      .vjs-menu {
-        background: var(--ilo-color-light-container-bg-subtle);
-        border: 0;
-        bottom: calc(100% + #{px-to-rem(8px)});
-        display: none;
-        left: 50%;
-        min-width: px-to-rem(190px);
-        position: absolute;
-        right: auto;
-        transform: translateX(-50%);
-        z-index: 40;
-        padding-top: px-to-rem(8px);
-
-        // gap added to ensure vjs-hover persists when hovering to menu from captions button
-        &::after {
-          content: "";
-          height: px-to-rem(8px);
-          left: 0;
-          position: absolute;
-          right: 0;
-          top: 100%;
+    // Play button: swap the play and pause icons while playing.
+    &__play {
+      &[data-started]:not([data-paused]):not([data-ended]) {
+        #{$self}--icon__play {
+          display: none;
         }
 
-        &:before {
-          @include typography("highlight-medium-bold");
-          content: var(--ilo-video-choose-subtitle-text, "Choose subtitles");
-          color: var(--ilo-color-light-text-default);
+        #{$self}--icon__pause {
           display: block;
-          margin-bottom: spacing(2);
-          padding-left: px-to-rem(12px);
         }
       }
+    }
 
-      .vjs-menu.vjs-lock-showing:not(.vjs-hidden),
-      &.vjs-hover .vjs-menu:not(.vjs-hidden),
-      &:hover .vjs-menu:not(.vjs-hidden),
-      &:focus-within .vjs-menu:not(.vjs-hidden) {
+    // Mute button: swap the volume icons while muted.
+    &__mute[data-muted] {
+      #{$self}--icon__volume-off {
         display: block;
       }
 
-      .vjs-menu-content {
-        margin: 0;
-        max-height: px-to-rem(120px);
-        overflow-y: auto;
-        padding: 0 0 px-to-rem(4px);
-        display: flex;
-        flex-direction: column;
-        gap: spacing(2);
-      }
-
-      .vjs-menu-item {
-        @include typography("body-small");
-        align-items: center;
-        color: var(--ilo-color-light-text-default);
-        display: flex;
-        gap: px-to-rem(8px);
-        line-height: px-to-rem(20px);
-        padding: px-to-rem(2px) px-to-rem(12px);
-        position: relative;
-        text-shadow: none;
-        white-space: nowrap;
-
-        &:hover {
-          cursor: pointer;
-        }
-
-        // Radio control — mirrors .ilo--radio in _radio.scss:
-        // :before is the outer 20px circle (in flow, reserves space),
-        // :after is the inner 14px dot overlaid on top.
-        &:before {
-          content: "";
-          background-color: var(--ilo-color-light-container-bg-inactive);
-          border-radius: 50%;
-          height: px-to-rem(20px);
-          width: px-to-rem(20px);
-          flex-shrink: 0;
-          display: inline-block;
-        }
-
-        &:after {
-          content: "";
-          background-color: var(--ilo-color-light-container-bg-inactive);
-          border: px-to-rem(4px) solid var(--ilo-color-light-border-default);
-          border-radius: 50%;
-          height: px-to-rem(14px);
-          width: px-to-rem(14px);
-          // padding-left (12px) + radio's 3px inset
-          left: px-to-rem(15px);
-          top: 50%;
-          transform: translateY(-50%);
-          position: absolute;
-          z-index: 1;
-          pointer-events: none;
-        }
-
-        &.vjs-selected {
-          color: var(--ilo-color-light-text-default);
-
-          &:before {
-            background-color: var(--ilo-color-light-container-bg-brand);
-          }
-
-          &:after {
-            background-color: var(--ilo-color-light-container-bg-subtle);
-            border-color: var(--ilo-color-light-border-brand-3);
-          }
-        }
-
-        &:focus:before {
-          background-color: var(--ilo-color-light-feedback-warning-default);
-        }
-      }
-
-      .vjs-menu-item[tabindex="-1"]:first-child .vjs-menu-item-text {
-        font-size: 0;
-        line-height: 0; // collapse the zeroed-text strut so it can't inflate the row
-
-        &:after {
-          @include typography("body-small");
-          content: var(--ilo-video-none, "None");
-          line-height: px-to-rem(20px);
-        }
-      }
-
-      .vjs-menu .vjs-icon-placeholder {
+      #{$self}--icon__volume-on {
         display: none;
       }
     }
 
-    // Duration Bar
-    .vjs-progress-control {
-      order: 2;
-      margin-right: px-to-rem(2px);
-      background-color: var(--ilo-color-light-container-bg-inverse);
-      flex-grow: 1;
+    // Fullscreen button: swap the enter and exit icons while fullscreen.
+    &__fullscreen[data-fullscreen] {
+      #{$self}--icon__fullscreen-exit {
+        display: block;
+      }
 
-      .vjs-mouse-display {
+      #{$self}--icon__fullscreen-enter {
         display: none;
-      }
-
-      .vjs-progress-holder {
-        position: relative;
-        width: 96%;
-      }
-
-      .vjs-load-progress,
-      .vjs-play-progress {
-        height: px-to-rem(8px);
-        left: 2%;
-        top: px-to-rem(16px);
-        position: absolute;
-        z-index: 10;
-      }
-
-      .vjs-play-progress {
-        background-color: var(--ilo-color-light-feedback-info-light);
-        z-index: 15;
-
-        .vjs-time-tooltip {
-          display: none;
-        }
-      }
-
-      .vjs-load-progress {
-        background-color: var(--ilo-color-light-container-bg-inactive);
-        z-index: 15;
-      }
-
-      &:hover,
-      &:focus {
-        .vjs-play-progress {
-          position: relative;
-
-          .vjs-time-tooltip {
-            color: var(--ilo-color-dark-text-subtle);
-            font-size: px-to-rem(14px);
-            height: px-to-rem(32px);
-            align-items: center;
-            background-color: var(--ilo-color-light-container-bg-inverse);
-            display: flex;
-            justify-content: center;
-            right: 0;
-            position: absolute;
-            bottom: calc(300% + 12px);
-            width: 70px;
-            @include typography("body-xsmall");
-
-            &:after {
-              @include icon(
-                "caret_down",
-                var(--ilo-color-light-icon-default),
-                contain,
-                top left
-              );
-              content: "";
-              height: px-to-rem(12px);
-              position: absolute;
-              left: calc(50% - 6px);
-              bottom: -#{px-to-rem(12px)};
-              width: px-to-rem(12px);
-            }
-          }
-        }
       }
     }
 
-    // Volume Control
-    .vjs-volume-panel {
-      order: 4;
-      border-bottom: 1px solid;
-      bottom: 0;
+    // Error dialog close button.
+    &__dialog-close {
+      width: auto;
+      justify-self: flex-end;
+      padding-inline: px-to-rem(12px);
+    }
+  }
+
+  &--icon {
+    width: var(--ilo-video-icon-size);
+    height: var(--ilo-video-icon-size);
+    grid-area: 1 / 1;
+    pointer-events: none;
+
+    &__pause,
+    &__volume-off,
+    &__fullscreen-exit {
+      display: none;
+    }
+  }
+
+  // ======================================
+  // Controls
+  // ======================================
+  &--controls {
+    pointer-events: none;
+    z-index: 30;
+    position: absolute;
+    inset: 0;
+
+    // Swap between the start and bar layouts once playback has started.
+    &[data-started] #{$self}--controls-start {
+      display: none;
+    }
+
+    &:not([data-started]) #{$self}--controls-bar {
+      display: none;
+    }
+
+    &:not([data-visible]) #{$self}--controls-bar {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  // Initial and ended state: play button + duration, top left.
+  &--controls-start {
+    pointer-events: auto;
+    display: flex;
+    gap: px-to-rem(4px);
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    // Hovering either part highlights both, as they read as one control.
+    &:hover,
+    &:has(:focus-visible) {
+      #{$self}--button,
+      #{$self}--duration {
+        @include video-button-active;
+      }
+    }
+
+    // 640px
+    @container media-root (width >= 34.3rem) {
       flex-direction: column;
-      margin-right: px-to-rem(2px);
-      position: relative;
-      width: 40px;
 
-      // Mute Button
-      .vjs-mute-control {
-        @include videobutton("sound_on");
-        height: px-to-rem(40px);
-
-        &[title="Unmute"] {
-          @include videobutton("sound_off");
-        }
+      #{$self}--button__large {
+        width: var(--ilo-video-control-big-size);
+        height: var(--ilo-video-control-big-size);
       }
 
-      &.vjs-hover .vjs-volume-control {
-        align-items: center;
-        cursor: pointer;
-        display: flex;
-        justify-content: center;
-      }
-
-      // Volume rocker
-      .vjs-volume-control {
-        background: var(--ilo-color-light-feedback-info-light);
-        border-left: px-to-rem(3px) solid var(--ilo-color-light-border-default);
-        display: none;
-        height: px-to-rem(40px);
-        position: absolute;
-        transform: rotate(270deg);
-        transform-origin: -4px -4px;
-        top: px-to-rem(9px);
-        width: px-to-rem(138px);
-
-        .vjs-volume-bar {
-          height: px-to-rem(4px);
-          position: relative;
-          width: calc(100% - 26px);
-          //TODO: * JUMPING
-        }
-
-        .vjs-volume-tooltip {
-          display: none;
-        }
-
-        .vjs-mouse-display {
-          height: px-to-rem(4px);
-          position: absolute;
-          width: 100%;
-          background-color: var(--ilo-color-light-container-bg-inactive);
-        }
-
-        .vjs-volume-level {
-          height: px-to-rem(4px);
-          left: 0;
-          top: 0;
-          position: absolute;
-          background-color: var(--ilo-color-light-action-selected);
-
-          &:before {
-            content: "";
-            background: var(--ilo-color-light-action-selected);
-            border-radius: 50%;
-            height: px-to-rem(16px);
-            width: px-to-rem(16px);
-            position: absolute;
-            right: px-to-rem(-16px);
-            top: 50%;
-            transform: translate(-50%, -50%);
-          }
-        }
+      #{$self}--icon__large {
+        width: var(--ilo-video-icon-big-size);
+        height: var(--ilo-video-icon-big-size);
       }
     }
   }
 
-  .vjs-fullscreen {
-    .vjs-fullscreen-control {
-      @include videobutton("reduce");
+  &--duration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ilo-video-control-big-size);
+    height: var(--ilo-video-control-size);
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    color: var(--ilo-color-dark-text-subtle);
+    font-size: px-to-rem(14px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Playing state: control bar along the bottom.
+  &--controls-bar {
+    pointer-events: auto;
+    display: flex;
+    gap: px-to-rem(2px);
+    height: var(--ilo-video-control-size);
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    transition: opacity var(--ilo-video-transition);
+  }
+
+  // Ended state: bring back the start layout.
+  &--player:has(#{$self}--controls-bar #{$self}--button__play[data-ended]) {
+    #{$self}--controls-start {
+      display: flex;
     }
+
+    #{$self}--controls-bar {
+      display: none;
+    }
+  }
+
+  // ======================================
+  // Progress bar
+  // ======================================
+  &--progress {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    padding-inline: 2%;
+    background-color: var(--ilo-color-light-container-bg-inverse);
+  }
+
+  &--time-slider {
+    flex: 1;
+    height: 100%;
+    min-width: px-to-rem(48px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    outline-style: none;
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.4;
+
+      #{$self}--time-slider-preview {
+        display: none;
+      }
+    }
+
+    &[data-dragging] #{$self}--time-slider-fill {
+      // --media-slider-pointer is provided by video.js (https://videojs.org/docs/framework/html/reference/components/slider#root-css-custom-properties)
+      width: var(--media-slider-pointer, 0%);
+    }
+
+    &[data-dragging],
+    &[data-pointing] {
+      #{$self}--time-slider-preview {
+        opacity: 1;
+      }
+    }
+  }
+
+  &--time-slider-track {
+    height: px-to-rem(8px);
+    background-color: var(--ilo-color-light-container-bg-inverse-subtle);
+    position: absolute;
+    inset-inline: 0;
+    isolation: isolate;
+
+    @media (forced-colors: active) {
+      border: 1px solid canvastext;
+      forced-color-adjust: none;
+      background-color: canvas;
+    }
+  }
+
+  &--time-slider-buffer,
+  &--time-slider-fill {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+  }
+
+  &--time-slider-buffer {
+    width: var(--media-slider-buffer, 0%);
+    background-color: var(--ilo-color-light-border-default);
+  }
+
+  &--time-slider-fill {
+    width: var(--media-slider-fill, 0%);
+    background-color: var(--ilo-color-light-border-subtle);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: highlight;
+    }
+  }
+
+  // The thumb is only shown as a focus ring for keyboard users.
+  &--time-slider-thumb {
+    left: var(--media-slider-fill, 0%);
+    width: px-to-rem(12px);
+    height: px-to-rem(12px);
+    position: absolute;
+    transform: translateX(-50%);
+    outline-style: none;
+
+    &:focus-visible {
+      background-color: var(--ilo-color-light-feedback-info-light);
+    }
+  }
+
+  // Time tooltip shown above the pointer.
+  &--time-slider-preview {
+    pointer-events: none;
+    bottom: calc(100% + #{px-to-rem(12px)});
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: px-to-rem(70px);
+    height: px-to-rem(32px);
+    padding-inline: px-to-rem(8px);
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    color: var(--ilo-color-dark-text-subtle);
+    font-size: px-to-rem(12px);
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity var(--ilo-video-transition);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-inline: px-to-rem(6px) solid transparent;
+      border-top: px-to-rem(12px) solid
+        var(--ilo-color-light-container-bg-inverse);
+    }
+  }
+
+  // ======================================
+  // Popups (captions menu, volume)
+  // ======================================
+  // Popups render in the top layer, so reset the UA [popover] styles.
+  &--popup {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    color: var(--ilo-color-light-text-default);
+    z-index: 40;
+
+    &:not([data-open]) {
+      display: none;
+    }
+  }
+
+  // Captions menu
+  &--captions-menu {
+    --media-popover-side-offset: #{px-to-rem(8px)};
+    min-width: px-to-rem(190px);
+    // --media-popover-available-width is provided by video.js (https://videojs.org/docs/framework/html/reference/components/popover#root-css-custom-properties)
+    max-width: var(--media-popover-available-width, none);
+    background-color: var(--ilo-color-light-container-bg-subtle);
+    padding-block: px-to-rem(8px) px-to-rem(4px);
+    line-height: px-to-rem(20px);
+
+    @media (forced-colors: active) {
+      outline: 1px solid canvastext;
+    }
+  }
+
+  &--captions-menu-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: start;
+    gap: px-to-rem(8px);
+    outline-style: none;
+  }
+
+  &--captions-menu-title {
+    padding-inline: px-to-rem(12px);
+    font-size: px-to-rem(16px);
+    font-weight: 700;
+  }
+
+  &--captions-menu-group {
+    display: flex;
+    flex-direction: column;
+    gap: px-to-rem(8px);
+    max-height: px-to-rem(200px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ilo-color-light-border-default) transparent;
+  }
+
+  &--captions-menu-item {
+    display: flex;
+    align-items: center;
+    gap: px-to-rem(8px);
+    padding: px-to-rem(2px) px-to-rem(12px);
+    font-size: px-to-rem(16px);
+    white-space: nowrap;
+    cursor: pointer;
+    outline-style: none;
+    flex-shrink: 0;
+
+    &[aria-checked="true"] #{$self}--captions-menu-radio {
+      background-color: var(--ilo-color-light-container-bg-subtle);
+      border: px-to-rem(5px) solid var(--ilo-color-light-container-bg-brand);
+
+      @media (forced-colors: active) {
+        background-color: highlight;
+      }
+    }
+
+    &[data-highlighted]:focus-visible #{$self}--captions-menu-radio {
+      @include video-focus-ring;
+      outline-color: var(--ilo-color-light-container-bg-brand);
+    }
+  }
+
+  &--captions-menu-radio {
+    width: px-to-rem(20px);
+    height: px-to-rem(20px);
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--ilo-color-light-container-bg-inactive);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border: 1px solid canvastext;
+      background-color: canvas;
+    }
+  }
+
+  // Volume
+  &--volume-popover {
+    --media-popover-side-offset: #{px-to-rem(6px)};
+    width: var(--ilo-video-control-size);
+    height: px-to-rem(138px);
+    padding-block: px-to-rem(12px);
+    background-color: var(--ilo-color-light-container-bg-subtle);
+
+    @media (forced-colors: active) {
+      outline: 1px solid canvastext;
+    }
+  }
+
+  &--volume-slider {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    outline-style: none;
+
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+  }
+
+  &--volume-slider-track {
+    width: px-to-rem(4px);
+    height: 100%;
+    background-color: var(--ilo-color-light-container-bg-inactive);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: canvas;
+      border: 1px solid canvastext;
+    }
+  }
+
+  &--volume-slider-fill {
+    height: var(--media-slider-fill, 0%);
+    width: 100%;
+    background-color: var(--ilo-color-light-action-hover);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  &--volume-slider-thumb {
+    width: px-to-rem(16px);
+    height: px-to-rem(16px);
+    border-radius: 50%;
+    background-color: var(--ilo-color-light-action-hover);
+    position: absolute;
+    bottom: var(--media-slider-fill, 0%);
+    left: 50%;
+    transform: translate(-50%, 50%);
+    outline-style: none;
+
+    &:focus-visible {
+      @include video-focus-ring;
+    }
+  }
+
+  &--volume-slider-fill,
+  &--volume-slider-thumb {
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: highlight;
+    }
+  }
+
+  // ======================================
+  // Error dialog
+  // ======================================
+  &--dialog-backdrop {
+    z-index: 40;
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    position: absolute;
+    inset: 0;
+
+    &:not([data-open]) {
+      display: none;
+    }
+  }
+
+  &--dialog {
+    z-index: 50;
+    max-height: calc(100% - #{px-to-rem(32px)});
+    width: calc(100% - #{px-to-rem(32px)});
+    max-width: px-to-rem(320px);
+    gap: px-to-rem(12px);
+    background-color: var(--ilo-color-light-container-bg-inverse);
+    color: var(--ilo-color-dark-text-subtle);
+    padding: px-to-rem(20px);
+    outline-style: none;
+    display: grid;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: auto;
+    transform: translate(-50%, -50%);
+
+    &:not([data-open]) {
+      display: none;
+    }
+  }
+
+  &--dialog-title {
+    font-size: px-to-rem(18px);
+    font-weight: 700;
+  }
+
+  // ======================================
+  // Screen reader announcements
+  // ======================================
+  &--status-announcer {
+    white-space: nowrap;
+    clip: rect(0, 0, 0, 0);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
   }
 }

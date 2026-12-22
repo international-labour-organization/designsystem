@@ -3,7 +3,6 @@ import gulp from "gulp";
 import gulpSass from "gulp-sass";
 import * as dartSass from "sass";
 import rename from "gulp-rename";
-import cleanCSS from "gulp-clean-css";
 import { deleteAsync } from "del";
 import cssnano from "cssnano";
 import postcss from "gulp-postcss";
@@ -51,26 +50,23 @@ gulp.task("create temp components", function () {
 gulp.task("compile components into css", function () {
   return gulp
     .src(`${COMPILABLE_COMPONENTS}/*.scss`)
-    .pipe(sass({ loadPaths: ["node_modules"] }).on("error", sass.logError))
-    .pipe(cleanCSS())
     .pipe(
-      rename(function (path) {
-        path.basename = path.basename.replace(/\.scss$/, "css");
-      })
+      sass({
+        loadPaths: ["node_modules"],
+        importers: [new dartSass.NodePackageImporter()],
+      }).on("error", sass.logError)
     )
-    .pipe(gulp.dest(COMPILED_COMPONENTS));
-});
-
-// Minify compiled css components
-gulp.task("minify css components", function () {
-  return gulp
-    .src(`${COMPILED_COMPONENTS}/*.css`)
     .pipe(
       postcss([
         cssnano({
           zindex: false,
         }),
       ])
+    )
+    .pipe(
+      rename(function (path) {
+        path.basename = path.basename.replace(/\.scss$/, "css");
+      })
     )
     .pipe(gulp.dest(COMPILED_COMPONENTS));
 });
@@ -84,9 +80,20 @@ gulp.task("bundle main css", function () {
   return gulp
     .src(`${SRC}/*.scss`)
     .pipe(sourcemaps.init()) // Initialize source maps
-    .pipe(sass({ loadPaths: ["node_modules"] }).on("error", sass.logError))
+    .pipe(
+      sass({
+        loadPaths: ["node_modules"],
+        importers: [new dartSass.NodePackageImporter()],
+      }).on("error", sass.logError)
+    )
     .pipe(sourcemaps.mapSources(relativeToSrc))
-    .pipe(cleanCSS())
+    .pipe(
+      postcss([
+        cssnano({
+          zindex: false,
+        }),
+      ])
+    )
     .pipe(
       rename(function (path) {
         path.basename = path.basename.replace(/\.scss$/, "css");
@@ -96,29 +103,13 @@ gulp.task("bundle main css", function () {
     .pipe(gulp.dest(BUILD));
 });
 
-// Minify compiled css files
-gulp.task("minify main css bundle", function () {
-  return gulp
-    .src(`${SRC}/*.css`)
-    .pipe(
-      postcss([
-        cssnano({
-          zindex: false,
-        }),
-      ])
-    )
-    .pipe(gulp.dest(BUILD));
-});
-
 gulp.task(
   "default",
   gulp.series(
     "create temp dir",
     "create temp components",
     "compile components into css",
-    "minify css components",
     "clean temp components",
-    "bundle main css",
-    "minify main css bundle"
+    "bundle main css"
   )
 );

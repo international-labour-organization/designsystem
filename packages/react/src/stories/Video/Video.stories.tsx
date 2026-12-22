@@ -1,88 +1,46 @@
-import { StoryFn, Meta } from "@storybook/react-vite";
-import {
-  Title,
-  Description,
-  Primary,
-  ArgTypes,
-  Subheading,
-} from "@storybook/addon-docs/blocks";
-import { Video } from "../../components/Video";
-import { VideoProps } from "../../components/Video/Video.props";
+import { Meta, StoryObj } from "@storybook/react-vite";
+import Video from "../../components/Video/Video";
 import * as videoArgs from "../../components/Video/Video.args";
 
-/**
- * Video Story
- *
- */
-const VideoMeta: Meta<typeof Video> = {
+const meta: Meta<typeof Video> = {
   title: "Components/Media/Video",
-  tags: ["autodocs"],
   component: Video,
+  tags: ["autodocs"],
   argTypes: {
+    type: {
+      control: "select",
+      options: ["file", "hls", "youtube"],
+    },
     theme: {
       control: "select",
       options: ["light", "dark"],
     },
-  },
-  parameters: {
-    docs: {
-      page: () => (
-        <>
-          <Title />
-          <Description>
-            The Video component displays a video, which can be either a media
-            file or an embed from a video hosting service like YouTube. It uses
-            [react-player](https://github.com/CookPete/react-player) under the
-            hood so look there for further documentation.
-          </Description>
-          <Primary />
-          <Subheading>Default props</Subheading>
-          <ArgTypes />
-        </>
-      ),
+    lang: {
+      control: "text",
     },
   },
 };
 
-export default VideoMeta;
+export default meta;
 
-/**
- * VideoTemplate
- *
- * create a Storybook template for this component
- *
- *@param (Object) args - props to be passed to the component
- */
-const VideoTemplate: StoryFn<VideoProps> = (args) => <Video {...args} />;
+type Story = StoryObj<typeof Video>;
 
-/**
- * Video File Instance
- *
- */
-export const VideoFileMedia: StoryFn<VideoProps> = VideoTemplate.bind({});
+export const VideoFileMedia: Story = {
+  name: "Media file",
+  args: videoArgs.videofile,
+};
 
-/**
- * Video File with Captions Instance
- *
- */
-export const VideoFileWithCaptions: StoryFn<VideoProps> = VideoTemplate.bind(
-  {}
-);
+export const VideoFileWithCaptions: Story = {
+  name: "Media with captions",
+  args: videoArgs.videofileWithCaptions,
+};
 
-/**
- * Video YouTube Instance
- *
- */
-export const VideoYTMedia: StoryFn<VideoProps> = VideoTemplate.bind({});
+export const HLS: Story = {
+  name: "HLS",
+  args: videoArgs.hls,
+};
 
-// enumerate the props for the video file option
-VideoFileMedia.args = videoArgs.videofile;
-VideoFileMedia.storyName = "Media file";
-
-// enumerate the props for the video file with captions option
-VideoFileWithCaptions.args = videoArgs.videofileWithCaptions;
-VideoFileWithCaptions.storyName = "Media with Captions";
-
-// enumerate the props for the video youtube option
-VideoYTMedia.args = videoArgs.videoyt;
-VideoYTMedia.storyName = "YouTube";
+export const YouTube: Story = {
+  name: "YouTube",
+  args: videoArgs.youtube,
+};
