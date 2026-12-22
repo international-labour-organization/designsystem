@@ -1,0 +1,13 @@
+{% embed "@components/meganav/meganav.twig" %}
+  {% block content %}
+    {% embed "@components/meganav/parts/bar.twig" with { logo: "none" } %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "./items.twig" %}
+          {% endblock %}
+        {% endembed %}
+      {% endblock %}
+    {% endembed %}
+  {% endblock %}
+{% endembed %}

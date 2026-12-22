@@ -1,0 +1,10 @@
+<form class="ilo--searchfield--form ilo--mega-nav-searchfield" action="{{ search.url }}">
+  {% include "@components/search/search.twig" with {
+    prefix: "ilo",
+    id: fieldId,
+    name: search.name|default("search"),
+    type: "search",
+    placeholder: search.placeholder,
+    labelPlacement: "top",
+  } only %}
+</form>

@@ -1,0 +1,87 @@
+meganav:
+  namespace: Components/Navigation
+  use: "@components/meganav/meganav.twig"
+  label: MegaNav
+  description: The root of the main navigation with mega menu panels. Embed it and compose the parts from ./parts inside its content block. The items and their panels are rendered on the server, the items that don't fit the bar move under "More" and the mobile drawer lists the same items on the client.
+  fields:
+    nav_id:
+      type: string
+      label: Id
+      description: Prefix of the ids of the toggles and panels, unique on the page
+      preview: "meganav"
+    branding:
+      type: object
+      label: Branding
+      description: The logo, its link and the tagline, read by the top, bar and drawer parts
+      required: true
+      preview:
+        href: "#"
+        label: "International Labour Organization"
+        logo:
+          main: "/images/logo_en_horizontal_white.svg"
+          mobile: "/images/logo_en_horizontal_white.svg"
+          drawer: "/images/logo_en_horizontal_blue.svg"
+        tag:
+          main: "Advancing social justice, promoting decent work"
+          sub: "ILO is a specialized agency of the United Nations"
+    widgets:
+      type: object
+      label: Widgets
+      description: The language toggle and the search field, read by the top, search and drawer parts
+      preview:
+        language:
+          label: "Language"
+          language: "English"
+          links:
+            - label: "Français"
+              url: "#fr"
+            - label: "Español"
+              url: "#es"
+        search:
+          placeholder: "Search for anything..."
+          url: "#search"
+    labels:
+      type: object
+      label: Labels
+      description: The strings of the navigation, the toggle label takes the item label as @label
+      preview:
+        nav: "Main"
+        more: "More"
+        menu: "Open navigation"
+        back: "Menu home"
+        close: "Close navigation"
+        drawer: "Navigation"
+        overview: "Overview"
+        search: "Search"
+        toggle: "@label submenu"
+  settings:
+    as:
+      type: select
+      label: Element
+      description: The element of the root
+      default: header
+      options:
+        header: header
+        div: div
+      preview: "header"
+    transparent:
+      type: boolean
+      label: Transparent
+      description: Without the backgrounds of the top area and the bar, for a header over an image. The text stays white, so what is behind it needs enough contrast
+      default: false
+      preview: false
+    hover_open:
+      type: number
+      label: Hover open delay
+      description: The delay in ms before a panel opens on hover
+      default: 100
+      preview: 100
+    hover_close:
+      type: number
+      label: Hover close delay
+      description: The delay in ms before a panel closes on hover
+      default: 300
+      preview: 300
+  variants:
+    default:
+      label: Default
