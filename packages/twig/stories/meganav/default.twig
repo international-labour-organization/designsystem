@@ -1,0 +1,17 @@
+{% embed "@components/meganav/meganav.twig" %}
+  {% block content %}
+    {% include "@components/meganav/parts/top.twig" %}
+    {% embed "@components/meganav/parts/bar.twig" %}
+      {% block content %}
+        {% embed "@components/meganav/parts/menu.twig" %}
+          {% block content %}
+            {% include "./items.twig" %}
+          {% endblock %}
+        {% endembed %}
+        {% include "@components/meganav/parts/search.twig" %}
+        {% include "@components/meganav/parts/burger.twig" %}
+      {% endblock %}
+    {% endembed %}
+    {% include "@components/meganav/parts/drawer.twig" %}
+  {% endblock %}
+{% endembed %}

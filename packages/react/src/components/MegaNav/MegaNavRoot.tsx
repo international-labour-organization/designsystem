@@ -10,7 +10,6 @@ import {
 
 import { useBreakpoint } from "../../hooks";
 import useIsomorphicLayoutEffect from "../../hooks/useIsomorphicLayoutEffect";
-import { prefix } from "../../utils";
 
 import { useIds } from "./internals/hooks/useIds";
 import { useOpenState } from "./internals/hooks/useOpenState";
@@ -148,7 +147,7 @@ const MegaNavRoot = forwardRef<HTMLElement, MegaNavRootProps>(
         <MegaNavStatusContext.Provider value={status}>
           <Element
             ref={rootRef}
-            className={classNames(`${prefix}--mega-nav`, className)}
+            className={classNames("ilo--mega-nav", className)}
           >
             {children}
           </Element>

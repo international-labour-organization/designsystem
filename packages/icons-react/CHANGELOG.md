@@ -1,5 +1,12 @@
 # @ilo-org/icons-react
 
+## 1.0.9
+
+### Patch Changes
+
+- Updated dependencies [2a22353]
+  - @ilo-org/icons@2.5.0
+
 ## 1.0.8
 
 ### Patch Changes

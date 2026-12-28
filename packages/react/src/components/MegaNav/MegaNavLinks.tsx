@@ -1,12 +1,10 @@
 import classNames from "classnames";
 import { useId, useMemo } from "react";
 
-import { prefix } from "../../utils";
-
 import { MegaNavLinksContext } from "./internals/utils/context";
 import { MegaNavLinksProps } from "./MegaNav.props";
 
-const baseClass = `${prefix}--mega-nav-links`;
+const baseClass = "ilo--mega-nav-links";
 
 const MegaNavLinks = ({ title, className, children }: MegaNavLinksProps) => {
   const group = useId();

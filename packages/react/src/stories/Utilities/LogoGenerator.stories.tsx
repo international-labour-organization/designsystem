@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import Logo from "../../components/Logo/Logo";
 // Import Design System components
@@ -11,7 +11,10 @@ import Form from "../../components/Form/Form";
 import Fieldset from "../../components/Fieldset/Fieldset";
 import Toggle from "../../components/Toggle/Toggle";
 
-import { toSvg, toPng } from "html-to-image";
+import { buildLogoSvg, download, svgToPng } from "./logoExport";
+
+// Vazirmatn, the display font for Arabic
+import "@ilo-org/fonts/font-css/fonts-ar.css";
 
 // Import all available logos from brand-assets
 import logo_ar_blue from "@ilo-org/brand-assets/logo_ar_horizontal_blue.svg";
@@ -93,16 +96,20 @@ const LogoGenerator = () => {
   const [size, setSize] = useState(400);
   const [language, setLanguage] = useState("en");
   const [color, setColor] = useState("blue");
+  const [arabicFontReady, setArabicFontReady] = useState(false);
   const logoRef = useRef<HTMLDivElement>(null);
 
-  // Fonts must be embedded so the subbrand text renders at the same width
-  // it has on-screen — otherwise the export uses fallback fonts whose wider
-  // glyphs spill past the figure's right edge and get clipped by the SVG viewBox.
-  const getHtmlToImageOptions = (baseOptions: any = {}) => ({
-    ...baseOptions,
-    backgroundColor: "transparent",
-    cacheBust: true,
-  });
+  // The Arabic logo sets its subbrand in Vazirmatn, which is only fetched
+  // once it's used. The logo is rendered again when the font arrives, because
+  // it fits the subbrand to the lockup with the font it has at that moment.
+  const isArabic = language === "ar";
+  useEffect(() => {
+    if (isArabic) {
+      document.fonts
+        .load("700 1em Vazirmatn")
+        .finally(() => setArabicFontReady(true));
+    }
+  }, [isArabic]);
 
   // Generate filename based on current settings
   const getFilename = (extension: string) => {
@@ -113,43 +120,39 @@ const LogoGenerator = () => {
     return `${parts.join("-")}.${extension}`;
   };
 
-  // Helper to handle the download logic for SVG
-  const downloadSvg = async () => {
-    if (logoRef.current) {
-      try {
-        // Ensure fonts are loaded before capturing
-        await document.fonts.ready;
+  // Builds a vector SVG of the logo as it's shown in the preview
+  const getSvg = () => {
+    const figure = logoRef.current?.querySelector("figure");
+    if (!figure) {
+      throw new Error("The logo preview is not rendered");
+    }
+    const label = languages.find((l) => l.value === language)?.label;
+    const tagline = hasSubbrand ? subbrand.trim() : "";
 
-        const dataUrl = await toSvg(logoRef.current, getHtmlToImageOptions({}));
-        const link = document.createElement("a");
-        link.download = getFilename("svg");
-        link.href = dataUrl;
-        link.click();
-      } catch (err) {
-        console.error("Failed to download SVG", err);
-      }
+    return buildLogoSvg(figure, {
+      // The preview only simulates black with a filter, the export is
+      // actually painted black
+      color: color === "black" ? "#000000" : undefined,
+      title: `ILO ${label} Logo${tagline ? `: ${tagline}` : ""}`,
+    });
+  };
+
+  const downloadSvg = async () => {
+    try {
+      const svg = await getSvg();
+      download(new Blob([svg], { type: "image/svg+xml" }), getFilename("svg"));
+    } catch (err) {
+      console.error("Failed to download SVG", err);
     }
   };
 
-  // Helper to handle the download logic for PNG
   const downloadPng = async () => {
-    if (logoRef.current) {
-      try {
-        await document.fonts.ready;
-
-        const dataUrl = await toPng(
-          logoRef.current,
-          getHtmlToImageOptions({
-            pixelRatio: 3, // Higher quality for PNG
-          })
-        );
-        const link = document.createElement("a");
-        link.download = getFilename("png");
-        link.href = dataUrl;
-        link.click();
-      } catch (err) {
-        console.error("Failed to download PNG", err);
-      }
+    try {
+      // Three times the size of the logo, for high density screens
+      const png = await svgToPng(await getSvg(), 3);
+      download(png, getFilename("png"));
+    } catch (err) {
+      console.error("Failed to download PNG", err);
     }
   };
 
@@ -279,6 +282,12 @@ const LogoGenerator = () => {
         >
           <div
             ref={logoRef}
+            // The design system switches the display font to Vazirmatn for
+            // Arabic. The other languages keep the default display fonts.
+            lang={isArabic ? "ar" : undefined}
+            // Arabic reads right to left, which puts the lockup to the left
+            // of the logo and aligns the subbrand to the right
+            dir={isArabic ? "rtl" : undefined}
             style={{
               backgroundColor: "transparent",
               display: "flex",
@@ -287,7 +296,8 @@ const LogoGenerator = () => {
             }}
           >
             <Logo
-              key={`logo-${!!subbrand}`}
+              // Fit the subbrand again when the logo or the font changes
+              key={`logo-${language}-${!!subbrand}-${arabicFontReady}`}
               alt={`ILO ${
                 languages.find((l) => l.value === language)?.label
               } Logo`}
@@ -317,6 +327,7 @@ const LogoGenerator = () => {
             <ul style='margin: 0; padding-left: 20px'>
               <li>SVG is ideal for high-quality printing and scaling.</li>
               <li>PNG is better for web and presentations but may differ slightly from the preview due to browser rasterization.</li>
+              <li>Subbrand text is converted to outlines, so the files look the same without the ILO fonts installed. Characters that aren't in those fonts, such as Chinese or Japanese, stay as live text in the SVG and depend on the fonts of the device that opens it.</li>
             </ul>
           "
         />

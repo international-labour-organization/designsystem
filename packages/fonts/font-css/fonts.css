@@ -1,114 +1,925 @@
-/* -------------------------- */
-/* -------- Overpass -------- */
-/* -------------------------- */
+/* Overpass and Noto Sans split by script, with symbols in separate files. See README */
 
-/* --- Overpass Medium --- */
-
+/* symbols */
 @font-face {
-  font-display: swap;
-  font-family: "Overpass";
-  font-style: normal;
-  font-weight: 500;
-  src: url("../assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-500.woff2")
-    format("woff2");
-}
-
-@font-face {
-  font-display: swap;
-  font-family: "Overpass";
-  font-style: italic;
-  font-weight: 500;
-  src: url("../assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-500italic.woff2")
-    format("woff2");
-}
-
-/* --- Overpass Light --- */
-
-@font-face {
-  font-display: swap;
   font-family: "Overpass";
   font-style: normal;
   font-weight: 300;
-  src: url("../assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-300.woff2")
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-symbols-300.woff2")
     format("woff2");
+  unicode-range:
+    U+02D8-02D9, U+02DB, U+060B, U+0E3F, U+17DB, U+2010, U+2015, U+2017, U+201B,
+    U+2021, U+2030, U+203C-203E, U+2052, U+2070-2071, U+2074-208E, U+2090-209C,
+    U+2105, U+2120-2121, U+212E, U+2150-215E, U+2189, U+2190, U+2192,
+    U+2194-2199, U+21A8, U+21B3-21BA, U+21DA-21E5, U+21EA, U+2202, U+2206,
+    U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265,
+    U+2302, U+2310, U+2317-2318, U+2320-2321, U+2325-2328, U+232B, U+23BD,
+    U+23CE-23CF, U+23FB, U+2407, U+2460-2468, U+24EA, U+24FF, U+25A0-25A1,
+    U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BA, U+25BC-25BD, U+25C0-25C1, U+25C4,
+    U+25C6-25C7, U+25CA-25CC, U+25CF, U+25D8-25D9, U+25E6, U+2620, U+263A-263C,
+    U+2640, U+2642, U+2660, U+2663, U+2665-2666, U+266A-266B, U+2776-277E,
+    U+27E8-27E9, U+2B1B-2B1C, U+2B24, U+2B98-2B9F, U+FDFC, U+1F310, U+1F3A9,
+    U+1F427;
 }
 
-/* --- Overpass Bold --- */
-
+/* symbols */
 @font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
   font-display: swap;
+  src: url("../assets/subsets/overpass-normal-symbols-500.woff2")
+    format("woff2");
+  unicode-range:
+    U+02D8-02D9, U+02DB, U+060B, U+0E3F, U+17DB, U+2010, U+2015, U+2017, U+201B,
+    U+2021, U+2030, U+203C-203E, U+2052, U+2070-2071, U+2074-208E, U+2090-209C,
+    U+2105, U+2120-2121, U+212E, U+2150-215E, U+2189, U+2190, U+2192,
+    U+2194-2199, U+21A8, U+21B3-21BA, U+21DA-21E5, U+21EA, U+2202, U+2206,
+    U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265,
+    U+2302, U+2310, U+2317-2318, U+2320-2321, U+2325-2328, U+232B, U+23BD,
+    U+23CE-23CF, U+23FB, U+2407, U+2460-2468, U+24EA, U+24FF, U+25A0-25A1,
+    U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BA, U+25BC-25BD, U+25C0-25C1, U+25C4,
+    U+25C6-25C7, U+25CA-25CC, U+25CF, U+25D8-25D9, U+25E6, U+2620, U+263A-263C,
+    U+2640, U+2642, U+2660, U+2663, U+2665-2666, U+266A-266B, U+2776-277E,
+    U+27E8-27E9, U+2B1B-2B1C, U+2B24, U+2B98-2B9F, U+FDFC, U+1F310, U+1F3A9,
+    U+1F427;
+}
+
+/* symbols */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-symbols-500.woff2")
+    format("woff2");
+  unicode-range:
+    U+02D8-02D9, U+02DB, U+060B, U+0E3F, U+17DB, U+2010, U+2015, U+2017, U+201B,
+    U+2021, U+2030, U+203C-203E, U+2052, U+2070-2071, U+2074-208E, U+2090-209C,
+    U+2105, U+2120-2121, U+212E, U+2150-215E, U+2189, U+2190, U+2192,
+    U+2194-2199, U+21A8, U+21B3-21BA, U+21DA-21E5, U+21EA, U+2202, U+2206,
+    U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265,
+    U+2302, U+2310, U+2317-2318, U+2320-2321, U+2325-2328, U+232B, U+23BD,
+    U+23CE-23CF, U+23FB, U+2407, U+2460-2468, U+24EA, U+24FF, U+25A0-25A1,
+    U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BA, U+25BC-25BD, U+25C0-25C1, U+25C4,
+    U+25C6-25C7, U+25CA-25CC, U+25CF, U+25D8-25D9, U+25E6, U+2620, U+263A-263C,
+    U+2640, U+2642, U+2660, U+2663, U+2665-2666, U+266A-266B, U+2776-277E,
+    U+27E8-27E9, U+2B1B-2B1C, U+2B24, U+2B98-2B9F, U+FDFC, U+1F310, U+1F3A9,
+    U+1F427;
+}
+
+/* symbols */
+@font-face {
   font-family: "Overpass";
   font-style: normal;
   font-weight: 700;
-  src: url("../assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-700.woff2")
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-symbols-700.woff2")
     format("woff2");
+  unicode-range:
+    U+02D8-02D9, U+02DB, U+060B, U+0E3F, U+17DB, U+2010, U+2015, U+2017, U+201B,
+    U+2021, U+2030, U+203C-203E, U+2052, U+2070-2071, U+2074-208E, U+2090-209C,
+    U+2105, U+2120-2121, U+212E, U+2150-215E, U+2189, U+2190, U+2192,
+    U+2194-2199, U+21A8, U+21B3-21BA, U+21DA-21E5, U+21EA, U+2202, U+2206,
+    U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265,
+    U+2302, U+2310, U+2317-2318, U+2320-2321, U+2325-2328, U+232B, U+23BD,
+    U+23CE-23CF, U+23FB, U+2407, U+2460-2468, U+24EA, U+24FF, U+25A0-25A1,
+    U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BA, U+25BC-25BD, U+25C0-25C1, U+25C4,
+    U+25C6-25C7, U+25CA-25CC, U+25CF, U+25D8-25D9, U+25E6, U+2620, U+263A-263C,
+    U+2640, U+2642, U+2660, U+2663, U+2665-2666, U+266A-266B, U+2776-277E,
+    U+27E8-27E9, U+2B1B-2B1C, U+2B24, U+2B98-2B9F, U+FDFC, U+1F310, U+1F3A9,
+    U+1F427;
 }
 
+/* symbols */
 @font-face {
-  font-display: swap;
   font-family: "Overpass";
   font-style: italic;
   font-weight: 700;
-  src: url("../assets/overpass-v13-cyrillic-ext_latin-ext_vietnamese-700italic.woff2")
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-symbols-700.woff2")
     format("woff2");
+  unicode-range:
+    U+02D8-02D9, U+02DB, U+060B, U+0E3F, U+17DB, U+2010, U+2015, U+2017, U+201B,
+    U+2021, U+2030, U+203C-203E, U+2052, U+2070-2071, U+2074-208E, U+2090-209C,
+    U+2105, U+2120-2121, U+212E, U+2150-215E, U+2189, U+2190, U+2192,
+    U+2194-2199, U+21A8, U+21B3-21BA, U+21DA-21E5, U+21EA, U+2202, U+2206,
+    U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265,
+    U+2302, U+2310, U+2317-2318, U+2320-2321, U+2325-2328, U+232B, U+23BD,
+    U+23CE-23CF, U+23FB, U+2407, U+2460-2468, U+24EA, U+24FF, U+25A0-25A1,
+    U+25AC, U+25B2-25B3, U+25B6-25B7, U+25BA, U+25BC-25BD, U+25C0-25C1, U+25C4,
+    U+25C6-25C7, U+25CA-25CC, U+25CF, U+25D8-25D9, U+25E6, U+2620, U+263A-263C,
+    U+2640, U+2642, U+2660, U+2663, U+2665-2666, U+266A-266B, U+2776-277E,
+    U+27E8-27E9, U+2B1B-2B1C, U+2B24, U+2B98-2B9F, U+FDFC, U+1F310, U+1F3A9,
+    U+1F427;
 }
 
-/* --------------------------- */
-/* -------- Noto Sans -------- */
-/* --------------------------- */
-
-/* --- Noto Sans Normal --- */
-
+/* symbols */
 @font-face {
   font-family: "Noto Sans";
-  src: url("../assets/NotoSans.eot");
-  src:
-    url("../assets/NotoSans.eot?#iefix") format("embedded-opentype"),
-    url("../assets/NotoSans.woff2") format("woff2"),
-    url("../assets/NotoSans.woff") format("woff"),
-    url("../assets/NotoSans.ttf") format("truetype");
-  font-weight: normal;
   font-style: normal;
+  font-weight: 400;
   font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-symbols-400.woff2")
+    format("woff2");
+  unicode-range:
+    U+02CD, U+02D8-02D9, U+02DB, U+2012, U+2015-2017, U+201B, U+201F, U+2021,
+    U+2030, U+2034, U+203C, U+203E, U+205E, U+2070, U+2074-2079, U+207F,
+    U+2090-2094, U+2105, U+2117, U+212E, U+214D, U+2153-2154, U+215B-215E,
+    U+2190-2195, U+21A8, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A,
+    U+221E-221F, U+2229, U+222B, U+2248, U+2260-2261, U+2264-2265, U+2302,
+    U+2310, U+2320-2321, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C,
+    U+2524, U+252C, U+2534, U+253C, U+2550-256C, U+2580, U+2584, U+2588, U+258C,
+    U+2590-2593, U+25A0-25A1, U+25AA-25AC, U+25B2, U+25BA, U+25BC, U+25C4,
+    U+25CA-25CB, U+25CF, U+25D8-25D9, U+25E6, U+263A-263C, U+2640, U+2642,
+    U+2660, U+2663, U+2665-2666, U+266A-266B, U+266F, U+2E17, U+A717-A71F,
+    U+FFFC;
 }
 
+/* symbols */
 @font-face {
   font-family: "Noto Sans";
-  src: url("../assets/NotoSans-Italic.eot");
-  src:
-    url("../assets/NotoSans-Italic.eot?#iefix") format("embedded-opentype"),
-    url("../assets/NotoSans-Italic.woff2") format("woff2"),
-    url("../assets/NotoSans-Italic.woff") format("woff"),
-    url("../assets/NotoSans-Italic.ttf") format("truetype");
-  font-weight: normal;
   font-style: italic;
+  font-weight: 400;
   font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-symbols-400.woff2")
+    format("woff2");
+  unicode-range:
+    U+02CD, U+02D8-02D9, U+02DB, U+2012, U+2015-2017, U+201B, U+201F, U+2021,
+    U+2030, U+2034, U+203C, U+203E, U+205E, U+2070, U+2074-2079, U+207F,
+    U+2090-2094, U+2105, U+2117, U+212E, U+214D, U+2153-2154, U+215B-215E,
+    U+2190-2195, U+21A8, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A,
+    U+221E-221F, U+2229, U+222B, U+2248, U+2260-2261, U+2264-2265, U+2302,
+    U+2310, U+2320-2321, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C,
+    U+2524, U+252C, U+2534, U+253C, U+2550-256C, U+2580, U+2584, U+2588, U+258C,
+    U+2590-2593, U+25A0-25A1, U+25AA-25AC, U+25B2, U+25BA, U+25BC, U+25C4,
+    U+25CA-25CB, U+25CF, U+25D8-25D9, U+25E6, U+263A-263C, U+2640, U+2642,
+    U+2660, U+2663, U+2665-2666, U+266A-266B, U+266F, U+2E17, U+A717-A71F,
+    U+FFFC;
 }
 
-/* --- Noto Sans 700 --- */
-
+/* symbols */
 @font-face {
   font-family: "Noto Sans";
-  src: url("../assets/NotoSans-Bold.eot");
-  src:
-    url("../assets/NotoSans-Bold.eot?#iefix") format("embedded-opentype"),
-    url("../assets/NotoSans-Bold.woff2") format("woff2"),
-    url("../assets/NotoSans-Bold.woff") format("woff"),
-    url("../assets/NotoSans-Bold.ttf") format("truetype");
-  font-weight: 700;
   font-style: normal;
+  font-weight: 700;
   font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-symbols-700.woff2")
+    format("woff2");
+  unicode-range:
+    U+02CD, U+02D8-02D9, U+02DB, U+2012, U+2015-2017, U+201B, U+201F, U+2021,
+    U+2030, U+2034, U+203C, U+203E, U+205E, U+2070, U+2074-2079, U+207F,
+    U+2090-2094, U+2105, U+2117, U+212E, U+214D, U+2153-2154, U+215B-215E,
+    U+2190-2195, U+21A8, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A,
+    U+221E-221F, U+2229, U+222B, U+2248, U+2260-2261, U+2264-2265, U+2302,
+    U+2310, U+2320-2321, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C,
+    U+2524, U+252C, U+2534, U+253C, U+2550-256C, U+2580, U+2584, U+2588, U+258C,
+    U+2590-2593, U+25A0-25A1, U+25AA-25AC, U+25B2, U+25BA, U+25BC, U+25C4,
+    U+25CA-25CB, U+25CF, U+25D8-25D9, U+25E6, U+263A-263C, U+2640, U+2642,
+    U+2660, U+2663, U+2665-2666, U+266A-266B, U+266F, U+2E17, U+A717-A71F,
+    U+FFFC;
 }
 
+/* symbols */
 @font-face {
   font-family: "Noto Sans";
-  src: url("../assets/NotoSans-BoldItalic.eot");
-  src:
-    url("../assets/NotoSans-BoldItalic.eot?#iefix") format("embedded-opentype"),
-    url("../assets/NotoSans-BoldItalic.woff2") format("woff2"),
-    url("../assets/NotoSans-BoldItalic.woff") format("woff"),
-    url("../assets/NotoSans-BoldItalic.ttf") format("truetype");
-  font-weight: 700;
   font-style: italic;
+  font-weight: 700;
   font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-symbols-700.woff2")
+    format("woff2");
+  unicode-range:
+    U+02CD, U+02D8-02D9, U+02DB, U+2012, U+2015-2017, U+201B, U+201F, U+2021,
+    U+2030, U+2034, U+203C, U+203E, U+205E, U+2070, U+2074-2079, U+207F,
+    U+2090-2094, U+2105, U+2117, U+212E, U+214D, U+2153-2154, U+215B-215E,
+    U+2190-2195, U+21A8, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A,
+    U+221E-221F, U+2229, U+222B, U+2248, U+2260-2261, U+2264-2265, U+2302,
+    U+2310, U+2320-2321, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C,
+    U+2524, U+252C, U+2534, U+253C, U+2550-256C, U+2580, U+2584, U+2588, U+258C,
+    U+2590-2593, U+25A0-25A1, U+25AA-25AC, U+25B2, U+25BA, U+25BC, U+25C4,
+    U+25CA-25CB, U+25CF, U+25D8-25D9, U+25E6, U+263A-263C, U+2640, U+2642,
+    U+2660, U+2663, U+2665-2666, U+266A-266B, U+266F, U+2E17, U+A717-A71F,
+    U+FFFC;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* devanagari */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-devanagari.woff2")
+    format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0,
+    U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+/* greek-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+/* greek */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-greek.woff2") format("woff2");
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-vietnamese.woff2")
+    format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* devanagari */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-devanagari.woff2")
+    format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0,
+    U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+/* greek-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+/* greek */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-greek.woff2") format("woff2");
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-vietnamese.woff2")
+    format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* devanagari */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-devanagari.woff2")
+    format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0,
+    U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+/* greek-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+/* greek */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-greek.woff2") format("woff2");
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-vietnamese.woff2")
+    format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* devanagari */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-devanagari.woff2")
+    format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0,
+    U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+/* greek-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+
+/* greek */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-greek.woff2") format("woff2");
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-vietnamese.woff2")
+    format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("../assets/subsets/noto-sans-normal-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Overpass";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic-ext.woff2")
+    format("woff2");
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* vietnamese */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+}
+
+/* latin-ext */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* latin */
+@font-face {
+  font-family: "Overpass";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/subsets/overpass-normal-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }

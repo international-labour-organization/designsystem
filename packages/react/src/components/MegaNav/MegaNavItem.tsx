@@ -2,7 +2,6 @@ import classNames from "classnames";
 import { useId, useMemo, useRef } from "react";
 
 import useIsomorphicLayoutEffect from "../../hooks/useIsomorphicLayoutEffect";
-import { prefix } from "../../utils";
 
 import {
   MegaNavCollectedGroup,
@@ -19,7 +18,7 @@ import {
 } from "./internals/utils/context";
 import { MegaNavItemProps } from "./MegaNav.props";
 
-const baseClass = `${prefix}--mega-nav`;
+const baseClass = "ilo--mega-nav";
 
 const MegaNavItem = ({
   id,
