@@ -73,3 +73,11 @@ jobs:
           name: twig-cypress-screenshots
           path: packages/twig/cypress/screenshots
           if-no-files-found: ignore
+
+      - name: Upload videos
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: twig-cypress-videos
+          path: packages/twig/cypress/videos
+          if-no-files-found: ignore
