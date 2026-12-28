@@ -53,7 +53,8 @@ export const IconOnly: StoryObj<ButtonProps> = {
   render: Template,
   args: {
     children: "Icon Only Button",
-    icon: { name: "close", only: true },
+    icon: { name: "close" },
+    icononly: true,
   },
 };
 
