@@ -48,11 +48,10 @@ describe("Video", () => {
       });
   });
 
-  it("renders, plays and pauses a YouTube video", () => {
+  it("renders a YouTube video", () => {
     cy.visitPreview("video", fixture.youtube);
     cy.get(".ilo--video").as("video");
 
-    // Render
     cy.get("@video").within(() => {
       cy.get("video-player")
         .should("have.attr", "poster", fixture.youtube.poster.src)
@@ -76,24 +75,6 @@ describe("Video", () => {
     cy.get("@video").find(".ilo--video--controls-start").should("be.visible");
     cy.get("@video").find(".ilo--video--controls-bar").should("not.be.visible");
 
-    // Play
-    cy.get("@video").find(".ilo--video--button__large").click();
-    cy.get("@video")
-      .find("youtube-video")
-      .should(($el) => {
-        expect($el[0].paused).to.equal(false);
-        expect($el[0].currentTime).to.be.greaterThan(0);
-      });
-    cy.get("@video")
-      .find(".ilo--video--controls")
-      .should("have.attr", "data-started");
-
-    // Pause
-    cy.get("@video").find(".ilo--video--button__play").click({ force: true });
-    cy.get("@video")
-      .find("youtube-video")
-      .should(($el) => {
-        expect($el[0].paused).to.equal(true);
-      });
+    // Playback is not tested since YouTube blocks CI as a suspected bot.
   });
 });
