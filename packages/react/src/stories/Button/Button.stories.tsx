@@ -13,6 +13,38 @@ const meta: Meta<ButtonProps> = {
       },
     },
   },
+  args: {
+    size: "large",
+    type: "primary",
+    iconPosition: "left",
+    icononly: false,
+    disabled: false,
+    submit: false,
+  },
+  argTypes: {
+    size: {
+      options: ["small", "medium", "large"],
+      control: { type: "select" },
+    },
+    type: {
+      options: ["primary", "secondary", "tertiary", "alert"],
+      control: { type: "select" },
+    },
+    iconPosition: {
+      options: ["left", "right"],
+      control: { type: "select" },
+    },
+    icononly: {
+      control: { type: "boolean" },
+    },
+    disabled: {
+      description: "Specify if the button is disabled",
+      control: { type: "boolean" },
+    },
+    submit: {
+      control: { type: "boolean" },
+    },
+  },
 };
 const Template: StoryFn = (args: ButtonProps) => {
   return <Button {...args} />;
@@ -36,7 +68,7 @@ export const Secondary: StoryObj<ButtonProps> = {
 export const Small: StoryObj<ButtonProps> = {
   render: Template,
   args: {
-    children: "Large Button",
+    children: "Small Button",
     size: "small",
   },
 };
@@ -53,7 +85,8 @@ export const IconOnly: StoryObj<ButtonProps> = {
   render: Template,
   args: {
     children: "Icon Only Button",
-    icon: { name: "close", only: true },
+    icon: { name: "close" },
+    icononly: true,
   },
 };
 
