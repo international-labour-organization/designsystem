@@ -51,7 +51,8 @@
   }
 
   &__large {
-    padding: spacing(3) spacing(6);
+    // Bump top padding to align contents correctly
+    padding: spacing(4) spacing(6) spacing(3) spacing(6);
     height: px-to-rem(52px);
     @include typography("heading-4");
 
@@ -61,7 +62,7 @@
   }
 
   &__medium {
-    padding: spacing(2) spacing(5);
+    padding: spacing(3) spacing(5) spacing(2) spacing(5);
     height: px-to-rem(44px);
     @include typography("highlight-medium-bold");
 
@@ -71,7 +72,7 @@
   }
 
   &__small {
-    padding: spacing(1) spacing(4);
+    padding: spacing(2) spacing(4) spacing(1) spacing(4);
     height: px-to-rem(32px);
     @include typography("highlight-small-bold");
 
