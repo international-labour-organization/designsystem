@@ -1,6 +1,8 @@
 {# blockquote.twig #}
 
-<blockquote class="{{prefix}}--blockquote">
+{% set theme = theme|default("light") %}
+
+<blockquote class="{{prefix}}--blockquote {{prefix}}--blockquote__theme__{{theme}}">
   <p>{{ quote }}</p>
   <cite>{{ cite }}</cite>
 </blockquote>

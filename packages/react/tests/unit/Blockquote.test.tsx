@@ -44,4 +44,16 @@ describe("Blockquote", () => {
       "none"
     );
   });
+
+  it("should apply the dark theme", () => {
+    render(
+      <Blockquote quote={fixture.quote} cite={fixture.cite} theme="dark" />
+    );
+    const blockquote = screen.getByText(fixture.quote).closest("blockquote");
+
+    expect(blockquote).toHaveClass(
+      "ilo--blockquote",
+      "ilo--blockquote__theme__dark"
+    );
+  });
 });

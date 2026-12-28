@@ -17,8 +17,8 @@
 
 @mixin image-caption-dark-styles {
   figcaption {
-    color: var(--ilo-color-light-text-inverse);
-    border-inline-color: var(--ilo-color-dark-border-subtle);
+    color: var(--ilo-color-dark-text-default);
+    border-inline-color: var(--ilo-color-light-border-subtle);
   }
 }
 

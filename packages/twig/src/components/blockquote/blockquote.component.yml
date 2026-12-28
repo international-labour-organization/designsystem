@@ -14,4 +14,16 @@ blockquote:
       label: Citation
       description: The source or author of the quote.
       preview: ILO Director-General Gilbert F. Houngbo
+  settings:
+    theme:
+      type: select
+      label: Theme
+      description: The theme of the blockquote. Use dark on dark backgrounds.
+      options:
+        light: Light
+        dark: Dark
+      preview: "light"
+  variants:
+    default:
+      label: Default
   visibility: storybook

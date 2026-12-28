@@ -9,30 +9,6 @@
   --ilo-richtext-link-color: var(--ilo-color-light-text-accent);
   --ilo-richtext-link-visited-color: var(--ilo-color-light-text-accent);
 
-  &__theme__light {
-    --ilo-richtext-color: var(--ilo-color-light-text-brand);
-    --ilo-richtext-hr-color: var(--ilo-color-dark-text-subtle);
-    --ilo-richtext-link-color: var(--ilo-color-light-text-accent);
-    --ilo-richtext-link-visited-color: var(--ilo-color-light-text-accent);
-
-    a {
-      @include linkstyles("light");
-    }
-  }
-
-  &__theme__dark {
-    --ilo-richtext-color: var(--ilo-color-light-text-inverse);
-    --ilo-richtext-hr-color: var(--ilo-color-dark-text-subtle);
-    --ilo-richtext-link-color: var(--ilo-color-dark-text-brand);
-    --ilo-richtext-link-visited-color: var(--ilo-color-dark-text-brand);
-
-    a {
-      @include linkstyles("dark");
-    }
-
-    @include image-caption-dark-styles;
-  }
-
   color: var(--ilo-richtext-color);
 
   & > * {
@@ -182,5 +158,38 @@
     p {
       @include typography("body-large");
     }
+  }
+
+  &__theme__light {
+    --ilo-richtext-color: var(--ilo-color-light-text-brand);
+    --ilo-richtext-hr-color: var(--ilo-color-dark-text-subtle);
+    --ilo-richtext-link-color: var(--ilo-color-light-text-accent);
+    --ilo-richtext-link-visited-color: var(--ilo-color-light-text-accent);
+
+    a {
+      @include linkstyles("light");
+    }
+
+    blockquote {
+      @include blockquote-light;
+    }
+  }
+
+  &__theme__dark {
+    --ilo-richtext-color: var(--ilo-color-light-text-inverse);
+    --ilo-richtext-hr-color: var(--ilo-color-dark-text-subtle);
+    --ilo-richtext-link-color: var(--ilo-color-dark-text-brand);
+    --ilo-richtext-link-visited-color: var(--ilo-color-dark-text-brand);
+
+    a {
+      @include linkstyles("dark");
+    }
+
+    blockquote {
+      @include blockquote-dark;
+    }
+
+    @include image-caption-dark-styles;
+    @include invincible-list(var(--ilo-color-dark-icon-accent));
   }
 }
