@@ -20,7 +20,7 @@
 
     &__dark {
       color: var(--ilo-color-light-text-inverse);
-      @include invincible-list(var(--ilo-color-light-icon-inverse));
+      @include invincible-list(var(--ilo-color-dark-icon-accent));
     }
   }
 
