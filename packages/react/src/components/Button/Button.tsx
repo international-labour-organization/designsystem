@@ -31,7 +31,7 @@ export type ButtonProps = Omit<
   size?: SizeTypes;
 
   /**
-   * Types of the button: `primary`, `secondary`, `tertiary`, `ghost`
+   * Types of the button: `primary`, `secondary`, `tertiary`, `alert`
    */
   type?: ButtonTypes;
 
