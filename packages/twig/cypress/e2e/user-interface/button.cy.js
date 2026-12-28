@@ -45,9 +45,14 @@ describe("Button Component", () => {
   it("should render with only an icon if the icononly property is set", () => {
     if (fixture.settings.icononly) {
       cy.get("@button").should("have.class", "ilo--button--icon--only");
-      cy.get("@button").find(".link__label").should("not.exist");
+      // The label stays in the DOM for assistive tech but is visually hidden
+      cy.get("@button")
+        .find(".ilo--button--label")
+        .should("have.css", "position", "absolute")
+        .and("have.css", "width", "1px")
+        .and("have.css", "height", "1px");
     } else {
-      cy.get("@button").find(".link__label").should("exist");
+      cy.get("@button").find(".ilo--button--label").should("be.visible");
     }
   });
 

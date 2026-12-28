@@ -21,7 +21,7 @@
   border-radius: var(--ilo-border-md);
   text-decoration: none;
 
-  [class*="__label"] {
+  &--label {
     white-space: nowrap;
   }
 
@@ -44,7 +44,7 @@
         bottom: 0 !important;
       }
 
-      .button__label {
+      .#{$prefix}--button--label {
         @include isVisuallyHidden();
       }
     }

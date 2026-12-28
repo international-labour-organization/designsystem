@@ -109,7 +109,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
     if (link) {
       const iconElement = icon && <Icon {...icon} />;
       const labelElement = (
-        <span className="button__label">{children || link.label}</span>
+        <span className={`${baseClass}--label`}>{children || link.label}</span>
       );
 
       return (
@@ -147,7 +147,7 @@ const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
         type={submit ? "submit" : "button"}
       >
         {icon && <Icon {...icon} />}
-        <span className="button__label">{children}</span>
+        <span className={`${baseClass}--label`}>{children}</span>
       </button>
     );
   }
