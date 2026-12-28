@@ -4,4 +4,4 @@
 "@ilo-org/twig": patch
 ---
 
-Image: updated dark theme colors to match the design
+**Image:** updated dark theme colors to match the design

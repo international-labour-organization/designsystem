@@ -15,7 +15,7 @@ export interface BlockquoteProps {
   cite: string;
 
   /**
-   * The theme of the blockquote. Use `dark` on dark backgrounds.
+   * The theme of the blockquote. Can be "light" or "dark".
    */
   theme?: ThemeTypes;
 }

@@ -4,4 +4,4 @@
 "@ilo-org/twig": patch
 ---
 
-List: updated dark theme unordered list bullet color to match design
+**List:** updated dark theme unordered list bullet color to match design

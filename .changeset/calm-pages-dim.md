@@ -4,4 +4,4 @@
 "@ilo-org/twig": patch
 ---
 
-RichText: added dark theme styles for blockquotes
+**RichText:** added dark theme styles for blockquotes
