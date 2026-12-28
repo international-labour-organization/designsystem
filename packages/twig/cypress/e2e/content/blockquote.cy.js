@@ -22,6 +22,15 @@ describe("Blockquote", () => {
       .and("contain", fixture.cite);
   });
 
+  it("should apply the dark theme", () => {
+    const fields = encodeURI(JSON.stringify({ ...fixture, theme: "dark" }));
+    cy.visit(`/pattern-preview?id=blockquote&fields=${fields}`);
+    cy.get(".ilo--blockquote").should(
+      "have.class",
+      "ilo--blockquote__theme__dark"
+    );
+  });
+
   it("should show opening quote marks", () => {
     cy.get("@blockquote").then(($el) => {
       const before = window.getComputedStyle($el[0], "::before");

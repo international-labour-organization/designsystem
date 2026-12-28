@@ -4,17 +4,17 @@
 
 /**
  * This mixin is also used in _richtext.scss component to style blockquotes.
+ * Use the mixins below to add the colors
  */
 @mixin blockquote {
   // Layout & background
-  background-color: var(--ilo-color-light-container-bg-subtle);
   background-position: right top;
   background-repeat: no-repeat;
   background-size: px-to-rem(72px) px-to-rem(40px);
   display: block;
   width: fit-content;
   position: relative;
-  border-bottom: px-to-rem(3px) solid var(--ilo-color-light-border-default);
+  border-bottom: px-to-rem(3px) solid;
   @include cornercut(72px, 40px);
 
   // Typography & spacing
@@ -23,7 +23,6 @@
 
   p {
     @include typography("blockquote", true);
-    color: var(--ilo-color-light-text-accent);
     padding: 0 spacing(12) 0 0;
     margin-bottom: spacing(6);
     position: relative;
@@ -37,12 +36,11 @@
       width: px-to-rem(26.5px);
       height: px-to-rem(20px);
       transform: scaleX(-1);
-      @include icon("quote", var(--ilo-color-light-icon-accent));
+      @include icon("quote", null);
     }
   }
 
   cite {
-    color: var(--ilo-color-light-text-subtle);
     font-weight: 400;
     font-size: var(--ilo-font-size-sm);
     line-height: 135%;
@@ -58,7 +56,7 @@
     left: 0;
     width: px-to-rem(53px);
     height: px-to-rem(40px);
-    @include icon("quote", var(--ilo-color-light-icon-accent));
+    @include icon("quote", null);
   }
 
   @include breakpoint("md") {
@@ -111,6 +109,62 @@
   }
 }
 
+/**
+ * Light theme colors, use with the base mixin above
+ */
+@mixin blockquote-light {
+  background-color: var(--ilo-color-light-container-bg-subtle);
+  border-bottom-color: var(--ilo-color-light-border-default);
+
+  p {
+    color: var(--ilo-color-light-text-accent);
+
+    &:after {
+      background-color: var(--ilo-color-light-icon-accent);
+    }
+  }
+
+  cite {
+    color: var(--ilo-color-light-text-subtle);
+  }
+
+  &:before {
+    background-color: var(--ilo-color-light-icon-accent);
+  }
+}
+
+/**
+ * Dark theme colors, use with the base mixin above
+ */
+@mixin blockquote-dark {
+  background-color: var(--ilo-color-dark-container-bg-subtle);
+  border-bottom-color: var(--ilo-color-dark-border-default);
+
+  p {
+    color: var(--ilo-color-dark-text-accent);
+
+    &:after {
+      background-color: var(--ilo-color-dark-icon-accent);
+    }
+  }
+
+  cite {
+    color: var(--ilo-color-dark-text-default);
+  }
+
+  &:before {
+    background-color: var(--ilo-color-dark-icon-accent);
+  }
+}
+
 .ilo--blockquote {
   @include blockquote;
+
+  &__theme__light {
+    @include blockquote-light;
+  }
+
+  &__theme__dark {
+    @include blockquote-dark;
+  }
 }

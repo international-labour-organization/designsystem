@@ -20,6 +20,10 @@ const BlockquoteMeta: Meta<typeof Blockquote> = {
         type: { summary: "string" },
       },
     },
+    theme: {
+      control: "select",
+      options: ["light", "dark"],
+    },
   },
   parameters: {
     docs: {
