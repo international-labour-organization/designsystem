@@ -1,4 +1,4 @@
-import { forwardRef, Suspense, useImperativeHandle, useRef } from "react";
+import { forwardRef, Suspense, useImperativeHandle } from "react";
 import classNames from "classnames";
 import {
   CaptionsButton,
