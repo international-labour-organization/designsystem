@@ -78,9 +78,6 @@ const Video = forwardRef<PlayerStore, VideoProps>(
     { src, type = "file", className, caption, theme, poster, tracks, lang },
     ref
   ) => {
-    // The player inherits its language from this element's ancestors.
-    const langRootRef = useRef<HTMLDivElement>(null);
-
     const videoClasses = classNames(className, {
       [baseClass]: true,
       [`${baseClass}__theme__${theme}`]: theme,
@@ -99,8 +96,8 @@ const Video = forwardRef<PlayerStore, VideoProps>(
 
     return (
       <figure className={videoClasses}>
-        <div className={`${baseClass}--wrapper`} ref={langRootRef}>
-          <I18nProvider locale={lang} langRootRef={langRootRef}>
+        <div className={`${baseClass}--wrapper`}>
+          <I18nProvider locale={lang}>
             <Player poster={poster?.src}>
               <PlayerHandle ref={ref} />
               <div
