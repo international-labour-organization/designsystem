@@ -8,6 +8,7 @@ import {
 } from "react";
 import { DynamicHeading } from "../DynamicHeading/DynamicHeading";
 import { CardSize, EventDate, HeadingTypes, ThemeTypes } from "../../types";
+import { Picture, PictureProps } from "../Picture";
 import { Icon } from "../Icon";
 
 export type DetailCardProps = {
@@ -67,9 +68,9 @@ export type DetailCardProps = {
   linkComponent?: ElementType;
 
   /**
-   * Specify the image for the card
+   * The image data for the card.
    */
-  image?: string;
+  image?: PictureProps;
 
   /**
    * Specify if the card is a video
@@ -125,19 +126,18 @@ const DetailCard = forwardRef<HTMLDivElement, DetailCardProps>(
       <span className={`${baseClass}--link--text`}>{title}</span>
     );
 
+    const pictureClasses = classNames(
+      `${baseClass}--picture`,
+      image?.className
+    );
+
     return (
       <div className={cardClasses} ref={ref}>
         {link && Link}
         <div className={`${baseClass}--wrap`}>
           {image && (
             <div className={`${baseClass}--image--wrapper`}>
-              <picture>
-                <img
-                  className={`${baseClass}--picture`}
-                  src={image}
-                  alt={title}
-                />
-              </picture>
+              <Picture {...image} className={pictureClasses} />
             </div>
           )}
           <div className={`${baseClass}--content`}>

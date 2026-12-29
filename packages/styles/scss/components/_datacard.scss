@@ -163,7 +163,9 @@
         max-width: 200px;
       }
 
-      #{$self}--picture {
+      // The class is on the img in Twig and on the picture element in React.
+      #{$self}--picture:is(img),
+      #{$self}--picture img {
         max-width: 100%;
         width: 100%;
       }

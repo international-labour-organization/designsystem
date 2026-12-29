@@ -44,7 +44,7 @@ export const Default: StoryObj<MultiLinkCardProps> = {
     size: "standard",
     alignment: "left",
     link: "https://www.ilo.org/",
-    image: "/hero.jpg",
+    image: { url: "/hero.jpg", alt: "A worker grinding metal in a factory" },
     linklist: {
       linkgroup: [
         {

@@ -35,7 +35,10 @@ export const Default: StoryObj<DetailCardProps> = {
     details: "20 September 2022 | Geneva",
     theme: "light",
     link: "https://www.ilo.org/",
-    image: "medium.jpg",
+    image: {
+      url: "medium.jpg",
+      alt: "Two workers wearing hard hats and safety vests",
+    },
     intro:
       "A toxic combination of mutually-reinforcing crises – inflation, debt, food and fuel price rises, geopolitical tensions and conflict, climate change – are threatening to increase poverty, inequality and discrimination worldwide.",
     size: "narrow",

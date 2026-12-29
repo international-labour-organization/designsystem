@@ -7,7 +7,7 @@ const defaultProps = {
   eyebrow: "Test",
   details: "30 October 2025 | Testland",
   link: "https://www.example.com",
-  image: "test.jpg",
+  image: { url: "test.jpg", alt: "A test image" },
   intro: "Tests are a vital yet often neglected part of software development.",
   titleLevel: "h2" as const,
 };
@@ -29,9 +29,9 @@ describe("DetailCard", () => {
     const link = screen.getByRole("link", { name: defaultProps.title });
     expect(link).toHaveAttribute("href", defaultProps.link);
 
-    const image = screen.getByRole("img", { name: defaultProps.title });
+    const image = screen.getByRole("img", { name: defaultProps.image.alt });
     expect(image).toBeVisible();
-    expect(image).toHaveAttribute("src", defaultProps.image);
+    expect(image).toHaveAttribute("src", defaultProps.image.url);
 
     const intro = screen.getByText(defaultProps.intro);
     expect(intro).toBeVisible();

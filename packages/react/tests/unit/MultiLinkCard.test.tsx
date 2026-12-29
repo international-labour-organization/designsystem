@@ -10,7 +10,7 @@ const defaultProps = {
   size: "standard" as const,
   alignment: "left" as const,
   link: "https://www.ilo.org/",
-  image: "/hero.jpg",
+  image: { url: "/hero.jpg", alt: "A test image" },
   linklist: {
     linkgroup: [
       {
@@ -54,8 +54,8 @@ describe("MultiLinkCard Component", () => {
     render(<MultiLinkCard {...defaultProps} />);
     const images = screen.getAllByRole("img");
     for (const image of images) {
-      expect(image).toHaveAttribute("src", defaultProps.image);
-      expect(image).toHaveAttribute("alt", defaultProps.title);
+      expect(image).toHaveAttribute("src", defaultProps.image.url);
+      expect(image).toHaveAttribute("alt", defaultProps.image.alt);
     }
   });
 

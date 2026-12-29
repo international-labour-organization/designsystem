@@ -41,7 +41,10 @@ $link-hover-selectors: ".ilo--card--link:hover, .ilo--card--link:focus, .ilo--ca
       opacity: 0.4;
     }
 
-    #{$self}--picture {
+    // The class is on the img in Twig and on the picture element in React.
+    // The filter has to be on the img
+    #{$self}--picture:is(img),
+    #{$self}--picture img {
       filter: saturate(0);
     }
   }

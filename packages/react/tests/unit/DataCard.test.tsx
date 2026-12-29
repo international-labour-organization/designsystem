@@ -5,7 +5,7 @@ import { DataCard, DataCardProps } from "../../src/components/Cards/DataCard";
 const defaultProps: DataCardProps = {
   eyebrow: "Flagship report",
   size: "narrow",
-  image: "/publication.jpg",
+  image: { url: "/publication.jpg", alt: "A test image" },
   dataset: {
     content: {
       items: [
@@ -107,6 +107,7 @@ describe("DataCard Component", () => {
     const image = screen.getByRole("img");
     expect(image).toBeInTheDocument();
     expect(image).toHaveAttribute("src", "/publication.jpg");
+    expect(image).toHaveAttribute("alt", "A test image");
   });
 
   it("renders CTA items correctly", () => {

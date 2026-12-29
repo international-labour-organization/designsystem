@@ -3,6 +3,7 @@ import classNames from "classnames";
 
 import { LinkList, LinkListProps } from "../LinkList";
 import { DynamicHeading } from "../DynamicHeading/DynamicHeading";
+import { Picture, PictureProps } from "../Picture";
 import { CardAlignment, CardSize, HeadingTypes } from "../../types";
 
 export type MultiLinkCardProps = {
@@ -49,9 +50,9 @@ export type MultiLinkCardProps = {
   linklist?: LinkListProps;
 
   /**
-   * The image to show in the card
+   * The image data for the card.
    */
-  image?: string;
+  image?: PictureProps;
 
   /**
    * Specify an optional className to be added to your TextCard.
@@ -97,6 +98,11 @@ const MultiLinkCard = forwardRef<HTMLDivElement, MultiLinkCardProps>(
       }
     );
 
+    const pictureClasses = classNames(
+      `${baseClass}--picture`,
+      image?.className
+    );
+
     return (
       <div className={cardClasses} ref={ref}>
         {link && (
@@ -107,13 +113,7 @@ const MultiLinkCard = forwardRef<HTMLDivElement, MultiLinkCardProps>(
         <div className={`${baseClass}--wrap`}>
           {image && (
             <div className={`${baseClass}--image--wrapper`}>
-              <picture>
-                <img
-                  src={image}
-                  alt={title}
-                  className={`${baseClass}--picture`}
-                />
-              </picture>
+              <Picture {...image} className={pictureClasses} />
             </div>
           )}
           <div className={`${baseClass}--content`}>
@@ -126,13 +126,7 @@ const MultiLinkCard = forwardRef<HTMLDivElement, MultiLinkCardProps>(
             </DynamicHeading>
             {image && (
               <div className={`${baseClass}--image--wrapper`}>
-                <picture>
-                  <img
-                    src={image}
-                    alt={title}
-                    className={`${baseClass}--picture`}
-                  />
-                </picture>
+                <Picture {...image} className={pictureClasses} />
               </div>
             )}
             {intro &&

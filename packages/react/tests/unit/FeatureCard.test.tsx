@@ -10,7 +10,7 @@ const defaultProps = {
     unix: "1759227495",
   },
   link: "https://www.example.com/",
-  image: "/test.jpg",
+  image: { url: "/test.jpg", alt: "A test image" },
   size: "narrow",
   isVideo: false,
   linklist: {
@@ -45,9 +45,9 @@ describe("FeatureCard", () => {
     const link = screen.getByRole("link", { name: defaultProps.title });
     expect(link).toHaveAttribute("href", defaultProps.link);
 
-    const image = screen.getByRole("img", { name: defaultProps.title });
+    const image = screen.getByRole("img", { name: defaultProps.image.alt });
     expect(image).toBeVisible();
-    expect(image).toHaveAttribute("src", defaultProps.image);
+    expect(image).toHaveAttribute("src", defaultProps.image.url);
 
     const linklistItem = screen.getByRole("link", { name: "Read More" });
     expect(linklistItem).toBeVisible();

@@ -38,7 +38,10 @@ export const Default: StoryObj<FeatureCardProps> = {
     },
     theme: "light",
     link: "https://www.ilo.org/",
-    image: "/large.jpg",
+    image: {
+      url: "/large.jpg",
+      alt: "Two workers wearing hard hats and safety vests",
+    },
     size: "narrow",
     isVideo: false,
     linklist: {

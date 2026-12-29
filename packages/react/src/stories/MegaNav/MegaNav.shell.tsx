@@ -40,7 +40,7 @@ const ShellItems = (
             eyebrow="Next livestream"
             title="World Employment and Social Outlook: Trends"
             details="Geneva | 10:00 CET"
-            image="/ilo-live-screenshot.jpg"
+            image={{ url: "/ilo-live-screenshot.jpg" }}
             link="#weso"
             size="narrow"
             isVideo

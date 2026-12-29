@@ -3,6 +3,7 @@ import { forwardRef, Fragment, ReactNode } from "react";
 
 import { Link, LinkProps } from "../Link";
 import { CardSize, ThemeTypes } from "../../types";
+import { Picture, PictureProps } from "../Picture";
 import { Button } from "../Button";
 
 export type DataCardProps = {
@@ -22,9 +23,9 @@ export type DataCardProps = {
   size?: Omit<CardSize, "standard">;
 
   /**
-   * The image to show in the card
+   * The image data for the card.
    */
-  image?: string;
+  image?: PictureProps;
 
   /**
    * Array of Content (label, copy), Files object (optional headline, array of items with label and url) and Links object (optional headline, array of items with label and url)
@@ -96,6 +97,11 @@ const DataCard = forwardRef<HTMLDivElement, DataCardProps>(
       [`${baseClass}--content__default`]: !image && !dataset?.links,
     });
 
+    const pictureClasses = classNames(
+      `${baseClass}--picture`,
+      image?.className
+    );
+
     return (
       <div className={cardClasses} ref={ref}>
         <div className={`${baseClass}--wrap`}>
@@ -109,13 +115,7 @@ const DataCard = forwardRef<HTMLDivElement, DataCardProps>(
                   <div className={`${baseClass}--eyebrow`}>{eyebrow}</div>
                 )}
                 <div className={`${baseClass}--image`}>
-                  <picture>
-                    <img
-                      className={`${baseClass}--picture`}
-                      src={image}
-                      alt={eyebrow}
-                    />
-                  </picture>
+                  <Picture {...image} className={pictureClasses} />
                 </div>
               </div>
             )}

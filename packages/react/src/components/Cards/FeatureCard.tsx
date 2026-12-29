@@ -3,6 +3,7 @@ import classNames from "classnames";
 
 import { LinkList, LinkListProps } from "../LinkList";
 import { DynamicHeading } from "../DynamicHeading/DynamicHeading";
+import { Picture, PictureProps } from "../Picture";
 import { CardSize, EventDate, HeadingTypes, ThemeTypes } from "../../types";
 
 export type FeatureCardProps = {
@@ -49,9 +50,9 @@ export type FeatureCardProps = {
   linklist?: LinkListProps;
 
   /**
-   * The image to show in the card
+   * The image data for the card.
    */
-  image?: string;
+  image?: PictureProps;
 
   /**
    * Specify an optional className to be added to your TextCard.
@@ -90,6 +91,11 @@ const FeatureCard = forwardRef<HTMLDivElement, FeatureCardProps>(
       }
     );
 
+    const pictureClasses = classNames(
+      `${baseClass}--picture`,
+      image?.className
+    );
+
     return (
       <div className={cardClasses} ref={ref}>
         {link && (
@@ -100,13 +106,7 @@ const FeatureCard = forwardRef<HTMLDivElement, FeatureCardProps>(
         <div className={`${baseClass}--wrap`}>
           {image && (
             <div className={`${baseClass}--image--wrapper`}>
-              <picture>
-                <img
-                  src={image}
-                  alt={title}
-                  className={`${baseClass}--picture`}
-                />
-              </picture>
+              <Picture {...image} className={pictureClasses} />
             </div>
           )}
           <div className={`${baseClass}--content`}>

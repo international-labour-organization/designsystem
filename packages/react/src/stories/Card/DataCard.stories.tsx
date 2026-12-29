@@ -29,7 +29,10 @@ export const Default: StoryObj<DataCardProps> = {
   args: {
     eyebrow: "Flagship report",
     size: "narrow",
-    image: "/publication.jpg",
+    image: {
+      url: "/publication.jpg",
+      alt: "Cover of the report The value of essential work",
+    },
     dataset: {
       content: {
         items: [
@@ -141,7 +144,10 @@ export const TwoColumns: StoryObj<DataCardProps> = {
     eyebrow: "Flagship report",
     size: "wide",
     columns: "two",
-    image: "/publication.jpg",
+    image: {
+      url: "/publication.jpg",
+      alt: "Cover of the report The value of essential work",
+    },
     dataset: {
       content: {
         items: [
