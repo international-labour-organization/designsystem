@@ -61,7 +61,23 @@ jobs:
 
       # Note: This takes a while to start after the image is pulled
       - name: Run theme container
-        run: docker run -d --name theme -p 8082:80 -v "${{ github.workspace }}"/packages/twig/dist/components:/opt/drupal/modules/ilo_base_theme_companion/dist/components -v "${{ github.workspace }}"/packages/twig/dist/styles/index.css:/opt/drupal/modules/ilo_base_theme_companion/dist/css/index.css ghcr.io/international-labour-organization/ilo_base_theme:1.x
+        run: docker compose -f packages/twig/docker-compose.yml up -d
 
       - name: Test
         run: pnpm test:all
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: twig-cypress-screenshots
+          path: packages/twig/cypress/screenshots
+          if-no-files-found: ignore
+
+      - name: Upload videos
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: twig-cypress-videos
+          path: packages/twig/cypress/videos
+          if-no-files-found: ignore

@@ -14,9 +14,7 @@ const Meta = {
   ...story.meta,
 };
 
-const [Default, Captioned, Hls] = story.stories;
+const [Default, Captioned, YouTube] = story.stories;
 
 export default Meta;
-export { Default, Captioned, Hls };
-
-Hls.storyName = "Streaming Video (HLS)";
+export { Default, Captioned, YouTube };

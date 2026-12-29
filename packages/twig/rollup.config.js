@@ -11,6 +11,8 @@ const behaviorBuildConfigs = behaviorFiles.map((behaviorFile) => ({
   output: {
     dir: "dist",
     format: "iife",
+    // Some dependencies (e.g. @videojs/html) lazy-load chunks, which IIFE can't split out.
+    inlineDynamicImports: true,
     entryFileNames: (chunkInfo) => {
       const componentFolder = chunkInfo.facadeModuleId?.match(
         /(.*)\/(.*)\/(.*).behavior.js$/

@@ -2,47 +2,48 @@ video:
   namespace: Components/Media
   use: "@components/video/video.twig"
   label: Video
-  description: A component for displaying a video, source from either a server or YouTube.
+  description: A component for displaying a video, sourced from a video file or YouTube, built on Video.js web components.
   fields:
-    alt:
+    src:
       type: string
-      label: Alt
-      description: alt text for the image
+      label: Source
+      description: The video file URL, or the YouTube URL or video id when `type` is `youtube`.
       required: true
-      preview: "The ILO logo animates into view"
+      preview: "/images/video-example.mp4"
+    poster:
+      type: object
+      label: Poster
+      description: The poster image shown before playback, with `src` and `alt`.
+      preview:
+        src: "/images/media-file-poster.jpg"
+        alt: "The ILO logo on a blue background"
     caption:
       type: string
       label: Caption
-      description: string
+      description: The caption shown below the video.
       preview: "The ILO brings together governments, employers and workers to set labour standards and promote decent work."
-    url:
+    tracks:
       type: object
-      label: URL
-      description: The image url(s), and at which breakpoint each should be displayed.
-      required: true
-      preview:
-        - breakpoint: 0
-          src: "/images/media-file-poster.jpg"
-        - breakpoint: 800
-          src: "/images/media-file-poster.jpg"
-        - breakpoint: 1200
-          src: "/images/media-file-poster.jpg"
-        - breakpoint: 1440
-          src: "/images/media-file-poster.jpg"
-    video:
-      type: object
-      label: Video
-      description: video player settings
-      required: true
-      preview:
-        controls:
-          fullscreen: "Fullscreen"
-          play: "Play"
-          pause: "Pause"
-          volume: "Volume"
-        src: "/images/video-example.mp4"
-        tracks: null
+      label: Tracks
+      description: Optional closed-caption tracks, each with `src`, `srclang`, `label`, and optional `kind` (captions or subtitles) and `default`. Ignored for YouTube; captions come from YouTube itself.
+      preview: null
+    lang:
+      type: string
+      label: Language
+      description: BCP 47 language tag for the player's labels (e.g. "fr"). Omit to inherit the nearest ancestor `lang` attribute, falling back to English.
+    className:
+      type: string
+      label: Class name
+      description: An optional class added to the component's root element.
   settings:
+    type:
+      type: select
+      label: Type
+      description: The kind of source `src` points to, either a video file URL (default) or a YouTube URL or video id.
+      options:
+        file: file
+        youtube: youtube
+      preview: "file"
     theme:
       type: select
       label: Theme
@@ -53,97 +54,27 @@ video:
       preview: "light"
   variants:
     default:
-      label: Default
+      label: Media file
     captioned:
-      label: "With captions"
-      description: "A server-sourced video with closed-caption (subtitle) tracks the viewer can switch between using the CC button."
+      label: Media with captions
       fields:
-        video:
-          controls:
-            fullscreen: "Fullscreen"
-            play: "Play"
-            pause: "Pause"
-            volume: "Volume"
-            chooseSubtitlesText: "Choose subtitles"
-            noCaptionsText: "None"
-          src: "/images/video-example.mp4"
-          tracks:
-            - src: "/video-example.en.vtt"
-              srclang: "en"
-              label: "English"
-              kind: "captions"
-              default: true
-            - src: "/video-example.es.vtt"
-              srclang: "es"
-              label: "Spanish"
-              kind: "captions"
-    hls:
-      label: "Streaming Video (HLS)"
-      description: "An adaptive HLS stream. Point `video.src` at an `.m3u8` playlist and set `vjsType` to `application/x-mpegURL` so the player picks its HLS engine."
+        tracks:
+          - src: "/video-example.en.vtt"
+            srclang: "en"
+            label: "English"
+            kind: "captions"
+            default: true
+          - src: "/video-example.es.vtt"
+            srclang: "es"
+            label: "Spanish"
+            kind: "captions"
+    youtube:
+      label: YouTube
+      settings:
+        type: "youtube"
       fields:
-        alt: ""
-        caption: ""
-        url:
-          - breakpoint: 0
-            src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/poster.jpg"
-        video:
-          controls:
-            fullscreen: "Fullscreen"
-            play: "Play"
-            pause: "Pause"
-            volume: "Volume"
-          src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/master.m3u8"
-          tracks:
-            - src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/captions/en.vtt"
-              srclang: "en"
-              label: "English"
-              kind: "captions"
-              default: true
-        vjsType: "application/x-mpegURL"
-
-youtube_video:
-  namespace: Components/Media
-  use: "@components/video/video.twig"
-  label: Youtube Video
-  description: A component for displaying a video, source from YouTube.
-  fields:
-    alt:
-      type: string
-      label: Alt
-      description: alt text for the image
-      required: true
-      preview: "The ILO logo animates into view"
-    caption:
-      type: string
-      label: Caption
-      description: string
-      preview: "The ILO brings together governments, employers and workers to set labour standards and promote decent work."
-    video:
-      type: object
-      label: Video
-      description: video player settings
-      required: true
-      preview:
-        controls:
-          fullscreen: "Fullscreen"
-          play: "Play"
-          pause: "Pause"
-          volume: "Volume"
-        src: "https://www.youtube.com/watch?v=55xQTgUJqhQ&ab_channel=InternationalLabourOrganization"
-        tracks: null
-    vjsType:
-      type: string
-      label: Source Type
-      description: The source type of video, required for youtube embedded videos
-      required: false
-      preview: "video/youtube"
-  settings:
-    theme:
-      type: select
-      label: Theme
-      description: The theme to be used for the Video component.
-      options:
-        light: light
-        dark: dark
-      preview: "light"
-  visibility: storybook
+        src: "https://youtu.be/X72_A4_6zjU"
+        caption: "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez"
+        poster:
+          src: "/images/youtube-video-poster.avif"
+          alt: "An smiling woman with gray hair holds a bowl full of corn in front of her home."

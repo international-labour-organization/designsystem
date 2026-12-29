@@ -8,14 +8,8 @@ export const videofile: VideoProps = {
     src: "/media-file-poster.jpg",
     alt: "The ILO logo on a blue background",
   },
-  controls: {
-    fullscreen: "Fullscreen",
-    play: "Play",
-    pause: "Pause",
-    volume: "Volume",
-  },
   src: "/video-example.mp4",
-  youtube: false,
+  type: "file",
   theme: "light",
 };
 
@@ -26,14 +20,6 @@ export const videofileWithCaptions: VideoProps = {
   poster: {
     src: "/media-file-poster.jpg",
     alt: "The ILO logo on a blue background",
-  },
-  controls: {
-    fullscreen: "Fullscreen",
-    play: "Play",
-    pause: "Pause",
-    volume: "Volume",
-    chooseSubtitlesText: "Choose subtitles",
-    noCaptionsText: "None",
   },
   tracks: [
     {
@@ -51,11 +37,31 @@ export const videofileWithCaptions: VideoProps = {
     },
   ],
   src: "/video-example.mp4",
-  youtube: false,
+  type: "file",
   theme: "light",
 };
 
-export const videoyt: VideoProps = {
+export const hls: VideoProps = {
+  className: "image",
+  poster: {
+    src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/poster.jpg",
+    alt: "",
+  },
+  tracks: [
+    {
+      src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/captions/en.vtt",
+      srclang: "en",
+      label: "English",
+      kind: "captions",
+      default: true,
+    },
+  ],
+  src: "https://storylab.fra1.cdn.digitaloceanspaces.com/videos/systemic-change/kailash/master.m3u8",
+  type: "hls",
+  theme: "light",
+};
+
+export const youtube: VideoProps = {
   caption:
     "Indigenous entrepreneur Celestina Ábalos runs a tourism business in the UNESCO World Heritage site of Quebrada de Humahuaca in northern Argentina. ©ILO/Ivar Velasquez",
   className: "image",
@@ -63,14 +69,8 @@ export const videoyt: VideoProps = {
     src: "/youtube-video-poster.avif",
     alt: "An smiling woman with gray hair holds a bowl full of corn in front of her home.",
   },
-  controls: {
-    fullscreen: "Fullscreen",
-    play: "Play",
-    pause: "Pause",
-    volume: "Volume",
-  },
   src: "https://youtu.be/X72_A4_6zjU",
-  youtube: true,
+  type: "youtube",
   theme: "light",
 };
 
@@ -80,7 +80,8 @@ export const videoyt: VideoProps = {
 const videoArgs = {
   videofile,
   videofileWithCaptions,
-  videoyt,
+  hls,
+  youtube,
 };
 
 export default videoArgs;

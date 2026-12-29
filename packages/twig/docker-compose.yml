@@ -7,3 +7,4 @@ services:
         volumes:
             - ./dist/components:/opt/drupal/modules/ilo_base_theme_companion/dist/components/
             - ./dist/styles/index.css:/opt/drupal/modules/ilo_base_theme_companion/dist/css/index.css
+            - ./public:/opt/drupal/modules/ilo_base_theme_companion/public
