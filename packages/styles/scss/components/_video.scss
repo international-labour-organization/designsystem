@@ -68,7 +68,7 @@
     overflow: hidden;
     container: media-root / inline-size;
 
-    // CSS variable used by hls-video for caption track vertical offset.
+    // Vertical offset of the captions.
     --media-caption-track-y: calc(-1 * var(--ilo-video-caption-margin));
 
     // Raise captions above the control bar when it's visible
@@ -78,9 +78,14 @@
       );
     }
 
-    // CSS variable only works for hls-video, use this to target standard video captions as well
     video::-webkit-media-text-track-container {
       translate: 0 var(--media-caption-track-y);
+    }
+
+    // HLS captions use the player's font instead of the browser's.
+    #{$self}--hls::-webkit-media-text-track-container {
+      font-family: inherit;
+      scale: 0.98;
     }
 
     &:fullscreen {
@@ -97,7 +102,9 @@
       height: 100% !important;
     }
 
-    youtube-video {
+    // Twig renders a custom element, React renders the iframe directly.
+    youtube-video,
+    iframe {
       display: block;
       width: 100%;
       height: 100%;
@@ -133,7 +140,9 @@
     height: var(--ilo-video-control-size);
     background-color: var(--ilo-color-light-container-bg-inverse);
     color: var(--ilo-color-light-icon-disabled);
+    border: 0;
     border-radius: 0;
+    font: inherit;
     outline-style: none;
     cursor: pointer;
     flex-shrink: 0;
@@ -657,6 +666,7 @@
   }
 
   &--dialog-title {
+    font-family: inherit;
     font-size: px-to-rem(18px);
     font-weight: 700;
   }

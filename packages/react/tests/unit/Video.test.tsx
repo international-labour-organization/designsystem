@@ -1,3 +1,4 @@
+import { createRef } from "react";
 import { render, waitFor } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { Video } from "../../src/components/Video";
@@ -6,10 +7,9 @@ import videoArgs from "../../src/components/Video/Video.args";
 const getPlayer = (container: HTMLElement) => ({
   figure: container.querySelector("figure"),
   video: container.querySelector("video"),
-  hls: container.querySelector("hlsjs-video"),
-  youtube: container.querySelector("youtube-video"),
-  player: container.querySelector("video-player"),
-  i18n: container.querySelector("media-i18n"),
+  youtube: container.querySelector("iframe"),
+  player: container.querySelector(".ilo--video--player"),
+  poster: container.querySelector(".ilo--video--poster-image"),
   caption: container.querySelector("figcaption"),
   tracks: container.querySelectorAll("track"),
 });
@@ -18,17 +18,16 @@ describe("Video", () => {
   describe("source types", () => {
     it("renders correctly with defaults", () => {
       const { container } = render(<Video src="/video-example.mp4" />);
-      const { video, hls, youtube, player, i18n, caption, tracks } =
+      const { video, youtube, player, poster, caption, tracks } =
         getPlayer(container);
 
       expect(video).toBeInTheDocument();
       expect(video).toHaveAttribute("src", "/video-example.mp4");
-      expect(hls).not.toBeInTheDocument();
       expect(youtube).not.toBeInTheDocument();
       expect(caption).not.toBeInTheDocument();
-      expect(player).not.toHaveAttribute("poster");
+      expect(poster).not.toHaveAttribute("src");
       expect(tracks).toHaveLength(0);
-      expect(i18n).not.toHaveAttribute("lang");
+      expect(player).not.toHaveAttribute("lang");
     });
 
     it("renders the optional props", () => {
@@ -49,17 +48,17 @@ describe("Video", () => {
           ]}
         />
       );
-      const { figure, player, i18n, caption, tracks } = getPlayer(container);
+      const { figure, player, poster, caption, tracks } = getPlayer(container);
 
       expect(figure).toHaveClass(
         "ilo--video",
         "custom-class",
         "ilo--video__theme__dark"
       );
-      expect(i18n).toHaveAttribute("lang", "fr");
+      expect(player).toHaveAttribute("lang", "fr");
       expect(caption).toHaveTextContent("A video caption");
       expect(caption).toHaveClass("ilo--video--caption");
-      expect(player).toHaveAttribute("poster", "/poster.jpg");
+      expect(poster).toHaveAttribute("src", "/poster.jpg");
       expect(tracks).toHaveLength(1);
       expect(tracks[0]).toHaveAttribute("src", "/video-example.en.vtt");
       expect(tracks[0]).toHaveAttribute("srclang", "en");
@@ -69,13 +68,12 @@ describe("Video", () => {
 
     it("renders a native video element for a media file", () => {
       const { container } = render(<Video {...videoArgs.videofile} />);
-      const { video, hls, youtube } = getPlayer(container);
+      const { video, youtube } = getPlayer(container);
 
       expect(video).toBeInTheDocument();
       expect(video).toHaveAttribute("src", videoArgs.videofile.src);
       expect(video).toHaveAttribute("playsinline");
       expect(video).toHaveAttribute("preload", "auto");
-      expect(hls).not.toBeInTheDocument();
       expect(youtube).not.toBeInTheDocument();
     });
 
@@ -89,38 +87,44 @@ describe("Video", () => {
       expect(video?.querySelectorAll("track")).toHaveLength(2);
     });
 
-    it("renders an hlsjs-video element for an HLS source", async () => {
+    it("renders a video element with tracks for an HLS source", async () => {
       const { container } = render(<Video {...videoArgs.hls} />);
-      // The hlsjs-video element is code split and only rendered after load.
+      // The HLS player is code split and only rendered after load.
       await waitFor(() =>
-        expect(container.querySelector("hlsjs-video")).toBeInTheDocument()
+        expect(container.querySelector("video")).toBeInTheDocument()
       );
-      const { video, hls, youtube } = getPlayer(container);
+      const { video, youtube } = getPlayer(container);
 
-      expect(hls).toBeInTheDocument();
-      expect(hls).toHaveAttribute("src", videoArgs.hls.src);
-      expect(hls).toHaveAttribute("crossorigin", "anonymous");
-      expect(hls).toHaveAttribute("playsinline");
-      expect(hls).toHaveAttribute("preload", "metadata");
-      expect(hls?.querySelectorAll("track")).toHaveLength(1);
-      expect(video).not.toBeInTheDocument();
+      expect(video).toHaveClass("ilo--video--hls");
+      expect(video).toHaveAttribute("crossorigin", "anonymous");
+      expect(video).toHaveAttribute("playsinline");
+      expect(video?.querySelectorAll("track")).toHaveLength(1);
       expect(youtube).not.toBeInTheDocument();
     });
 
-    it("renders a youtube-video element for a YouTube source", async () => {
+    it("renders a YouTube embed for a YouTube source", async () => {
       const { container } = render(<Video {...videoArgs.youtube} />);
-      // The youtube-video element is code split and only rendered after load.
+      // The YouTube player is code split and only rendered after load.
       await waitFor(() =>
-        expect(container.querySelector("youtube-video")).toBeInTheDocument()
+        expect(container.querySelector("iframe")).toBeInTheDocument()
       );
-      const { video, hls, youtube } = getPlayer(container);
+      const { video, youtube } = getPlayer(container);
 
-      expect(youtube).toBeInTheDocument();
-      expect(youtube).toHaveAttribute("src", videoArgs.youtube.src);
-      expect(youtube).toHaveAttribute("playsinline", "true");
-      expect(youtube).toHaveAttribute("preload", "metadata");
+      expect(youtube?.getAttribute("src")).toMatch(
+        /^https:\/\/www\.youtube(-nocookie)?\.com\/embed\/X72_A4_6zjU/
+      );
       expect(video).not.toBeInTheDocument();
-      expect(hls).not.toBeInTheDocument();
     });
+  });
+
+  it("forwards the player store to the ref", () => {
+    const ref = createRef();
+    const { unmount } = render(<Video ref={ref} src="/video-example.mp4" />);
+
+    expect(ref.current).toHaveProperty("play", expect.any(Function));
+    expect(ref.current).toHaveProperty("paused", true);
+
+    unmount();
+    expect(ref.current).toBeNull();
   });
 });

@@ -8,6 +8,9 @@
     "declaration": false,
     "declarationDir": null,
     "jsx": "react-jsx",
-    "paths": { "@ilo-org/react": ["./lib/types/index.d.ts"] }
+    "paths": {
+      "@ilo-org/react": ["./lib/types/index.d.ts"],
+      "@videojs/react": ["./src/components/Video/videojs-react.d.ts"]
+    }
   }
 }

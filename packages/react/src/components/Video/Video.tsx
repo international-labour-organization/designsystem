@@ -1,96 +1,85 @@
-import { forwardRef, useId } from "react";
+import { forwardRef, Suspense, useImperativeHandle, useRef } from "react";
 import classNames from "classnames";
+import {
+  CaptionsButton,
+  CaptionsRadioGroup,
+  Container,
+  Controls,
+  createPlayer,
+  ErrorDialog,
+  FullscreenButton,
+  Gesture,
+  Hotkey,
+  I18nProvider,
+  Menu,
+  MuteButton,
+  PlayButton,
+  Poster,
+  StatusAnnouncer,
+  Text,
+  Time,
+  TimeSlider,
+  VolumePopover,
+  VolumeSlider,
+} from "@videojs/react";
+import { Video as FileVideo, videoFeatures } from "@videojs/react/video";
+import {
+  ClosedCaptions24,
+  Fullscreen24,
+  Pause24,
+  Reduce24,
+  SoundOff24,
+  SoundOn24,
+  TriangleRight24,
+} from "@ilo-org/icons-react";
 import { VideoProps } from "./Video.props";
 import {
   gestures,
   hotkeys,
+  LazyHlsVideo,
+  LazyYouTubeVideo,
   registerVideoI18n,
-  registerVideoIcons,
-  useMediaElement,
 } from "./utils";
 
-// Import Video.js web components
-import "@videojs/html/i18n";
-import "@videojs/html/video/player";
-import "@videojs/html/ui/container";
-import "@videojs/html/ui/poster";
-import "@videojs/html/ui/error-dialog";
-import "@videojs/html/ui/dialog-backdrop";
-import "@videojs/html/ui/dialog-popup";
-import "@videojs/html/ui/dialog-title";
-import "@videojs/html/ui/dialog-description";
-import "@videojs/html/ui/dialog-close";
-import "@videojs/html/ui/controls";
-import "@videojs/html/ui/controls-content";
-import "@videojs/html/ui/controls-group";
-import "@videojs/html/ui/play-button";
-import "@videojs/html/ui/time";
-import "@videojs/html/ui/time-slider";
-import "@videojs/html/ui/slider-track";
-import "@videojs/html/ui/slider-buffer";
-import "@videojs/html/ui/slider-fill";
-import "@videojs/html/ui/slider-thumb";
-import "@videojs/html/ui/slider-preview";
-import "@videojs/html/ui/slider-value";
-import "@videojs/html/ui/captions-button";
-import "@videojs/html/ui/menu";
-import "@videojs/html/ui/menu-content";
-import "@videojs/html/ui/menu-radio-item";
-import "@videojs/html/ui/captions-radio-group";
-import "@videojs/html/ui/mute-button";
-import "@videojs/html/ui/volume-popover";
-import "@videojs/html/ui/volume-slider";
-import "@videojs/html/ui/fullscreen-button";
-import "@videojs/html/ui/hotkey";
-import "@videojs/html/ui/gesture";
-import "@videojs/html/ui/status-announcer";
-
-registerVideoIcons();
 registerVideoI18n();
 
-// Note: React 18 sets `className` on custom elements as a literal `classname`
-// attribute, so the Video.js elements below use `class` instead.
-const baseClass = "ilo--video";
+const { Player, usePlayer } = createPlayer({
+  features: videoFeatures,
+  displayName: "VideoPlayer",
+});
 
-/**
- * The captions radio group clones this for each subtitle option and writes the
- * track's name into the `data-part="label"` element. Setting it as innerHTML puts
- * it in the template's content; JSX children would render as ordinary nodes.
- */
-const captionsItemTemplate = {
-  __html: `
-    <media-menu-radio-item class="${baseClass}--captions-menu-item">
-      <span class="${baseClass}--captions-menu-radio" aria-hidden="true"></span>
-      <span data-part="label" class="${baseClass}--captions-menu-label"></span>
-    </media-menu-radio-item>
-  `,
-};
+const baseClass = "ilo--video";
 
 /**
  * TODO: Use types from the Video.js after upgrading to TypeScript 5+
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type VideoPlayerElement = HTMLElement & { store: any };
+type PlayerStore = any;
 
 /**
- * The forwarded ref points to the `<video-player>` element; use its `store` to
- * control the player (e.g. `ref.current?.store.play()`).
- * https://videojs.org/docs/framework/html/reference/api/player-store
+ * Forwards the player's store to the ref. Has to be a component of its own since
+ * the store is only available inside `Player`.
  */
-const Video = forwardRef<VideoPlayerElement, VideoProps>(
+const PlayerHandle = forwardRef<PlayerStore>((_, ref) => {
+  const store = usePlayer();
+  useImperativeHandle(ref, () => store, [store]);
+  return null;
+});
+
+PlayerHandle.displayName = "PlayerHandle";
+
+/**
+ * The forwarded ref is the player's store; use it to control the player
+ * (e.g. `ref.current?.play()`).
+ * https://videojs.org/docs/framework/react/reference/api/player-store
+ */
+const Video = forwardRef<PlayerStore, VideoProps>(
   (
     { src, type = "file", className, caption, theme, poster, tracks, lang },
     ref
   ) => {
-    // Popups are linked to their trigger buttons by id, so each player needs its own.
-    const id = useId();
-    // VideoJS popups doesn't work with special characters in the id so strip them
-    const popupId = `ilo-video-popup-${id.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-    const captionsMenuId = `${popupId}-captions`;
-    const volumePopoverId = `${popupId}-volume`;
-
-    // HLS and YouTube elements are loaded on demand, only for players that use them.
-    const mediaReady = useMediaElement(type);
+    // The player inherits its language from this element's ancestors.
+    const langRootRef = useRef<HTMLDivElement>(null);
 
     const videoClasses = classNames(className, {
       [baseClass]: true,
@@ -110,237 +99,262 @@ const Video = forwardRef<VideoPlayerElement, VideoProps>(
 
     return (
       <figure className={videoClasses}>
-        <div className={`${baseClass}--wrapper`}>
-          <media-i18n lang={lang}>
-            <video-player
-              ref={ref}
-              poster={poster?.src}
-              style={{ display: "block", width: "100%", aspectRatio: "16 / 9" }}
-            >
-              <media-container class={`${baseClass}--player`}>
-                {type === "youtube" && mediaReady && (
-                  <youtube-video
-                    src={src}
-                    playsinline="true"
-                    preload="metadata"
-                  />
-                )}
-                {type === "hls" && mediaReady && (
-                  // Without `crossorigin`, browsers block text tracks from other origins.
-                  <hlsjs-video
-                    crossorigin="anonymous"
-                    src={src}
-                    playsinline=""
-                    preload="metadata"
-                  >
-                    {trackElements}
-                  </hlsjs-video>
-                )}
-                {type === "file" && (
-                  <video src={src} playsInline preload="auto">
-                    {trackElements}
-                  </video>
-                )}
-
-                <media-poster class={`${baseClass}--poster`}>
-                  <img
-                    alt=""
-                    decoding="async"
-                    className={`${baseClass}--poster-image`}
-                  />
-                </media-poster>
-
-                <media-error-dialog>
-                  <media-dialog-backdrop
-                    class={`${baseClass}--dialog-backdrop`}
-                  />
-                  <media-dialog-popup class={`${baseClass}--dialog`}>
-                    <media-dialog-title class={`${baseClass}--dialog-title`} />
-                    <media-dialog-description
-                      class={`${baseClass}--dialog-description`}
-                    />
-                    <media-dialog-close
-                      class={`${baseClass}--button ${baseClass}--button__dialog-close`}
-                    />
-                  </media-dialog-popup>
-                </media-error-dialog>
-
-                <media-controls>
-                  <media-controls-content class={`${baseClass}--controls`}>
-                    {/* Initial and ended state */}
-                    <media-controls-group
-                      class={`${baseClass}--controls-start`}
-                    >
-                      <media-play-button
-                        class={`${baseClass}--button ${baseClass}--button__large`}
-                      >
-                        <media-icon
-                          family="ilo"
-                          name="play"
-                          class={`${baseClass}--icon ${baseClass}--icon__large`}
-                        />
-                      </media-play-button>
-                      <media-time
-                        type="duration"
-                        class={`${baseClass}--duration`}
+        <div className={`${baseClass}--wrapper`} ref={langRootRef}>
+          <I18nProvider locale={lang} langRootRef={langRootRef}>
+            <Player poster={poster?.src}>
+              <PlayerHandle ref={ref} />
+              <div
+                style={{
+                  display: "block",
+                  width: "100%",
+                  aspectRatio: "16 / 9",
+                }}
+              >
+                <Container className={`${baseClass}--player`}>
+                  {type === "youtube" && (
+                    <Suspense fallback={null}>
+                      <LazyYouTubeVideo
+                        src={src}
+                        playsInline
+                        preload="metadata"
                       />
-                    </media-controls-group>
-
-                    {/* Playing state */}
-                    <media-controls-group class={`${baseClass}--controls-bar`}>
-                      <media-play-button
-                        class={`${baseClass}--button ${baseClass}--button__play`}
+                    </Suspense>
+                  )}
+                  {type === "hls" && (
+                    <Suspense fallback={null}>
+                      {/* Without `crossOrigin`, browsers block text tracks from other origins. */}
+                      <LazyHlsVideo
+                        className={`${baseClass}--hls`}
+                        crossOrigin="anonymous"
+                        src={src}
+                        playsInline
+                        preload="metadata"
+                        fallback={null}
                       >
-                        <media-icon
-                          family="ilo"
-                          name="play"
-                          class={`${baseClass}--icon ${baseClass}--icon__play`}
-                        />
-                        <media-icon
-                          family="ilo"
-                          name="pause"
-                          class={`${baseClass}--icon ${baseClass}--icon__pause`}
-                        />
-                      </media-play-button>
+                        {trackElements}
+                      </LazyHlsVideo>
+                    </Suspense>
+                  )}
+                  {type === "file" && (
+                    <FileVideo
+                      src={src}
+                      playsInline
+                      preload="auto"
+                      fallback={null}
+                    >
+                      {trackElements}
+                    </FileVideo>
+                  )}
 
-                      <div className={`${baseClass}--progress`}>
-                        <media-time-slider class={`${baseClass}--time-slider`}>
-                          <media-slider-track
-                            class={`${baseClass}--time-slider-track`}
-                          >
-                            <media-slider-buffer
-                              class={`${baseClass}--time-slider-buffer`}
-                            />
-                            <media-slider-fill
-                              class={`${baseClass}--time-slider-fill`}
-                            />
-                          </media-slider-track>
-                          <media-slider-thumb
-                            class={`${baseClass}--time-slider-thumb`}
-                          />
-                          <media-slider-preview
-                            class={`${baseClass}--time-slider-preview`}
-                          >
-                            <media-slider-value
-                              type="pointer"
-                              class={`${baseClass}--time-slider-value`}
-                            />
-                          </media-slider-preview>
-                        </media-time-slider>
-                      </div>
+                  <Poster.Root className={`${baseClass}--poster`}>
+                    <Poster.Image
+                      alt=""
+                      decoding="async"
+                      className={`${baseClass}--poster-image`}
+                    />
+                  </Poster.Root>
 
-                      <media-captions-button
-                        menu-for={captionsMenuId}
-                        class={`${baseClass}--button ${baseClass}--button__captions`}
+                  <ErrorDialog.Root>
+                    <ErrorDialog.Backdrop
+                      className={`${baseClass}--dialog-backdrop`}
+                    />
+                    <ErrorDialog.Popup className={`${baseClass}--dialog`}>
+                      <ErrorDialog.Title
+                        className={`${baseClass}--dialog-title`}
+                      />
+                      <ErrorDialog.Description
+                        className={`${baseClass}--dialog-description`}
+                      />
+                      <ErrorDialog.Close
+                        className={`${baseClass}--button ${baseClass}--button__dialog-close`}
+                      />
+                    </ErrorDialog.Popup>
+                  </ErrorDialog.Root>
+
+                  <Controls.Root>
+                    <Controls.Content className={`${baseClass}--controls`}>
+                      {/* Initial and ended state */}
+                      <Controls.Group
+                        className={`${baseClass}--controls-start`}
                       >
-                        <media-icon
-                          family="ilo"
-                          name="captions"
-                          class={`${baseClass}--icon`}
-                        />
-                      </media-captions-button>
-                      <media-menu
-                        id={captionsMenuId}
-                        side="top"
-                        align="center"
-                        class={`${baseClass}--popup ${baseClass}--captions-menu`}
-                      >
-                        <media-menu-content
-                          class={`${baseClass}--captions-menu-content`}
+                        <PlayButton
+                          className={`${baseClass}--button ${baseClass}--button__large`}
                         >
-                          <div
-                            className={`${baseClass}--captions-menu-title`}
-                            aria-hidden="true"
-                          >
-                            <media-text token="captions.title">
-                              Choose subtitles
-                            </media-text>
-                          </div>
-                          <media-captions-radio-group
-                            class={`${baseClass}--captions-menu-group`}
-                          >
-                            <template
-                              dangerouslySetInnerHTML={captionsItemTemplate}
-                            />
-                          </media-captions-radio-group>
-                        </media-menu-content>
-                      </media-menu>
-
-                      <media-mute-button
-                        commandfor={volumePopoverId}
-                        class={`${baseClass}--button ${baseClass}--button__mute`}
-                      >
-                        <media-icon
-                          family="ilo"
-                          name="volume-off"
-                          class={`${baseClass}--icon ${baseClass}--icon__volume-off`}
-                        />
-                        <media-icon
-                          family="ilo"
-                          name="volume-on"
-                          class={`${baseClass}--icon ${baseClass}--icon__volume-on`}
-                        />
-                      </media-mute-button>
-                      <media-volume-popover
-                        id={volumePopoverId}
-                        open-on-hover=""
-                        delay="0"
-                        close-delay="150"
-                        side="top"
-                        class={`${baseClass}--popup ${baseClass}--volume-popover`}
-                      >
-                        <media-volume-slider
-                          orientation="vertical"
-                          thumb-alignment="edge"
-                          class={`${baseClass}--volume-slider`}
-                        >
-                          <media-slider-track
-                            class={`${baseClass}--volume-slider-track`}
-                          >
-                            <media-slider-fill
-                              class={`${baseClass}--volume-slider-fill`}
-                            />
-                          </media-slider-track>
-                          <media-slider-thumb
-                            class={`${baseClass}--volume-slider-thumb`}
+                          <TriangleRight24
+                            className={`${baseClass}--icon ${baseClass}--icon__large`}
                           />
-                        </media-volume-slider>
-                      </media-volume-popover>
-
-                      <media-fullscreen-button
-                        class={`${baseClass}--button ${baseClass}--button__fullscreen`}
-                      >
-                        <media-icon
-                          family="ilo"
-                          name="fullscreen-enter"
-                          class={`${baseClass}--icon ${baseClass}--icon__fullscreen-enter`}
+                        </PlayButton>
+                        <Time.Value
+                          type="duration"
+                          className={`${baseClass}--duration`}
                         />
-                        <media-icon
-                          family="ilo"
-                          name="fullscreen-exit"
-                          class={`${baseClass}--icon ${baseClass}--icon__fullscreen-exit`}
-                        />
-                      </media-fullscreen-button>
-                    </media-controls-group>
-                  </media-controls-content>
-                </media-controls>
+                      </Controls.Group>
 
-                {hotkeys.map((hotkey) => (
-                  <media-hotkey key={hotkey.keys} {...hotkey} />
-                ))}
-                {gestures.map((gesture) => (
-                  <media-gesture
-                    key={`${gesture.type}-${gesture.action}`}
-                    {...gesture}
+                      {/* Playing state */}
+                      <Controls.Group className={`${baseClass}--controls-bar`}>
+                        <PlayButton
+                          className={`${baseClass}--button ${baseClass}--button__play`}
+                        >
+                          <TriangleRight24
+                            className={`${baseClass}--icon ${baseClass}--icon__play`}
+                          />
+                          <Pause24
+                            className={`${baseClass}--icon ${baseClass}--icon__pause`}
+                          />
+                        </PlayButton>
+
+                        <div className={`${baseClass}--progress`}>
+                          <TimeSlider.Root
+                            className={`${baseClass}--time-slider`}
+                          >
+                            <TimeSlider.Track
+                              className={`${baseClass}--time-slider-track`}
+                            >
+                              <TimeSlider.Buffer
+                                className={`${baseClass}--time-slider-buffer`}
+                              />
+                              <TimeSlider.Fill
+                                className={`${baseClass}--time-slider-fill`}
+                              />
+                            </TimeSlider.Track>
+                            <TimeSlider.Thumb
+                              className={`${baseClass}--time-slider-thumb`}
+                            />
+                            <TimeSlider.Preview
+                              className={`${baseClass}--time-slider-preview`}
+                            >
+                              <TimeSlider.Value
+                                type="pointer"
+                                className={`${baseClass}--time-slider-value`}
+                              />
+                            </TimeSlider.Preview>
+                          </TimeSlider.Root>
+                        </div>
+
+                        <Menu.Root side="top" align="center">
+                          <CaptionsRadioGroup.Root>
+                            <Menu.Trigger
+                              render={
+                                <CaptionsButton
+                                  className={`${baseClass}--button ${baseClass}--button__captions`}
+                                >
+                                  <ClosedCaptions24
+                                    className={`${baseClass}--icon`}
+                                  />
+                                </CaptionsButton>
+                              }
+                            />
+                            <Menu.Popup
+                              className={`${baseClass}--popup ${baseClass}--captions-menu`}
+                            >
+                              <Menu.Content
+                                className={`${baseClass}--captions-menu-content`}
+                              >
+                                <div
+                                  className={`${baseClass}--captions-menu-title`}
+                                  aria-hidden="true"
+                                >
+                                  <Text token="captions.title">
+                                    Choose subtitles
+                                  </Text>
+                                </div>
+                                <CaptionsRadioGroup.Options
+                                  className={`${baseClass}--captions-menu-group`}
+                                  renderItem={(props, item) => (
+                                    <Menu.RadioItem
+                                      {...props}
+                                      className={`${baseClass}--captions-menu-item`}
+                                    >
+                                      <span
+                                        className={`${baseClass}--captions-menu-radio`}
+                                        aria-hidden="true"
+                                      />
+                                      <span
+                                        className={`${baseClass}--captions-menu-label`}
+                                      >
+                                        {item.label}
+                                      </span>
+                                    </Menu.RadioItem>
+                                  )}
+                                />
+                              </Menu.Content>
+                            </Menu.Popup>
+                          </CaptionsRadioGroup.Root>
+                        </Menu.Root>
+
+                        <VolumePopover.Root
+                          openOnHover
+                          delay={0}
+                          closeDelay={150}
+                          side="top"
+                        >
+                          <VolumePopover.Trigger
+                            render={
+                              <MuteButton
+                                className={`${baseClass}--button ${baseClass}--button__mute`}
+                              >
+                                <SoundOff24
+                                  className={`${baseClass}--icon ${baseClass}--icon__volume-off`}
+                                />
+                                <SoundOn24
+                                  className={`${baseClass}--icon ${baseClass}--icon__volume-on`}
+                                />
+                              </MuteButton>
+                            }
+                          />
+                          <VolumePopover.Popup
+                            className={`${baseClass}--popup ${baseClass}--volume-popover`}
+                          >
+                            <VolumeSlider.Root
+                              orientation="vertical"
+                              thumbAlignment="edge"
+                              className={`${baseClass}--volume-slider`}
+                            >
+                              <VolumeSlider.Track
+                                className={`${baseClass}--volume-slider-track`}
+                              >
+                                <VolumeSlider.Fill
+                                  className={`${baseClass}--volume-slider-fill`}
+                                />
+                              </VolumeSlider.Track>
+                              <VolumeSlider.Thumb
+                                className={`${baseClass}--volume-slider-thumb`}
+                              />
+                            </VolumeSlider.Root>
+                          </VolumePopover.Popup>
+                        </VolumePopover.Root>
+
+                        <FullscreenButton
+                          className={`${baseClass}--button ${baseClass}--button__fullscreen`}
+                        >
+                          <Fullscreen24
+                            className={`${baseClass}--icon ${baseClass}--icon__fullscreen-enter`}
+                          />
+                          <Reduce24
+                            className={`${baseClass}--icon ${baseClass}--icon__fullscreen-exit`}
+                          />
+                        </FullscreenButton>
+                      </Controls.Group>
+                    </Controls.Content>
+                  </Controls.Root>
+
+                  {hotkeys.map((hotkey) => (
+                    <Hotkey key={hotkey.keys} {...hotkey} />
+                  ))}
+                  {gestures.map((gesture) => (
+                    <Gesture
+                      key={`${gesture.type}-${gesture.action}`}
+                      {...gesture}
+                    />
+                  ))}
+
+                  <StatusAnnouncer
+                    className={`${baseClass}--status-announcer`}
                   />
-                ))}
-
-                <media-status-announcer
-                  class={`${baseClass}--status-announcer`}
-                />
-              </media-container>
-            </video-player>
-          </media-i18n>
+                </Container>
+              </div>
+            </Player>
+          </I18nProvider>
         </div>
         {caption && (
           <figcaption className={`${baseClass}--caption`}>{caption}</figcaption>
