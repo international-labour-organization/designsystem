@@ -3,8 +3,8 @@
 #}
 {% if image.url is iterable %}
   <picture>
-    {% for img in image.url|reverse %}
-      {% if loop.length == 1 or loop.last == false %}
+    {% for img in image.url %}
+      {% if not loop.last %}
         {% if img.breakpoint matches '/^\\d+$/' %}
           <source srcset="{{img.src}}" media="(min-width: {{img.breakpoint}}px)">
         {% else %}
@@ -12,7 +12,7 @@
         {% endif %}
       {% endif %}
     {% endfor %}
-    <img class="ilo--{{class}}--picture" src="{{image.url|reverse|last.src}}" alt="{{image.alt}}" {% if image.loading %} loading="{{ image.loading }}" {% endif %}>
+    <img class="ilo--{{class}}--picture" src="{{image.url|last.src}}" alt="{{image.alt}}" {% if image.loading %} loading="{{ image.loading }}" {% endif %}>
   </picture>
   {% else %}
   <picture>

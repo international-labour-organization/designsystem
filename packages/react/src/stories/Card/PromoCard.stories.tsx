@@ -45,10 +45,10 @@ export const Default: StoryObj<PromoCardProps> = {
 const image: PromoCardProps["image"] = {
   alt: "",
   url: [
-    { breakpoint: 0, src: "/small.jpg" },
-    { breakpoint: 800, src: "/medium.jpg" },
-    { breakpoint: 1200, src: "/medium.jpg" },
     { breakpoint: 1440, src: "/large.jpg" },
+    { breakpoint: 1200, src: "/medium.jpg" },
+    { breakpoint: 800, src: "/medium.jpg" },
+    { breakpoint: 0, src: "/small.jpg" },
   ],
 };
 

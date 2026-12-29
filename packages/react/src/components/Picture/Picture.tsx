@@ -9,6 +9,8 @@ export type PictureURl = {
 export type PictureProps = {
   /**
    * Image object containing URLs for different breakpoints.
+   * Breakpoints should go from largest min-width to smallest.
+   * Fallback image should come last.
    */
   url: PictureURl[] | string;
   alt?: string;
@@ -25,30 +27,28 @@ const Picture = forwardRef<HTMLPictureElement, PictureProps>(
     const baseClass = "ilo--picture";
     const pictureClasses = classNames(baseClass, className);
 
+    // The last entry is the fallback, every entry before it is a source
+    const sources = Array.isArray(url) ? url.slice(0, -1) : [];
+    const fallbackSrc = Array.isArray(url) ? url[url.length - 1]?.src : url;
+
     return (
       <picture className={pictureClasses} ref={ref}>
-        {Array.isArray(url)
-          ? [...url]
-              .reverse()
-              .map((img, index, arr) =>
-                index < arr.length - 1 ? (
-                  <source
-                    key={index}
-                    srcSet={img.src}
-                    media={
-                      img.breakpoint
-                        ? /^\d+$/.test(img.breakpoint.toString())
-                          ? `(min-width: ${img.breakpoint}px)`
-                          : img.breakpoint.toString()
-                        : undefined
-                    }
-                  />
-                ) : null
-              )
-          : null}
+        {sources.map((img, index) => (
+          <source
+            key={index}
+            srcSet={img.src}
+            media={
+              img.breakpoint
+                ? /^\d+$/.test(img.breakpoint.toString())
+                  ? `(min-width: ${img.breakpoint}px)`
+                  : img.breakpoint.toString()
+                : undefined
+            }
+          />
+        ))}
         <img
           className={`${baseClass}--img`}
-          src={Array.isArray(url) ? url.reverse()[0].src : url}
+          src={fallbackSrc}
           alt={alt}
           loading={loading}
         />

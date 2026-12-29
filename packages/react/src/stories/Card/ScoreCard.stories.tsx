@@ -49,20 +49,20 @@ export const Default: StoryObj<ScoreCardProps> = {
     image: {
       url: [
         {
-          breakpoint: 0,
-          src: "/small.jpg",
-        },
-        {
-          breakpoint: 800,
-          src: "/medium.jpg",
+          breakpoint: 1440,
+          src: "/large.jpg",
         },
         {
           breakpoint: 1200,
           src: "/medium.jpg",
         },
         {
-          breakpoint: 1440,
-          src: "/large.jpg",
+          breakpoint: 800,
+          src: "/medium.jpg",
+        },
+        {
+          breakpoint: 0,
+          src: "/small.jpg",
         },
       ],
     },
